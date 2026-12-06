@@ -1,6 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { colors, filter, media, rounded } from "../../styling";
+import { color, filter, media, rounded } from "../../styling";
 import { vars } from "../../theme";
 
 export const container = style({
@@ -31,7 +31,7 @@ export const tagFilterBox = style({
   width: "0.75rem" /* 12px */,
   height: "0.75rem" /* 12px */,
   ...rounded.regular,
-  backgroundColor: colors.stone_500,
+  backgroundColor: color.stone_500,
 });
 
 globalStyle(`${tagFilter}:hover ${tagFilterBox}`, {

@@ -1,6 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { colors, media, zIndex } from "../../styling";
+import { color, media, zIndex } from "../../styling";
 import { vars } from "../../theme";
 
 export const html = style({
@@ -14,10 +14,10 @@ export const html = style({
     right: 0,
     borderTopWidth: "4px",
     borderTopStyle: "solid",
-    borderTopColor: colors.purple_400,
+    borderTopColor: color.purple_400,
     borderBottomWidth: "4px",
     borderBottomStyle: "solid",
-    borderBottomColor: colors.sky_300,
+    borderBottomColor: color.sky_300,
     zIndex: zIndex.appLayout.html.before,
   },
 });

@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const imageModalThemeBase = {
   background: {
@@ -8,12 +8,12 @@ export const imageModalThemeBase = {
 
 export const imageModalThemeLight = {
   background: {
-    color: colors.white,
+    color: color.white,
   },
 };
 
 export const imageModalThemeDark = {
   background: {
-    color: colors.stone_950,
+    color: color.stone_950,
   },
 };

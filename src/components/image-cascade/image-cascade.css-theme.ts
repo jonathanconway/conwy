@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const imageCascadeThemeBase = {
   background: {
@@ -8,12 +8,12 @@ export const imageCascadeThemeBase = {
 
 export const imageCascadeThemeLight = {
   background: {
-    color: colors.stone_300,
+    color: color.stone_300,
   },
 };
 
 export const imageCascadeThemeDark = {
   background: {
-    color: colors.stone_600,
+    color: color.stone_600,
   },
 };

@@ -1,4 +1,4 @@
-export const colors = {
+export const color = {
   black_50: "rgba(0, 0, 0, 0.5)",
   black: "rgb(0, 0, 0)",
   blue_100: "rgb(219, 234, 254)",

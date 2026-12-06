@@ -1,7 +1,7 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
 import * as linkMixins from "../../link/link.mixins";
-import { filters } from "../../styling";
+import { filter } from "../../styling";
 import { vars } from "../../theme";
 
 export const faceAndLogoContainer = style({
@@ -22,7 +22,7 @@ export const link = style({
 });
 
 globalStyle([`${link}:hover > span`, `${link}:focus > span`].join(", "), {
-  filter: filters.brightness_110,
+  filter: filter.brightness_110,
 });
 
 export const logo = style({

@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const boxThemeBase = {
   decorative: {
@@ -16,12 +16,12 @@ export const boxThemeBase = {
 export const boxThemeLight = {
   decorative: {
     border: {
-      color: colors.stone_300,
+      color: color.stone_300,
     },
   },
   structural: {
     border: {
-      color: colors.stone_500,
+      color: color.stone_500,
     },
   },
 };
@@ -29,12 +29,12 @@ export const boxThemeLight = {
 export const boxThemeDark = {
   decorative: {
     border: {
-      color: colors.stone_600,
+      color: color.stone_600,
     },
   },
   structural: {
     border: {
-      color: colors.stone_500,
+      color: color.stone_500,
     },
   },
 };

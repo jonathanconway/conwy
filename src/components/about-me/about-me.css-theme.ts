@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const aboutMeThemeBase = {
   container: {
@@ -19,13 +19,13 @@ export const aboutMeThemeLight = {
   container: {
     border: {
       bottom: {
-        color: colors.stone_300,
+        color: color.stone_300,
       },
     },
   },
   face: {
     border: {
-      color: colors.stone_900,
+      color: color.stone_900,
     },
   },
 };
@@ -34,13 +34,13 @@ export const aboutMeThemeDark = {
   container: {
     border: {
       bottom: {
-        color: colors.stone_700,
+        color: color.stone_700,
       },
     },
   },
   face: {
     border: {
-      color: colors.stone_700,
+      color: color.stone_700,
     },
   },
 };

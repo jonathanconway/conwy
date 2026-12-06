@@ -1,4 +1,4 @@
-import { colors } from "../../styling";
+import { color } from "../../styling";
 
 export const storyBoxThemeBase = {
   border: {
@@ -11,18 +11,18 @@ export const storyBoxThemeBase = {
 
 export const storyBoxThemeLight = {
   border: {
-    color: colors.stone_500,
+    color: color.stone_500,
   },
   background: {
-    color: colors.stone_100,
+    color: color.stone_100,
   },
 };
 
 export const storyBoxThemeDark = {
   border: {
-    color: colors.stone_100,
+    color: color.stone_100,
   },
   background: {
-    color: colors.stone_500,
+    color: color.stone_500,
   },
 };

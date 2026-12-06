@@ -1,6 +1,6 @@
 import { ComplexStyleRule, GlobalStyleRule } from "@vanilla-extract/css";
 
-import { colors, media, rounded } from "../styling";
+import { color, media, rounded, zIndex } from "../styling";
 import * as textMixins from "../text/text.mixins";
 import { vars } from "../theme";
 
@@ -11,8 +11,8 @@ export const backdrop: ComplexStyleRule = {
   right: 0,
   bottom: 0,
   left: 0,
-  backgroundColor: colors.black_50,
   zIndex: zIndex.modal.backdrop,
+  backgroundColor: color.black_50,
 };
 
 export const modal: ComplexStyleRule = {
@@ -26,7 +26,7 @@ export const modal: ComplexStyleRule = {
   ...rounded.lg,
   backgroundColor: vars.imageModal.background.color,
   borderWidth: "1px",
-  borderColor: colors.stone_600,
+  borderColor: color.stone_600,
   borderStyle: "solid",
   overflow: "hidden",
 

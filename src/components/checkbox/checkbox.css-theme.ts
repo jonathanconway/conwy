@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const checkboxThemeBase = {
   base: {
@@ -16,12 +16,12 @@ export const checkboxThemeBase = {
 export const checkboxThemeLight = {
   base: {
     color: {
-      yellowDark: colors.yellow_700,
-      yellow: colors.yellow_400,
-      yellowLight: colors.yellow_300,
-      purpleDark: colors.purple_400,
-      purple: colors.purple_300,
-      purpleLight: colors.purple_200,
+      yellowDark: color.yellow_700,
+      yellow: color.yellow_400,
+      yellowLight: color.yellow_300,
+      purpleDark: color.purple_400,
+      purple: color.purple_300,
+      purpleLight: color.purple_200,
     },
   },
 };
@@ -29,12 +29,12 @@ export const checkboxThemeLight = {
 export const checkboxThemeDark = {
   base: {
     color: {
-      yellowDark: colors.yellow_700,
-      yellow: colors.yellow_400,
-      yellowLight: colors.yellow_300,
-      purpleDark: colors.purple_400,
-      purple: colors.purple_300,
-      purpleLight: colors.purple_200,
+      yellowDark: color.yellow_700,
+      yellow: color.yellow_400,
+      yellowLight: color.yellow_300,
+      purpleDark: color.purple_400,
+      purple: color.purple_300,
+      purpleLight: color.purple_200,
     },
   },
 };

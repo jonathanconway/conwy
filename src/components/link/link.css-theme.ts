@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const linkThemeBase = {
   text: {
@@ -19,16 +19,16 @@ export const linkThemeBase = {
 
 export const linkThemeLight = {
   text: {
-    color: colors.sky_600,
+    color: color.sky_600,
     decoration: {
-      color: colors.sky_600,
+      color: color.sky_600,
     },
   },
   hover: {
     text: {
-      color: colors.sky_500,
+      color: color.sky_500,
       decoration: {
-        color: colors.sky_500,
+        color: color.sky_500,
       },
     },
   },
@@ -36,16 +36,16 @@ export const linkThemeLight = {
 
 export const linkThemeDark = {
   text: {
-    color: colors.sky_300,
+    color: color.sky_300,
     decoration: {
-      color: colors.sky_300,
+      color: color.sky_300,
     },
   },
   hover: {
     text: {
-      color: colors.sky_400,
+      color: color.sky_400,
       decoration: {
-        color: colors.sky_400,
+        color: color.sky_400,
       },
     },
   },

@@ -1,4 +1,4 @@
-import { colors } from "../../styling";
+import { color } from "../../styling";
 
 export const blockQuoteSummaryThemeBase = {
   color: "",
@@ -11,21 +11,21 @@ export const blockQuoteSummaryThemeBase = {
 };
 
 export const blockQuoteSummaryThemeLight = {
-  color: colors.purple_700,
+  color: color.purple_700,
   background: {
-    color: colors.purple_50,
+    color: color.purple_50,
   },
   border: {
-    color: colors.purple_400,
+    color: color.purple_400,
   },
 };
 
 export const blockQuoteSummaryThemeDark = {
-  color: colors.purple_200,
+  color: color.purple_200,
   background: {
-    color: colors.purple_900,
+    color: color.purple_900,
   },
   border: {
-    color: colors.purple_300,
+    color: color.purple_300,
   },
 };

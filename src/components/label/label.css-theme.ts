@@ -1,13 +1,13 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const labelThemeBase = {
   color: "",
 };
 
 export const labelThemeLight = {
-  color: colors.stone_500,
+  color: color.stone_500,
 };
 
 export const labelThemeDark = {
-  color: colors.stone_300,
+  color: color.stone_300,
 };

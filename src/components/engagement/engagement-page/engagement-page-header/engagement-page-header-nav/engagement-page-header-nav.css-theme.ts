@@ -1,4 +1,4 @@
-import { colors } from "../../../../styling";
+import { color } from "../../../../styling";
 
 export const engagementPageHeaderNavThemeBase = {
   placeholder: {
@@ -11,7 +11,7 @@ export const engagementPageHeaderNavThemeBase = {
 export const engagementPageHeaderNavThemeLight = {
   placeholder: {
     background: {
-      color: colors.stone_200,
+      color: color.stone_200,
     },
   },
 };
@@ -19,7 +19,7 @@ export const engagementPageHeaderNavThemeLight = {
 export const engagementPageHeaderNavThemeDark = {
   placeholder: {
     background: {
-      color: colors.stone_800,
+      color: color.stone_800,
     },
   },
 };

@@ -2,7 +2,7 @@ import { CSSProperties, ComplexStyleRule } from "@vanilla-extract/css";
 
 import * as iconMixins from "../../icon/icon.mixins";
 import * as labelMixins from "../../label/label.mixins";
-import { colors, media } from "../../styling";
+import { color, media } from "../../styling";
 
 export const collapsibleContainer: CSSProperties = {
   display: "flex",
@@ -10,7 +10,7 @@ export const collapsibleContainer: CSSProperties = {
   flexDirection: "column",
   borderStyle: "solid",
   borderWidth: "1px",
-  borderColor: colors.stone_300,
+  borderColor: color.stone_300,
 };
 
 export const mobileCollapsibleContainer = {

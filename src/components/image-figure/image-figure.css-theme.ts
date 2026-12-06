@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const imageFigureThemeBase = {
   filter: "",
@@ -10,13 +10,13 @@ export const imageFigureThemeBase = {
 export const imageFigureThemeLight = {
   filter: "",
   border: {
-    color: colors.black,
+    color: color.black,
   },
 };
 
 export const imageFigureThemeDark = {
   filter: "invert(100%)",
   border: {
-    color: colors.white,
+    color: color.white,
   },
 };

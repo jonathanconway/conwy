@@ -1,5 +1,5 @@
-export * from "./colors";
-export * from "./filters";
+export * from "./color";
+export * from "./filter";
 export * from "./gap";
 export * from "./media";
 export * from "./responsive";

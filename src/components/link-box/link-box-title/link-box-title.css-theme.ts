@@ -1,4 +1,4 @@
-import { colors } from "../../styling";
+import { color } from "../../styling";
 
 export const linkBoxTitleThemeBase = {
   color: "",
@@ -8,15 +8,15 @@ export const linkBoxTitleThemeBase = {
 };
 
 export const linkBoxTitleThemeLight = {
-  color: colors.sky_500,
+  color: color.sky_500,
   hover: {
-    color: colors.sky_500,
+    color: color.sky_500,
   },
 };
 
 export const linkBoxTitleThemeDark = {
-  color: colors.sky_400,
+  color: color.sky_400,
   hover: {
-    color: colors.sky_400,
+    color: color.sky_400,
   },
 };

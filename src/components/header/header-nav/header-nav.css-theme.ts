@@ -1,4 +1,4 @@
-import { colors } from "../../styling";
+import { color } from "../../styling";
 
 export const headerNavThemeBase = {
   color: "",
@@ -8,15 +8,15 @@ export const headerNavThemeBase = {
 };
 
 export const headerNavThemeLight = {
-  color: colors.stone_200,
+  color: color.stone_200,
   background: {
-    color: colors.stone_800,
+    color: color.stone_800,
   },
 };
 
 export const headerNavThemeDark = {
-  color: colors.stone_200,
+  color: color.stone_200,
   background: {
-    color: colors.stone_800,
+    color: color.stone_800,
   },
 };

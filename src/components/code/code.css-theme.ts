@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const codeThemeBase = {
   border: {
@@ -8,12 +8,12 @@ export const codeThemeBase = {
 
 export const codeThemeLight = {
   border: {
-    color: colors.stone_400,
+    color: color.stone_400,
   },
 };
 
 export const codeThemeDark = {
   border: {
-    color: colors.stone_700,
+    color: color.stone_700,
   },
 };

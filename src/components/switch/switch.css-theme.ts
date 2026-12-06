@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const switchThemeBase = {
   color: "",
@@ -14,27 +14,27 @@ export const switchThemeBase = {
 };
 
 export const switchThemeLight = {
-  color: colors.black_50,
+  color: color.black_50,
   background: {
-    color: colors.stone_300,
+    color: color.stone_300,
   },
   checked: {
-    color: colors.white,
+    color: color.white,
     background: {
-      color: colors.purple_700,
+      color: color.purple_700,
     },
   },
 };
 
 export const switchThemeDark = {
-  color: colors.black_50,
+  color: color.black_50,
   background: {
-    color: colors.stone_800,
+    color: color.stone_800,
   },
   checked: {
-    color: colors.white,
+    color: color.white,
     background: {
-      color: colors.purple_600,
+      color: color.purple_600,
     },
   },
 };

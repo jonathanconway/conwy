@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const blockQuoteThemeBase = {
   background: {
@@ -8,12 +8,12 @@ export const blockQuoteThemeBase = {
 
 export const blockQuoteThemeLight = {
   background: {
-    color: colors.stone_200,
+    color: color.stone_200,
   },
 };
 
 export const blockQuoteThemeDark = {
   background: {
-    color: colors.stone_800,
+    color: color.stone_800,
   },
 };

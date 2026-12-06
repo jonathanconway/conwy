@@ -1,4 +1,4 @@
-import { colors } from "../../styling";
+import { color } from "../../styling";
 
 export const contentListItemThemeBase = {
   type: {
@@ -8,12 +8,12 @@ export const contentListItemThemeBase = {
 
 export const contentListItemThemeLight = {
   type: {
-    color: colors.stone_400,
+    color: color.stone_400,
   },
 };
 
 export const contentListItemThemeDark = {
   type: {
-    color: colors.stone_500,
+    color: color.stone_500,
   },
 };

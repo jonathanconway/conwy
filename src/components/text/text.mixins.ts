@@ -1,6 +1,6 @@
 import { CSSProperties, ComplexStyleRule } from "@vanilla-extract/css";
 
-import { colors, rounded } from "../styling";
+import { color, rounded } from "../styling";
 import * as textSpacingMixins from "../text/text-spacing/text-spacing.mixins";
 import { vars } from "../theme";
 
@@ -165,10 +165,10 @@ export const paragraph: ComplexStyleRule = {
 // preFormatted
 
 export const preFormattedInner = {
-  backgroundColor: colors.stone_200,
+  backgroundColor: color.stone_200,
   borderStyle: "solid",
   borderWidth: "1px",
-  borderColor: colors.stone_400,
+  borderColor: color.stone_400,
   whiteSpace: "pre-wrap",
   ...textSizeMixins.preFormatted,
   ...textWeightMixins.preFormatted,

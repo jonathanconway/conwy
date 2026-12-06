@@ -1,4 +1,4 @@
-import { filters } from "../../styling";
+import { filter } from "../../styling";
 
 export const headerLogoThemeBase = {
   filter: "",
@@ -9,5 +9,5 @@ export const headerLogoThemeLight = {
 };
 
 export const headerLogoThemeDark = {
-  filter: filters.brightness_125,
+  filter: filter.brightness_125,
 };

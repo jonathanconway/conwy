@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const footerThemeBase = {
   color: "",
@@ -10,13 +10,13 @@ export const footerThemeBase = {
 export const footerThemeLight = {
   color: "",
   background: {
-    color: colors.stone_200,
+    color: color.stone_200,
   },
 };
 
 export const footerThemeDark = {
-  color: colors.stone_200,
+  color: color.stone_200,
   background: {
-    color: colors.stone_800,
+    color: color.stone_800,
   },
 };

@@ -3,7 +3,7 @@ import { style } from "@vanilla-extract/css";
 import { rems } from "@/framework/css";
 
 import * as shadowMixins from "../../shadow/shadow.mixins";
-import { colors, rounded } from "../../styling";
+import { color, rounded } from "../../styling";
 import * as textSizeConsts from "../../text/text-size/text-size.consts";
 
 export const noteHotspot = style({
@@ -13,9 +13,9 @@ export const noteHotspot = style({
   justifyContent: "center",
   fontWeight: "bold",
   fontSize: rems(textSizeConsts.fontSizeRems.s),
-  backgroundColor: colors.stone_700,
-  color: colors.white,
-  borderColor: colors.yellow_400,
+  backgroundColor: color.stone_700,
+  color: color.white,
+  borderColor: color.yellow_400,
   borderWidth: "2px",
   borderStyle: "solid",
   boxShadow: shadowMixins.boxShadowRegular,

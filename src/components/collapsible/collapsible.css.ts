@@ -1,7 +1,7 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
 import * as iconMixins from "../icon/icon.mixins";
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const nonCollapsibleContainer = style({
   border: "none",
@@ -15,7 +15,7 @@ export const collapsibleContainer = style({
   flexDirection: "column",
   borderStyle: "solid",
   borderWidth: "1px",
-  borderColor: colors.stone_300,
+  borderColor: color.stone_300,
 });
 
 export const checkbox = style({

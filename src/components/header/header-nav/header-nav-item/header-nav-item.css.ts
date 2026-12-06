@@ -2,15 +2,15 @@ import { style } from "@vanilla-extract/css";
 
 import { rems } from "@/framework/css";
 
-import { colors, media } from "../../../styling";
+import { color, media } from "../../../styling";
 import * as textSizeConsts from "../../../text/text-size/text-size.consts";
 import { vars } from "../../../theme";
 
 export const link = style({
   position: "relative",
   textTransform: "lowercase",
-  paddingTop: "0.5rem",
-  paddingBottom: "0.5rem",
+  paddingTop: rems(0.75),
+  paddingBottom: rems(0.5),
   textDecoration: "none",
 
   "@media": {
@@ -24,7 +24,7 @@ export const link = style({
     },
   },
   ":hover": {
-    color: colors.stone_400,
+    color: color.stone_400,
   },
 });
 

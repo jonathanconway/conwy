@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { colors, rounded } from "../styling";
+import { color, rounded } from "../styling";
 import { vars } from "../theme";
 
 export const blockquote = style({
@@ -9,7 +9,7 @@ export const blockquote = style({
   marginBottom: "1rem",
   backgroundColor: vars.blockQuote.background.color,
   borderLeftWidth: "8px",
-  borderColor: colors.stone_400,
+  borderColor: color.stone_400,
   ...rounded.md,
 
   selectors: {

@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const textThemeBase = {
   body: {
@@ -9,14 +9,14 @@ export const textThemeBase = {
 
 export const textThemeLight = {
   body: {
-    color: colors.stone_950,
-    inverseColor: colors.stone_50,
+    color: color.stone_950,
+    inverseColor: color.stone_50,
   },
 };
 
 export const textThemeDark = {
   body: {
-    color: colors.stone_50,
-    inverseColor: colors.stone_950,
+    color: color.stone_50,
+    inverseColor: color.stone_950,
   },
 };

@@ -1,4 +1,4 @@
-import { colors } from "../../../../styling";
+import { color } from "../../../../styling";
 
 export const microsListItemThemeBase = {
   decorationContainer: {
@@ -8,12 +8,12 @@ export const microsListItemThemeBase = {
 
 export const microsListItemThemeLight = {
   decorationContainer: {
-    color: colors.stone_400,
+    color: color.stone_400,
   },
 };
 
 export const microsListItemThemeDark = {
   decorationContainer: {
-    color: colors.stone_500,
+    color: color.stone_500,
   },
 };

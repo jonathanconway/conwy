@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const linkBoxThemeBase = {
   background: {
@@ -13,22 +13,22 @@ export const linkBoxThemeBase = {
 
 export const linkBoxThemeLight = {
   background: {
-    color: colors.white_opacity_50,
+    color: color.white_opacity_50,
   },
   hover: {
     background: {
-      color: colors.stone_200,
+      color: color.stone_200,
     },
   },
 };
 
 export const linkBoxThemeDark = {
   background: {
-    color: colors.stone_800,
+    color: color.stone_800,
   },
   hover: {
     background: {
-      color: colors.stone_800,
+      color: color.stone_800,
     },
   },
 };

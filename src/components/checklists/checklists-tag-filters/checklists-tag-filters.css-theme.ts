@@ -1,4 +1,4 @@
-import { colors } from "../../styling";
+import { color } from "../../styling";
 
 export const articlesTagFiltersThemeBase = {
   tagFilterBox: {
@@ -16,12 +16,12 @@ export const articlesTagFiltersThemeBase = {
 export const articlesTagFiltersThemeLight = {
   tagFilterBox: {
     selected: {
-      color: colors.violet_500,
+      color: color.violet_500,
     },
   },
   tagFilterLabel: {
     selected: {
-      color: colors.violet_700,
+      color: color.violet_700,
     },
   },
 };
@@ -29,12 +29,12 @@ export const articlesTagFiltersThemeLight = {
 export const articlesTagFiltersThemeDark = {
   tagFilterBox: {
     selected: {
-      color: colors.violet_300,
+      color: color.violet_300,
     },
   },
   tagFilterLabel: {
     selected: {
-      color: colors.violet_300,
+      color: color.violet_300,
     },
   },
 };

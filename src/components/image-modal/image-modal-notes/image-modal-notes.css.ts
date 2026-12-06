@@ -3,7 +3,7 @@ import { style } from "@vanilla-extract/css";
 import { rems } from "@/framework/css";
 
 import * as shadowMixins from "../../shadow";
-import { colors, media, rounded } from "../../styling";
+import { color, media, rounded } from "../../styling";
 import * as textSizeConsts from "../../text/text-size/text-size.consts";
 
 export const notesContainer = style({
@@ -47,14 +47,14 @@ export const noteTextWithHotspots = style({
 export const noteNumber = style({
   position: "absolute",
   left: "-0.75rem",
-  backgroundColor: colors.stone_700,
-  borderColor: colors.yellow_400,
+  backgroundColor: color.stone_700,
+  borderColor: color.yellow_400,
   borderWidth: "2px",
   borderStyle: "solid",
   boxShadow: shadowMixins.boxShadowRegular,
   width: "1.5rem",
   height: "1.5rem",
-  color: colors.white,
+  color: color.white,
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",

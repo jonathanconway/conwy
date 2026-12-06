@@ -1,9 +1,9 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const checklistThemeBase = {
   highlight: {
     background: {
-      color: colors.yellow_400,
+      color: color.yellow_400,
     },
   },
 };
@@ -11,7 +11,7 @@ export const checklistThemeBase = {
 export const checklistThemeLight = {
   highlight: {
     background: {
-      color: colors.yellow_400,
+      color: color.yellow_400,
     },
   },
 };
@@ -19,7 +19,7 @@ export const checklistThemeLight = {
 export const checklistThemeDark = {
   highlight: {
     background: {
-      color: colors.yellow_400,
+      color: color.yellow_400,
     },
   },
 };

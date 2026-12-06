@@ -1,4 +1,4 @@
-import { colors } from "../../styling";
+import { color } from "../../styling";
 
 export const headerHamburgerThemeBase = {
   icon: {
@@ -11,18 +11,18 @@ export const headerHamburgerThemeBase = {
 
 export const headerHamburgerThemeLight = {
   icon: {
-    color: colors.stone_900,
+    color: color.stone_900,
   },
   menu: {
-    color: colors.stone_950,
+    color: color.stone_950,
   },
 };
 
 export const headerHamburgerThemeDark = {
   icon: {
-    color: colors.stone_50,
+    color: color.stone_50,
   },
   menu: {
-    color: colors.stone_50,
+    color: color.stone_50,
   },
 };

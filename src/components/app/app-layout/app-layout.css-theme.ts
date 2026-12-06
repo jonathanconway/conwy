@@ -1,4 +1,4 @@
-import { colors } from "../../styling";
+import { color } from "../../styling";
 
 export const layoutThemeBase = {
   background: {
@@ -18,32 +18,32 @@ export const layoutThemeBase = {
 
 export const layoutThemeLight = {
   background: {
-    color: colors.purple_400,
+    color: color.purple_400,
   },
   body: {
     background: {
-      color: colors.stone_100,
+      color: color.stone_100,
     },
   },
   selection: {
     background: {
-      color: colors.blue_100,
+      color: color.blue_100,
     },
   },
 };
 
 export const layoutThemeDark = {
   background: {
-    color: colors.purple_400,
+    color: color.purple_400,
   },
   body: {
     background: {
-      color: colors.stone_900,
+      color: color.stone_900,
     },
   },
   selection: {
     background: {
-      color: colors.stone_700,
+      color: color.stone_700,
     },
   },
 };

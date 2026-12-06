@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const iconThemeBase = {
   checkbox: {
@@ -8,12 +8,12 @@ export const iconThemeBase = {
 
 export const iconThemeLight = {
   checkbox: {
-    color: colors.green_500,
+    color: color.green_500,
   },
 };
 
 export const iconThemeDark = {
   checkbox: {
-    color: colors.green_300,
+    color: color.green_300,
   },
 };
