@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { ActionAndModalProps } from "./action-and-modal-props";
 
@@ -8,6 +8,8 @@ export function ActionAndModal(props: ActionAndModalProps) {
   const { action: Action, modal: Modal } = props;
 
   const [isOpen, setIsOpen] = useState(false);
+
+  const modalActionRef = useRef<null>(null);
 
   function handleSearchButtonClick() {
     setIsOpen(!isOpen);
@@ -19,9 +21,11 @@ export function ActionAndModal(props: ActionAndModalProps) {
 
   return (
     <>
-      <Action onClick={handleSearchButtonClick} />
+      <Action ref={modalActionRef} onClick={handleSearchButtonClick} />
 
-      {isOpen && <Modal onClose={handleModalClose} />}
+      {isOpen && (
+        <Modal onClose={handleModalClose} triggerRef={modalActionRef} />
+      )}
     </>
   );
 }

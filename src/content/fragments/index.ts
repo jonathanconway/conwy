@@ -2,6 +2,7 @@ export * from "./about-me";
 export * from "./articles";
 export * from "./checklists";
 export * from "./commentaries";
+export * from "./commentary";
 export * from "./communities";
 export * from "./contact";
 export * from "./contact-pgp";

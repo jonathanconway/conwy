@@ -30,6 +30,7 @@ export * from "./footer";
 export * from "./group";
 export * from "./header";
 export * from "./heading";
+export * from "./home";
 export * from "./icon-button";
 export * from "./icon";
 export * from "./ideas";

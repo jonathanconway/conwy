@@ -1,12 +1,11 @@
 import { commentariesRoute } from "@/app/routes";
-import {
-  Commentaries,
-  MdxContainer,
-  Page,
-  ResponsiveMdHalf,
-} from "@/components";
 import { commentariesFragment } from "@/content";
 import { Commentary as Commentary_, ContentLinkInfo, Slug } from "@/framework";
+
+import { MdxContainer } from "../../mdx";
+import { Page } from "../../page";
+import { ResponsiveMdHalf } from "../../responsive";
+import { Commentaries } from "../commentaries";
 
 interface CommentariesPageProps {
   readonly commentaries: Commentary_[];

@@ -1,23 +1,11 @@
 import { promptsRoute } from "@/app/routes";
-import {
-  MdxContainer,
-  Page,
-  PromptsList,
-  ResponsiveMdHalf,
-} from "@/components";
-import * as contentMap_ from "@/content";
-import { promptsFragment, site } from "@/content";
-import * as promptsMap from "@/content/prompts";
-import {
-  ContentAnchorLinkAndInfo,
-  ContentAnchorsMap,
-  ContentMap,
-  Prompt as Prompt_,
-  Slug,
-  reduceContentsAnchorLinkAndInfos,
-} from "@/framework";
+import { promptsFragment } from "@/content";
+import { ContentAnchorLinkAndInfo, Prompt as Prompt_, Slug } from "@/framework";
 
-import contentAnchorsMap_ from "../../../../builder-out/content-anchors.json";
+import { MdxContainer } from "../../mdx";
+import { Page } from "../../page";
+import { PromptsList } from "../../prompts";
+import { ResponsiveMdHalf } from "../../responsive";
 
 interface PromptsPageProps {
   readonly prompts: readonly Prompt_[];

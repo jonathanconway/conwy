@@ -1,6 +1,6 @@
 import { ComplexStyleRule } from "@vanilla-extract/css";
 
-import { rounded } from "../styling";
+import { rounded, zIndex } from "../styling";
 import { vars } from "../theme";
 
 export const container: ComplexStyleRule = {
@@ -32,4 +32,5 @@ export const iconContainer: ComplexStyleRule = {
   width: "1.5rem",
   display: "flex",
   alignItems: "center",
+  zIndex: zIndex.textBox.iconContainer,
 };

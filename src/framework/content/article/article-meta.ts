@@ -19,6 +19,4 @@ export interface ArticleMeta extends PostMetaBase<ArticleMetaExtensions> {
 
   readonly socialLinks: readonly SocialLink[];
   readonly tags: readonly PostTag[];
-
-  readonly isPinned?: boolean;
 }

@@ -1,14 +1,12 @@
 import { quotesRoute } from "@/app/routes";
-import {
-  MdxContainer,
-  QuotesList,
-  ResponsiveMdHalf,
-  Stack,
-} from "@/components";
 import { quotesFragment } from "@/content";
 import { ContentAnchorLinkAndInfo, Quote } from "@/framework";
 
+import { MdxContainer } from "../../mdx";
 import { Page } from "../../page";
+import { QuotesList } from "../../quote";
+import { ResponsiveMdHalf } from "../../responsive";
+import { Stack } from "../../stack";
 
 interface QuotesPageProps {
   readonly quotes: readonly Quote[];

@@ -2,11 +2,8 @@ import {
   commentariesRoute,
   createCommentariesCommentaryRoute,
 } from "@/app/routes";
-import {
-  Commentary as Commentary_,
-  ContentLinkInfo,
-  getContentLinkInfo,
-} from "@/framework";
+import { commentaryFragment } from "@/content";
+import { Commentary as Commentary_, ContentLinkInfo } from "@/framework";
 
 import { Page } from "../../page";
 import { Commentary } from "../commentary";
@@ -31,6 +28,8 @@ export function CommentaryPage(props: CommentaryPage) {
         />
       }
     >
+      {commentaryFragment.content}
+
       <Commentary commentary={commentary} />
     </Page>
   );

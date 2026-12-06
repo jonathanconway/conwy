@@ -1,37 +1,23 @@
 "use client";
 
-import { Post, PostTag, PostTags } from "@/framework";
-
 import { Link } from "../../link";
 import { Stack } from "../../stack";
 import { Text, TextTypes } from "../../text";
 
+import { ArticlesRecentListProps } from "./articles-recent-list-props";
 import { ArticlesRecentListSection } from "./articles-recent-list-section";
-
-interface ArticlesRecentListProps {
-  readonly items: readonly Post[];
-}
-
-const RECENTS_SECTION_TAGS: readonly PostTag[] = [
-  PostTags.AI,
-  PostTags.SoftwareDevelopment,
-  PostTags.SoftwareEngineering,
-  PostTags.Design,
-  PostTags.Learning,
-  PostTags.Life,
-  PostTags.Finance,
-  PostTags.Business,
-];
+import { RECENTS_SECTION_TAGS } from "./articles-recent-list.consts";
 
 export function ArticlesRecentList(props: ArticlesRecentListProps) {
-  const { items } = props;
+  const { articles, micros } = props;
 
   return (
     <Stack gap={2}>
       {RECENTS_SECTION_TAGS.map((postTag) => (
         <ArticlesRecentListSection
           key={postTag}
-          items={items}
+          articles={articles}
+          micros={micros}
           postTag={postTag}
         />
       ))}

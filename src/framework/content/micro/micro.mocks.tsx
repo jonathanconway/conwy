@@ -1,32 +1,26 @@
 import { ContentTypes } from "../content-type";
-import { SocialLinkTypes } from "../social-link";
+import { createContentMdxFragmentMock } from "../content.mocks";
+import { createDateStringMock } from "../date.mocks";
+import { PostTags } from "../post";
+import { createSlugMock } from "../slug.mocks";
+import { createSocialLinkMock } from "../social-link";
 
 import { Micro } from "./micro";
 
-export function createMicroMock(): Micro {
+export function createMicroMock(variation = 0): Micro {
   return {
     type: ContentTypes.Micro,
-    content: (
-      <>
-        Observing the state of front end applications running in production can
-        boost troubleshooting / debugging.
-      </>
-    ),
+    content: createContentMdxFragmentMock(variation),
     meta: {
-      createdDate: "2023-09-02",
-      slug: "front-end-observability",
-      tags: ["software-development"],
-      socialLinks: [
-        {
-          type: SocialLinkTypes.LinkedIn,
-          url: "https://linkedin.com/in/jonathanconway",
-        },
-        {
-          type: SocialLinkTypes.GitHub,
-          url: "https://linkedin.com/in/jonathanconway",
-        },
-      ],
+      createdDate: createDateStringMock(variation),
+      slug: createSlugMock(variation, "micro-slug"),
+      tags: [PostTags.SoftwareDevelopment],
+      socialLinks: [createSocialLinkMock(0), createSocialLinkMock(1)],
       discussionLinks: [],
     },
   };
+}
+
+export function createMicrosMock(): readonly Micro[] {
+  return [0, 1, 2, 3].map(createMicroMock);
 }

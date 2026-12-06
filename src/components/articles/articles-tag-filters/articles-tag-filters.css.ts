@@ -1,6 +1,6 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import { colors, filters, media, rounded } from "../../styling";
+import { colors, filter, media, rounded } from "../../styling";
 import { vars } from "../../theme";
 
 export const container = style({
@@ -35,7 +35,7 @@ export const tagFilterBox = style({
 });
 
 globalStyle(`${tagFilter}:hover ${tagFilterBox}`, {
-  filter: filters.brightness_125,
+  filter: filter.brightness_125,
 });
 
 export const tagFilterBoxSelected = style({

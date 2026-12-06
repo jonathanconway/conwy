@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { media } from "../../styling";
+import { media, zIndex } from "../../styling";
 import { vars } from "../../theme";
 
 export const container = style({
@@ -18,7 +18,7 @@ export const container = style({
       width: "10rem",
       paddingTop: "0.5rem",
       paddingBottom: "0.5rem",
-      zIndex: 20,
+      zIndex: zIndex.header.headerNav.container.media.sm,
       paddingLeft: "0.5rem",
       paddingRight: "0.5rem",
       boxShadow:

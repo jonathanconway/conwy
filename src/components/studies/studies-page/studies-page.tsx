@@ -1,14 +1,13 @@
 import { Suspense } from "react";
 
 import { studiesRoute } from "@/app/routes";
-import {
-  MdxContainer,
-  Page,
-  ResponsiveMdHalf,
-  Stack,
-  StudiesList,
-} from "@/components";
 import { studiesFragment } from "@/content";
+
+import { MdxContainer } from "../../mdx";
+import { Page } from "../../page";
+import { ResponsiveMdHalf } from "../../responsive";
+import { Stack } from "../../stack";
+import { StudiesList } from "../../studies";
 
 export function StudiesPage() {
   return (

@@ -1,8 +1,8 @@
 import { createToolsToolRoute, toolsRoute } from "@/app/routes";
-import { ToolsListItem } from "@/components";
 import { Tool } from "@/framework";
 
 import { Page } from "../../page";
+import { ToolsListItem } from "../../tools";
 
 interface ToolPageProps {
   readonly tool: Tool;

@@ -3,7 +3,7 @@ import { globalStyle, style } from "@vanilla-extract/css";
 import { rems } from "@/framework/css";
 
 import * as boxMixins from "../../box/box.mixins";
-import { media, rounded } from "../../styling";
+import { media, rounded, zIndex } from "../../styling";
 import * as textSizeConsts from "../../text/text-size/text-size.consts";
 
 export const container = style({
@@ -74,7 +74,7 @@ export const toolbar = style({
   position: "absolute",
   top: "1rem",
   right: "1rem",
-  zIndex: 1,
+  zIndex: zIndex.code.codeSyntax.toolbar,
 });
 
 globalStyle(

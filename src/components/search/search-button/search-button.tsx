@@ -9,6 +9,7 @@ import { SearchButtonProps } from "./search-button-props";
 export function SearchButton(props: SearchButtonProps) {
   return (
     <IconButton
+      ref={props.ref}
       appearance={ButtonAppearances.None}
       icon={IconTypes.Search}
       aria-label="Search"

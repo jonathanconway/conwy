@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { colors } from "../styling";
+import { colors, zIndex } from "../styling";
 
 export const backdrop = style({
   position: "fixed",
@@ -9,6 +9,6 @@ export const backdrop = style({
   right: 0,
   bottom: 0,
   left: 0,
-  zIndex: 10,
+  zIndex: zIndex.backdrop,
   backgroundColor: colors.black_50,
 });

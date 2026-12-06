@@ -1,4 +1,4 @@
-import { colors } from "../styling";
+import { color } from "../styling";
 
 export const tooltipThemeBase = {
   color: "",
@@ -8,15 +8,15 @@ export const tooltipThemeBase = {
 };
 
 export const tooltipThemeLight = {
-  color: colors.stone_200,
+  color: color.stone_200,
   background: {
-    color: colors.stone_800,
+    color: color.stone_800,
   },
 };
 
 export const tooltipThemeDark = {
-  color: colors.stone_800,
+  color: color.stone_800,
   background: {
-    color: colors.white,
+    color: color.white,
   },
 };

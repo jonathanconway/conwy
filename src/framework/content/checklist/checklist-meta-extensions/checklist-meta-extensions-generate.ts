@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 
 import { removeNonAlphaNumeric } from "../../../utils/non-alpha-numeric-remove";
 import { convertReactNodeToString } from "../../../utils/react-node-to-string-convert";
-import { REGEXP_WHITESPACE } from "../../../utils/regexp";
+import { WHITESPACE_REGEXP } from "../../../utils/regexp";
 import { sentenceCase } from "../../../utils/strings";
 import {
   Tree,
@@ -265,7 +265,7 @@ function produceChecklistTagGroups(
 
 function parseChecklistItemTags(checklistItemText: string) {
   const checklistItemTagNames = checklistItemText
-    .split(REGEXP_WHITESPACE)
+    .split(WHITESPACE_REGEXP)
     .map(trim)
     .filter(checkIsNotNil)
     .filter((part) => part.startsWith("#"))

@@ -1,37 +1,45 @@
-import { ArticleMeta } from "@/framework";
+import { Article } from "@/framework";
 
 import { ContentListItemSmall } from "../../../content-list";
 import { DateFormats, DateView } from "../../../date";
 import { Image } from "../../../image";
-import { LinkBox, LinkBoxTitle, LinkBoxTitleSizes } from "../../../link-box";
+import {
+  LinkBox,
+  LinkBoxSizes,
+  LinkBoxTitle,
+  LinkBoxTitleSizes,
+} from "../../../link-box";
 import { Text, TextTypes } from "../../../text";
 
 import * as styles from "./articles-list-item-small.css";
 
 export interface ArticlesListItemSmallProps {
-  readonly articleMeta: ArticleMeta;
+  readonly article: Article;
 }
 
 export function ArticlesListItemSmall(props: ArticlesListItemSmallProps) {
-  const date = props.articleMeta.updatedDate ?? props.articleMeta.createdDate;
+  const { article } = props;
+  const { meta } = article;
+  const date = meta.updatedDate ?? meta.createdDate;
 
   return (
     <LinkBox
-      href={`articles/${props.articleMeta.slug}`}
+      href={`articles/${meta.slug}`}
       tooltip={{
-        contents: props.articleMeta.title,
+        contents: meta.title,
         hideIfChildrenNotOverflowing: true,
       }}
       iconSlot={
-        props.articleMeta.smallImage && (
-          <Image image={props.articleMeta.smallImage} width={20} height={20} />
+        meta.smallImage && (
+          <Image image={meta.smallImage} width={20} height={20} />
         )
       }
+      size={LinkBoxSizes.Small}
     >
       <ContentListItemSmall
         mainSlot={
           <LinkBoxTitle size={LinkBoxTitleSizes.Small}>
-            {props.articleMeta.title}
+            {meta.title}
           </LinkBoxTitle>
         }
         asideSlot={

@@ -2,24 +2,15 @@
 
 import { MouseEvent } from "react";
 
-import { cn } from "@/framework";
-
 import { Link } from "../link";
 import { withTooltip } from "../tooltip";
 
 import { LinkBoxProps } from "./link-box-props";
-import { LinkBoxSizes } from "./link-box-sizes";
-import * as styles from "./link-box.css";
+import { generateLinkBoxClassName } from "./link-box.utils";
 
 export function LinkBox_(props: LinkBoxProps) {
   const {
-    className = cn(
-      {
-        [LinkBoxSizes.Small]: styles.linkBoxSmall,
-        [LinkBoxSizes.Medium]: styles.linkBox,
-      }[props.size ?? LinkBoxSizes.Medium],
-      props.hasMaxWidth ? styles.linkBoxMaxWidth : null,
-    ),
+    className = generateLinkBoxClassName(props),
     hasMaxWidth,
     href,
     size,

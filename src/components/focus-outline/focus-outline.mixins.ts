@@ -1,5 +1,6 @@
 import { ComplexStyleRule, GlobalStyleRule } from "@vanilla-extract/css";
 
+import { zIndex } from "../styling";
 import { vars } from "../theme";
 
 const focusOutlineWidth = 3;
@@ -20,5 +21,5 @@ export const focusOutlineAfter: ComplexStyleRule & GlobalStyleRule = {
   borderRadius: `${focusOutlineWidth}px`,
   outline: `solid ${focusOutlineWidth}px ${vars.focusOutline.outer.border.color}`,
   outlineOffset: `${focusOutlineWidth - 2}px`,
-  zIndex: 1000,
+  zIndex: zIndex.focusOutline.focusOutlineAfter,
 };

@@ -1,7 +1,7 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
 import * as iconMixins from "../../icon/icon.mixins";
-import { colors, media } from "../../styling";
+import { colors, media, zIndex } from "../../styling";
 import { vars } from "../../theme";
 
 export const hiddenCheckbox = style({
@@ -62,7 +62,7 @@ export const menuBackdrop = style({
   right: 0,
   bottom: 0,
   left: 0,
-  zIndex: 10,
+  zIndex: zIndex.header.headerHamburger.menuBackdrop,
   backgroundColor: colors.black_50,
 });
 

@@ -7,13 +7,13 @@ import { Article, Post } from "@/framework";
 import { ContentList, ContentListSmall } from "../../content-list";
 import { useTagFiltersResults } from "../../filters";
 import { MicrosPageListItem } from "../../micros";
-import {
-  ARTICLES_RECENT_LIST_REST_COUNT,
-  ARTICLES_RECENT_LIST_TILE_COUNT,
-} from "../articles.const";
 
 import { ArticlesListItem } from "./articles-list-item";
 import { ArticlesListItemSmall } from "./articles-list-item-small";
+import {
+  ARTICLES_LIST_REST_COUNT,
+  ARTICLES_LIST_TOP_COUNT,
+} from "./articles-list.const";
 
 interface ArticlesListProps {
   readonly posts: readonly Post[];
@@ -35,20 +35,20 @@ export function ArticlesList(props: ArticlesListProps) {
     "desc",
   );
 
-  const itemsTiled = itemsSorted
+  const itemsTop = itemsSorted
     .filter((item) => item.meta.isPinned)
-    .slice(0, ARTICLES_RECENT_LIST_TILE_COUNT);
-  const itemsRest = difference(itemsSorted, itemsTiled)
+    .slice(0, ARTICLES_LIST_TOP_COUNT);
+  const itemsRest = difference(itemsSorted, itemsTop)
     .filter((item) => item.type === "article")
     .slice(
       0,
-      limitSmallListItems ? ARTICLES_RECENT_LIST_REST_COUNT : undefined,
+      limitSmallListItems ? ARTICLES_LIST_REST_COUNT : undefined,
     ) as Article[];
 
   return (
     <>
       <ContentList>
-        {itemsTiled
+        {itemsTop
           .map((item) => (
             <ArticlesListItemSwitch key={item.meta.slug} post={item} />
           ))
@@ -57,7 +57,7 @@ export function ArticlesList(props: ArticlesListProps) {
 
       <ContentListSmall>
         {itemsRest.map((item) => (
-          <ArticlesListItemSmall key={item.meta.slug} articleMeta={item.meta} />
+          <ArticlesListItemSmall key={item.meta.slug} article={item} />
         ))}
       </ContentListSmall>
     </>

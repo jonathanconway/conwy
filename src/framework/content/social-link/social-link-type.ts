@@ -20,6 +20,8 @@ export const SocialLinkTypes = {
   YouTube: "youtube",
 } as const;
 
+// todo: rename to be more specific; e.g. Mastodon => MastodonToot
+// todo: add linkedin pulse, profile types
 export const SocialLinkLabels = {
   [SocialLinkTypes.Dev]: "DEV.to",
   [SocialLinkTypes.DevTalk]: "DevTalk",

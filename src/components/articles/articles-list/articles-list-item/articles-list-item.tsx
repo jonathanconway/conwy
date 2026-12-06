@@ -7,7 +7,7 @@ import {
   ContentListItemType,
 } from "../../../content-list";
 import { DateView } from "../../../date";
-import { LinkBox, LinkBoxTitle } from "../../../link-box";
+import { LinkBox, LinkBoxSizes, LinkBoxTitle } from "../../../link-box";
 import { SocialLinksIcons } from "../../../social-links";
 import { Text, TextTypes } from "../../../text";
 
@@ -32,7 +32,7 @@ export function ArticlesListItem(props: ArticlesListItemProps) {
   const date = updatedDate ?? createdDate;
 
   return (
-    <LinkBox href={`articles/${slug}`}>
+    <LinkBox href={`articles/${slug}`} size={LinkBoxSizes.Large}>
       <ContentListItem
         mainSlot={
           <>

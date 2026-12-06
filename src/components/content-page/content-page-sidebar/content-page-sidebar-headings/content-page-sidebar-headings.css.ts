@@ -32,8 +32,8 @@ export const listItemSelected = style({
 
 export const link = style({
   ...linkMixins.link,
-  overflow: "hidden",
   textOverflow: "ellipsis",
+  width: "100%",
 
   "@media": {
     [media.lgAndUp]: {

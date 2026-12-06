@@ -11,8 +11,8 @@ export const backdrop: ComplexStyleRule = {
   right: 0,
   bottom: 0,
   left: 0,
-  zIndex: 0,
   backgroundColor: colors.black_50,
+  zIndex: zIndex.modal.backdrop,
 };
 
 export const modal: ComplexStyleRule = {
@@ -20,7 +20,7 @@ export const modal: ComplexStyleRule = {
   display: "flex",
   flexDirection: "column",
   gap: "1rem",
-  zIndex: 10,
+  zIndex: zIndex.modal.modal,
   margin: "auto",
   padding: "1rem",
   ...rounded.lg,

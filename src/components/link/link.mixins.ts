@@ -3,11 +3,9 @@ import { ComplexStyleRule } from "@vanilla-extract/css";
 import { rems } from "@/framework/css";
 
 import * as buttonMixins from "../button/button.mixins";
-import { focusOutline } from "../focus-outline";
 import * as iconMixins from "../icon/icon.mixins";
 import { media } from "../styling";
 import * as textSizeConsts from "../text/text-size/text-size.consts";
-import * as textSizeMixins from "../text/text-size/text-size.mixins";
 import * as textWeightMixins from "../text/text-weight/text-weight.mixins";
 import { vars } from "../theme";
 
@@ -76,7 +74,6 @@ export const link: ComplexStyleRule = {
   ...linkBase,
   ...linkDecoration,
   ...linkColor,
-  ...focusOutline,
 
   ":hover": {
     ...linkHover,
@@ -117,6 +114,8 @@ export const linkContainer = {
 export const linkInnerContainer = {
   display: "inline-block",
   flex: 1,
+  textOverflow: "ellipsis",
+  overflow: "hidden",
 };
 
 export const linkInnerContainerAll = {

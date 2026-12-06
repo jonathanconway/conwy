@@ -1,5 +1,7 @@
 import { ComplexStyleRule } from "@vanilla-extract/css";
 
+import { rems } from "@/framework/css";
+
 import { media, rounded } from "../styling";
 import { vars } from "../theme";
 
@@ -34,8 +36,18 @@ export const linkBox: ComplexStyleRule = {
 };
 
 export const linkBoxSmall: ComplexStyleRule = {
-  color: vars.text.body.color,
+  minHeight: rems(2.5),
 };
+
+export const linkBoxMedium: ComplexStyleRule = {
+  minHeight: rems(3.75),
+};
+
+export const linkBoxLarge: ComplexStyleRule = {
+  minHeight: rems(9),
+};
+
+export const linkBoxAuto: ComplexStyleRule = {};
 
 export const linkBoxMaxWidth: ComplexStyleRule = {
   maxWidth: "30rem",

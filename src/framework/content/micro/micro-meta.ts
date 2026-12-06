@@ -13,6 +13,4 @@ export interface MicroMeta extends PostMetaBase {
 
   readonly socialLinks: readonly SocialLink[];
   readonly tags: readonly PostTag[];
-
-  readonly isPinned?: boolean;
 }

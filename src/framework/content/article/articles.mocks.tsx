@@ -1,63 +1,32 @@
+import {
+  createShortBlurbTextMock,
+  createTextTitleMock,
+} from "@/framework/utils";
+
 import { ContentTypes } from "../content-type";
-import { PostTags } from "../post";
-import { SocialLinkTypes } from "../social-link";
+import { createDateStringMock } from "../date.mocks";
+import { PostTags, createPostDiscussionLinkMock } from "../post";
+import { createSlugMock } from "../slug.mocks";
+import { createSocialLinkMock } from "../social-link";
 
 import { Article } from "./article";
 
-export function createArticleMock(): Article {
+export function createArticleMock(variation = 0): Article {
   return {
     type: ContentTypes.Article,
     content: <></>,
     meta: {
-      slug: "front-end-observability",
-      title: "Front end observability",
-      blurb: `Observing the state of front end applications running in production can boost troubleshooting / debugging.`,
-      createdDate: "2023-09-02",
+      slug: createSlugMock(variation, "article-slug"),
+      title: createTextTitleMock(variation),
+      blurb: createShortBlurbTextMock(variation),
+      createdDate: createDateStringMock(variation),
       tags: [PostTags.SoftwareDevelopment],
-      socialLinks: [
-        {
-          type: SocialLinkTypes.LinkedIn,
-          url: "https://linkedin.com/in/jonathanconway",
-        },
-        {
-          type: SocialLinkTypes.GitHub,
-          url: "https://linkedin.com/in/jonathanconway",
-        },
-      ],
-      discussionLinks: [
-        {
-          type: SocialLinkTypes.Dev,
-          url: "https://dev.to/conw_y/towards-zero-bugs-1bop#comments",
-          commentCount: 25,
-          likeCount: 207,
-        },
-      ],
-    },
-  };
-}
-
-export function createArticleMock2(): Article {
-  return {
-    type: ContentTypes.Article,
-    content: <></>,
-    meta: {
-      slug: "streamlining-code-reviews",
-      title: "Streamlining code reviews",
-      blurb:
-        "Having a good code review process can make code reviews easier, more enjoyable and higher quality",
-      createdDate: "2023-08-06",
-      tags: [PostTags.SoftwareDevelopment, PostTags.Design],
-      socialLinks: [
-        {
-          type: SocialLinkTypes.LinkedIn,
-          url: "https://www.linkedin.com/pulse/streamlining-code-reviews-jonathan-conway",
-        },
-      ],
-      discussionLinks: [],
+      socialLinks: [createSocialLinkMock(0), createSocialLinkMock(1)],
+      discussionLinks: [createPostDiscussionLinkMock(0)],
     },
   };
 }
 
 export function createArticlesMock() {
-  return [createArticleMock(), createArticleMock2()];
+  return [0, 1, 2, 3, 4, 5, 6].map(createArticleMock);
 }

@@ -1,16 +1,13 @@
 import { toolsRoute } from "@/app/routes";
-import {
-  Breakpoints,
-  MdxContainer,
-  Page,
-  ResponsiveStack,
-  Stack,
-  StackDirections,
-  ToolsList,
-  ToolsSections,
-} from "@/components";
 import { toolsFragment, toolsSidebarFragment } from "@/content";
 import { Tool } from "@/framework";
+
+import { MdxContainer } from "../../mdx";
+import { Page } from "../../page";
+import { ResponsiveStack } from "../../responsive";
+import { Stack, StackDirections } from "../../stack";
+import { Breakpoints } from "../../styling";
+import { ToolsList, ToolsSections } from "../../tools";
 
 interface ToolsPageProps {
   readonly tools: readonly Tool[];

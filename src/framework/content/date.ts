@@ -1,3 +1,5 @@
+// todo: move to date folder
+// todo: split DateString from Date
 /**
  * Credit: https://blog.logrocket.com/handling-date-strings-typescript/
  */
@@ -36,4 +38,8 @@ export const DATE_STRING_FORMAT = "yyyy-MM-dd";
 
 export function checkIsDateString(input: string): input is DateString {
   return DateTime.fromFormat(input, DATE_STRING_FORMAT).isValid;
+}
+
+export function formatAsDateString(input: Date): DateString {
+  return DateTime.fromJSDate(input).toFormat(DATE_STRING_FORMAT) as DateString;
 }

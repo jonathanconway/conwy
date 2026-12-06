@@ -1,0 +1,2 @@
+export const ARTICLES_LIST_TOP_COUNT = 9;
+export const ARTICLES_LIST_REST_COUNT = 18;
