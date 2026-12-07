@@ -2,6 +2,7 @@ export * from "./array";
 export * from "./assert";
 export * from "./async";
 export * from "./class-names";
+export * from "./enum";
 export * from "./hashing";
 export * from "./hoc";
 export * from "./json";
