@@ -1,6 +1,7 @@
 import { cn } from "@/framework";
 
-import { Icon, IconTypes } from "../icon";
+import { FocusOutline } from "../focus-outline";
+import { Icon } from "../icon";
 
 import { TextBoxProps } from "./text-box-props";
 import * as styles from "./text-box.css";
@@ -26,6 +27,7 @@ export function TextBox(props: TextBoxProps) {
           <Icon icon={icon} />
         </span>
       )}
+
       <input
         type="text"
         value={textBoxProps.value}
@@ -33,6 +35,8 @@ export function TextBox(props: TextBoxProps) {
         onChange={textBoxProps.handleChange}
         {...restProps}
       />
+
+      <FocusOutline />
     </div>
   );
 }

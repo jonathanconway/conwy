@@ -6,10 +6,11 @@ import { mdx } from "../mdx-container/mdx-container.css";
 
 globalStyle(`${mdx} pre[class*=language-][class*=language-]`, {
   ...textMixins.preFormattedInner,
-  ...focusOutlineMixins.focusOutline,
+  ...focusOutlineMixins.focusOutlineRoot,
   overflow: "unset",
 });
 
 globalStyle(`${mdx} pre code`, {
   border: "none",
+  outline: "none",
 });

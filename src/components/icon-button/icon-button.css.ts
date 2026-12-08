@@ -1,35 +1,14 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
-import * as buttonStyles from "../button/button.css";
-import * as buttonMixins from "../button/button.mixins";
-import * as iconMixins from "../icon/icon.mixins";
-import { rounded } from "../styling";
+import * as mixins from "./icon-button.mixins";
 
-export const iconButtonBase = style({
-  ...buttonMixins.buttonBase,
-  display: "inline-flex",
-  alignItems: "center",
-  alignContent: "center",
-  justifyContent: "center",
-  ...rounded.regular,
-  width: "1.5rem",
-  height: "1.5rem",
-  padding: "0.25rem",
-});
+export const iconButtonBase = style(mixins.iconButtonBase);
 
-export const iconButtonAppearanceRegular = style({
-  borderWidth: "1px",
-});
+export const iconButtonAppearanceRegular = style(
+  mixins.iconButtonAppearanceRegular,
+);
 
-const filterBrightness2_5 = {
-  filter: "brightness(2.5)",
-};
-
-export const iconButtonAppearanceNone = style({
-  borderWidth: "0",
-  background: "none",
-  padding: 0,
-});
+export const iconButtonAppearanceNone = style(mixins.iconButtonAppearanceNone);
 
 globalStyle(
   [
@@ -37,21 +16,15 @@ globalStyle(
     `${iconButtonAppearanceNone}:focus span`,
     `${iconButtonAppearanceNone}:active span`,
   ].join(", "),
-  filterBrightness2_5,
+  mixins.filterBrightness2_5,
 );
 
-export const iconButtonSelected = buttonStyles.buttonSelected;
+export const iconButtonSelected = style(mixins.iconButtonSelected);
 
-export const iconButtonUnselected = buttonStyles.buttonUnselected;
+export const iconButtonUnselected = style(mixins.iconButtonUnselected);
 
-export const iconButtonDisabled = style({
-  pointerEvents: "none",
-});
+export const iconButtonDisabled = style(mixins.iconButtonDisabled);
 
-export const icon = style({
-  ...iconMixins.iconContainer,
-});
+export const icon = style(mixins.icon);
 
-export const iconButtonIconDisabled = style({
-  opacity: 0.3,
-});
+export const iconButtonIconDisabled = style(mixins.iconButtonIconDisabled);

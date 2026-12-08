@@ -7,13 +7,15 @@ import { KeyboardKeys } from "@/framework/utils/keyboard";
 
 import * as styles from "./focus-outline-theme.css";
 
-function setFocusOutline(isEnabled: boolean) {
-  if (isEnabled) {
-    if (
-      !window.document.body.classList.contains(
-        styles.themeFocusOutlineEnabledClass,
-      )
-    ) {
+export function checkIsFocusOutlineEnabled() {
+  return window.document.body.classList.contains(
+    styles.themeFocusOutlineEnabledClass,
+  );
+}
+
+export function setFocusOutline(enabled: boolean) {
+  if (enabled) {
+    if (!checkIsFocusOutlineEnabled()) {
       window.document.body.classList.add(styles.themeFocusOutlineEnabledClass);
     }
   } else {
@@ -30,9 +32,6 @@ export function useFocusOutline() {
     switch (event.key) {
       case KeyboardKeys.Tab:
         setFocusOutline(true);
-        break;
-      case KeyboardKeys.Escape:
-        setFocusOutline(false);
         break;
     }
   };

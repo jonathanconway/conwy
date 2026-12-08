@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  FocusEventHandler,
+  KeyboardEventHandler,
   MouseEvent,
   MouseEventHandler,
   RefObject,
@@ -11,23 +13,27 @@ import {
 import { KeyboardKeys } from "@/framework";
 
 import { isBackdrop } from "../backdrop";
+import { setFocusOutline } from "../focus-outline";
 
-import { useModalFocusTrap } from "./modal-focus-trap/use-modal-focus-trap.hook";
+import { useModalFocusTrap } from "./modal-focus-trap-sink";
 import { ModalProps } from "./modal-props";
 
 type UseModalParams = ModalProps;
 
 interface UseModalResult {
-  readonly modalRef: RefObject<HTMLDialogElement | null>;
+  readonly modalCloseButtonRef: RefObject<HTMLButtonElement | null>;
 
-  readonly handleTrapInputFocus: VoidFunction;
+  readonly handleTrapInputFocus: FocusEventHandler;
+  readonly handleTrapInputKeyDown: KeyboardEventHandler;
+
   readonly handleBackdropClick: MouseEventHandler;
 
   readonly closeModal: VoidFunction;
 }
 
 export function useModal(params: UseModalParams): UseModalResult {
-  const { modalRef, handleTrapInputFocus } = useModalFocusTrap();
+  const { modalCloseButtonRef, handleTrapInputFocus, handleTrapInputKeyDown } =
+    useModalFocusTrap();
 
   const handleWindowKeyDown = useCallback((event: KeyboardEvent) => {
     switch (event.key) {
@@ -39,7 +45,7 @@ export function useModal(params: UseModalParams): UseModalResult {
   }, []);
 
   useEffect(() => {
-    modalRef.current?.focus();
+    modalCloseButtonRef.current?.focus();
 
     window.addEventListener("keydown", handleWindowKeyDown);
 
@@ -53,7 +59,10 @@ export function useModal(params: UseModalParams): UseModalResult {
   function closeModal() {
     params.onClose?.();
 
-    params.triggerRef?.current?.focus();
+    setFocusOutline(true);
+    setTimeout(() => {
+      params.triggerRef?.current?.focus();
+    });
   }
 
   const handleBackdropClick = (event: MouseEvent<HTMLElement>) => {
@@ -66,9 +75,11 @@ export function useModal(params: UseModalParams): UseModalResult {
   };
 
   return {
-    modalRef,
+    modalCloseButtonRef,
 
     handleTrapInputFocus,
+    handleTrapInputKeyDown,
+
     handleBackdropClick,
 
     closeModal,

@@ -2,23 +2,29 @@
 
 import { Backdrop } from "../backdrop";
 import { Heading, HeadingLevels } from "../heading";
-import { IconTypes } from "../icon";
-import { IconButton } from "../icon-button";
 
-import { ModalFocusTrapSink } from "./modal-focus-trap/modal-focus-trap-sink";
+import { ModalCloseIconButton } from "./modal-close-icon-button";
+import { ModalFocusTrapSink } from "./modal-focus-trap-sink";
 import { ModalProps } from "./modal-props";
 import * as styles from "./modal.css";
 import { useModal } from "./use-modal.hook";
 
 export function Modal(props: ModalProps) {
-  const { modalRef, handleTrapInputFocus, handleBackdropClick } =
-    useModal(props);
+  const {
+    modalCloseButtonRef,
+    handleTrapInputFocus,
+    handleTrapInputKeyDown,
+    handleBackdropClick,
+  } = useModal(props);
 
   return (
     <Backdrop onClick={handleBackdropClick}>
-      <ModalFocusTrapSink onFocus={handleTrapInputFocus} />
+      <dialog className={props.className ?? styles.modal}>
+        <ModalFocusTrapSink
+          onFocus={handleTrapInputFocus}
+          onKeyDown={handleTrapInputKeyDown}
+        />
 
-      <dialog className={props.className ?? styles.modal} ref={modalRef}>
         <header className={styles.modalHeader}>
           {props.title && (
             <Heading level={HeadingLevels.Level3} className={styles.modalTitle}>
@@ -30,27 +36,26 @@ export function Modal(props: ModalProps) {
             <div className={styles.modalToolbar}>
               {props.toolbar}
 
-              <ModalCloseIconButton onClose={props.onClose} />
+              <ModalCloseIconButton
+                onClose={props.onClose}
+                ref={modalCloseButtonRef}
+              />
             </div>
           ) : (
-            <ModalCloseIconButton onClose={props.onClose} />
+            <ModalCloseIconButton
+              onClose={props.onClose}
+              ref={modalCloseButtonRef}
+            />
           )}
         </header>
 
         <div className={styles.modalMain}>{props.children}</div>
 
-        <ModalFocusTrapSink onFocus={handleTrapInputFocus} />
+        <ModalFocusTrapSink
+          onFocus={handleTrapInputFocus}
+          onKeyDown={handleTrapInputKeyDown}
+        />
       </dialog>
     </Backdrop>
-  );
-}
-
-function ModalCloseIconButton(props: ModalProps) {
-  return (
-    <IconButton
-      icon={IconTypes.Close}
-      tooltip={{ contents: "Close" }}
-      onClick={props.onClose}
-    />
   );
 }

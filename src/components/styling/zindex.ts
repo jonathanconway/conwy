@@ -31,6 +31,9 @@ export const zIndex = {
   modal: {
     backdrop: 0,
     modal: 10,
+    focusTrapSink: {
+      input: -20,
+    },
   },
   selectedImageContainer: 20,
   textBox: {
