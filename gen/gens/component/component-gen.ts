@@ -1,26 +1,34 @@
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileWrite,
-  folderWrite,
-  logCommitMessageStructureCreated,
-} from "../../gen-utils";
-import { runPrettier } from "../../run-prettier";
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { componentGenCssThemeTemplate } from "./component-gen-css-theme.template";
 import { componentGenCssTemplate } from "./component-gen-css.template";
 import { componentGenIndexTemplate } from "./component-gen-index.template";
 import { componentGenMixinsTemplate } from "./component-gen-mixins.template";
 import { componentGenMocksTemplate } from "./component-gen-mocks.template";
+import { ComponentGenParams } from "./component-gen-params";
 import { componentGenPropsTemplate } from "./component-gen-props.template";
 import { componentGenReadmeTemplate } from "./component-gen-readme.template";
-import { componentGenSchema } from "./component-gen-schema";
+import { schema } from "./component-gen-schema";
 import { generateComponentGenTemplateParams } from "./component-gen-template-params";
 import { componentGenTsxTemplate } from "./component-gen-tsx.template";
 
-export async function component() {
-  const componentGenParams = await getGenSchemaValues(componentGenSchema);
+export const componentGen: Gen<ComponentGenParams> = {
+  name: "component",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const { runPrettier } = genUtils;
+  const { folderWrite, fileWrite, logCommitMessageStructureCreated } = genUtils;
+
+  const componentGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(componentGenParams)) {
     return;
   }
@@ -28,9 +36,7 @@ export async function component() {
     componentGenParams.value,
   );
 
-  const { path, componentNameKebab } = componentGenTemplateParams;
-  const componentsPath = `src/content/components`;
-  const componentPath = `${componentsPath}/${path}`;
+  const { componentPath, componentNameKebab } = componentGenTemplateParams;
 
   // Component folder
   folderWrite(componentPath);

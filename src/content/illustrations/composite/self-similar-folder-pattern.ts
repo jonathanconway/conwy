@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   cubeDynamicColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const selfSimilarFolderPatternIllustration =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "self-similar-folder-pattern",
     illustrations: [
       folderDynamicColorIllustrationStatic,

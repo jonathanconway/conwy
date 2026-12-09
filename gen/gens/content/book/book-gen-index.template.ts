@@ -1,15 +1,13 @@
 import { BookGenTemplateParams } from "./book-gen-template-params";
 
-export const bookGenIndexTemplate = ({
-  nameRootObject,
-}: BookGenTemplateParams) =>
+export const bookGenIndexTemplate = ({ bookName }: BookGenTemplateParams) =>
   `
 
 import { Book, ContentTypes } from "@/framework";
 
 import { meta } from "./meta";
 
-export const ${nameRootObject}: Book = {
+export const ${bookName}Book: Book = {
   type: ContentTypes.Book,
   meta,
 };

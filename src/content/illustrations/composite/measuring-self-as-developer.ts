@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   girlIsoColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const measuringSelfAsDeveloperIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "measuring-self-as-developer",
     illustrations: [
       tapeMeterIllustrationStatic,

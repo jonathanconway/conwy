@@ -3,15 +3,16 @@ import { kebabCase } from "lodash";
 import {
   ArrayValidator,
   DateStringValidator,
+  GenSchema,
+  GenSchemaFieldTypes,
   StudyCategories,
   StudyStatuses,
   UrlValidator,
 } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
 
 import { StudyGenParams } from "./study-gen-params";
 
-export const studyGenSchema: GenSchema<StudyGenParams> = {
+export const schema: GenSchema<StudyGenParams> = {
   name: "book",
   fields: {
     title: {

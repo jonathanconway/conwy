@@ -1,11 +1,15 @@
 import { kebabCase } from "lodash";
 
-import { BookCategories } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import {
+  BookCategories,
+  BookStatuses,
+  GenSchema,
+  GenSchemaFieldTypes,
+} from "@/framework";
 
 import { BookGenParams } from "./book-gen-params";
 
-export const bookGenSchema: GenSchema<BookGenParams> = {
+export const schema: GenSchema<BookGenParams> = {
   name: "book",
   fields: {
     title: {
@@ -19,6 +23,11 @@ export const bookGenSchema: GenSchema<BookGenParams> = {
     category: {
       type: GenSchemaFieldTypes.Select,
       options: Object.values(BookCategories),
+    },
+    status: {
+      type: GenSchemaFieldTypes.Select,
+      options: Object.values(BookStatuses),
+      default: BookStatuses.Listed,
     },
     url: {
       type: GenSchemaFieldTypes.Text,

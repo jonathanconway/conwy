@@ -1,4 +1,8 @@
-import * as gens from "./gens";
+import { Gen } from "@/framework";
+import { GenSchemaRoot } from "@/framework";
+
+import * as genUtils from "./gen-utils";
+import * as gensMap from "./gens";
 
 const args = process.argv.slice(
   process.argv.findIndex((arg) => arg.endsWith("gen.ts")) + 1,
@@ -15,8 +19,9 @@ const argsMap = Object.fromEntries(
     }),
 );
 
-const genName = args[0];
+const [genName] = args;
 
-const gensMap = gens as Record<string, Function>;
-
-gensMap[genName](argsMap);
+const gen = (gensMap as Record<string, Gen<GenSchemaRoot>>)[genName];
+gen.run({
+  genUtils,
+});

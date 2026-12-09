@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   codeBracesIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const keyboardShortcutsIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "keyboard-shortcuts",
     illustrations: [
       keyboardIllustrationStatic,

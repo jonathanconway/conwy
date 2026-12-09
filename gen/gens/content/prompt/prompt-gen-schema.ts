@@ -1,9 +1,13 @@
-import { assert, generateSlugFromText } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import {
+  GenSchema,
+  GenSchemaFieldTypes,
+  assert,
+  generateSlugFromText,
+} from "@/framework";
 
 import { PromptGenParams } from "./prompt-gen-params";
 
-export const promptGenSchema: GenSchema<PromptGenParams> = {
+export const schema: GenSchema<PromptGenParams> = {
   name: "micro",
   fields: {
     title: {

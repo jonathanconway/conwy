@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   cubeDynamicColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const wireframingTechniquesIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "wireframing-techniques",
     illustrations: [
       pencilFrontColorIllustrationStatic,

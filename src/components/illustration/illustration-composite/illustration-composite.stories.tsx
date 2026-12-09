@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import * as compositesMap from "@/content/illustrations/composite";
-import * as layoutsMap from "@/content/illustrations/layout";
+import * as layoutsMap from "@/framework/content/illustration/illustration-composite-layouts";
 
 import { IllustrationComposite } from "./illustration-composite";
 
@@ -28,7 +28,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     illustration: compositesMap.tailwindThoughtsIllustration,
-    illustrationLayout: layoutsMap.conwyPostIllustrationLayout,
+    illustrationLayout: layoutsMap.conwyIllustrationComposite3CircleLayout,
   },
   render: IllustrationComposite,
 };

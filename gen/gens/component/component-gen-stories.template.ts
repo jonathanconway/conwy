@@ -3,27 +3,27 @@ import { ComponentGenTemplateParams } from "./component-gen-template-params";
 export const componentGenStoriesTemplate = ({
   componentName,
   componentNameKebab,
-  componentPropsMockName,
-  componentStoryPath,
+  componentNamePascal,
+  storybookPath,
 }: ComponentGenTemplateParams) =>
   `
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { ${componentName} } from "./${componentNameKebab}";
-import { ${componentPropsMockName} } from "./${componentNameKebab}.mocks";
+import { create${componentNamePascal}PropsMock } from "./${componentNameKebab}.mocks";
 
 const meta = {
-  title: "Components/${componentStoryPath}",
-  component: ${componentName},
+  title: "${storybookPath}",
+  component: ${componentNamePascal},
   argTypes: {},
-} satisfies Meta<typeof ${componentName}>;
+} satisfies Meta<typeof ${componentNamePascal}>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: ${componentPropsMockName}(),
+  args: create${componentNamePascal}PropsMock(),
 };
 
 `.trim();

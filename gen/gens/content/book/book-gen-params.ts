@@ -1,4 +1,4 @@
-import { Url } from "@/framework";
+import { BookStatus, Url } from "@/framework";
 
 export interface BookGenParams {
   readonly title: string;
@@ -6,5 +6,6 @@ export interface BookGenParams {
 
   readonly authors: readonly string[];
   readonly category?: string;
+  readonly status: BookStatus;
   readonly url?: Url;
 }

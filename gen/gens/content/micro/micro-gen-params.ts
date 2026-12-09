@@ -2,7 +2,7 @@ import { PostTag } from "@/framework";
 
 export interface MicroGenParams {
   readonly content: string;
-  readonly shortBlurb?: string;
+  readonly shortBlurb: string;
   readonly slug: string;
 
   readonly mainLink?: string;

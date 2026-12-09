@@ -1,1 +1,1 @@
-export * from "./illustration-composite.gen";
+export * from "./illustration-composite-gen";

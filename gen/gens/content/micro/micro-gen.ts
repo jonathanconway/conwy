@@ -1,24 +1,36 @@
-import { ContentTypes } from "@/framework";
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileAppendAndSortLines,
-  fileWrite,
-  folderWrite,
-  logCommitMessageContentCreated,
-} from "../../../gen-utils";
-import { runPrettier } from "../../../run-prettier";
+  ContentTypes,
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { microGenContentMdxTemplate } from "./micro-gen-content-mdx.template";
 import { microGenIndexTemplate } from "./micro-gen-index.template";
 import { microGenMetaTemplate } from "./micro-gen-meta.template";
-import { microGenSchema } from "./micro-gen-schema";
+import { MicroGenParams } from "./micro-gen-params";
+import { schema } from "./micro-gen-schema";
 import { generateMicroGenTemplateParams } from "./micro-gen-template-params";
 import { microsGenIndexTemplate } from "./micros-gen-index.template";
 
-export async function micro() {
-  const microGenParams = await getGenSchemaValues(microGenSchema);
+export const microGen: Gen<MicroGenParams> = {
+  name: "micro",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    folderWrite,
+    logCommitMessageContentCreated,
+    runPrettier,
+  } = genUtils;
+
+  const microGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(microGenParams)) {
     return;
   }

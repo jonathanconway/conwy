@@ -1,11 +1,16 @@
 import { kebabCase } from "lodash";
 
-import { ArrayValidator, ProjectSubTypes, UrlValidator } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import {
+  ArrayValidator,
+  GenSchema,
+  GenSchemaFieldTypes,
+  ProjectSubTypes,
+  UrlValidator,
+} from "@/framework";
 
 import { ProjectGenParams } from "./project-gen-params";
 
-export const projectGenSchema: GenSchema<ProjectGenParams> = {
+export const schema: GenSchema<ProjectGenParams> = {
   name: "project",
   fields: {
     title: {

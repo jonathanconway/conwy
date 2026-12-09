@@ -3,10 +3,12 @@ import { DateTime } from "luxon";
 
 import {
   BookCategories,
+  BookStatuses,
   DateString,
   Url,
   assert,
   checkIsDateString,
+  to,
 } from "@/framework";
 
 import { getEnumName } from "../../../gen-utils";
@@ -14,15 +16,15 @@ import { getEnumName } from "../../../gen-utils";
 import { BookGenParams } from "./book-gen-params";
 
 export interface BookGenTemplateParams extends BookGenParams {
-  readonly nameRootObject: string;
+  readonly bookName: string;
   readonly date: DateString;
 
-  readonly title: string;
-  readonly authors: readonly string[];
-  readonly url?: Url;
+  readonly authorsValues: string;
   readonly urlItem: string;
 
   readonly categoryEnumName: string;
+
+  readonly statusEnumName: string;
 }
 
 export function generateBookGenTemplateParams(
@@ -30,13 +32,16 @@ export function generateBookGenTemplateParams(
 ): BookGenTemplateParams {
   const {
     title,
-    category = BookCategories.SoftwareDevelopment,
+    slug,
     authors,
+    category = BookCategories.SoftwareDevelopment,
     url,
+    status,
   } = params;
-  const nameRootObject = `${camelCase(title)}Book`;
 
-  const slug = kebabCase(title);
+  const authorsValues = authors.map(to(JSON.stringify)).join(", ");
+
+  const bookName = camelCase(title);
 
   const date = DateTime.now().toFormat("yyyy-MM-dd");
   assert(checkIsDateString(date));
@@ -45,17 +50,26 @@ export function generateBookGenTemplateParams(
 
   const urlItem = url ? `"${url}"` : "undefined";
 
+  const statusEnumName = getEnumName(BookStatuses, status);
+
   return {
     title,
     slug,
 
     authors,
+    authorsValues,
+
     category,
+    categoryEnumName,
+
     url,
     urlItem,
 
-    nameRootObject,
+    status,
+    statusEnumName,
+
+    bookName,
+
     date,
-    categoryEnumName,
   };
 }

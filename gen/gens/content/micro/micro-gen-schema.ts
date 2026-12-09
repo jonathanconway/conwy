@@ -1,9 +1,14 @@
-import { PostTags, assert, generateSlugFromText } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import {
+  GenSchema,
+  GenSchemaFieldTypes,
+  PostTags,
+  assert,
+  generateSlugFromText,
+} from "@/framework";
 
 import { MicroGenParams } from "./micro-gen-params";
 
-export const microGenSchema: GenSchema<MicroGenParams> = {
+export const schema: GenSchema<MicroGenParams> = {
   name: "micro",
   fields: {
     shortBlurb: {

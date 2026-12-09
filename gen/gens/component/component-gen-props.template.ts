@@ -1,9 +1,9 @@
 import { ComponentGenTemplateParams } from "./component-gen-template-params";
 
 export const componentGenPropsTemplate = ({
-  componentPropsName,
+  componentNamePascal,
 }: ComponentGenTemplateParams) =>
   `
-export interface ${componentPropsName} {};
+export interface ${componentNamePascal}Props {};
 
 `.trim();

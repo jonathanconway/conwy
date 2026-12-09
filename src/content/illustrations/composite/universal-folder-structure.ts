@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   chartDynamicColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 import { flightIllustrationStatic } from "../static/flight";
 
 export const universalFolderStructureIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "universal-folder-structure",
     illustrations: [
       flightIllustrationStatic,

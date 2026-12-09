@@ -1,9 +1,8 @@
-import { UrlValidator } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import { GenSchema, GenSchemaFieldTypes, UrlValidator } from "@/framework";
 
 import { RedirectGenParams } from "./redirect-gen-params";
 
-export const redirectGenSchema: GenSchema<RedirectGenParams> = {
+export const schema: GenSchema<RedirectGenParams> = {
   name: "redirect",
   fields: {
     url: {

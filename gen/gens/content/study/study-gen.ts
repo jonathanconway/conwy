@@ -1,21 +1,33 @@
-import { ContentTypes } from "@/framework";
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileAppendAndSortLines,
-  fileWrite,
-  logCommitMessageContentCreated,
-} from "../../../gen-utils";
-import { runPrettier } from "../../../run-prettier";
+  ContentTypes,
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { studiesGenIndexTemplate } from "./studies-gen-index.template";
 import { studyGenIndexTemplate } from "./study-gen-index.template";
-import { studyGenSchema } from "./study-gen-schema";
+import { StudyGenParams } from "./study-gen-params";
+import { schema } from "./study-gen-schema";
 import { generateStudyGenTemplateParams } from "./study-gen-template-params";
 
-export async function study() {
-  const studyGenParams = await getGenSchemaValues(studyGenSchema);
+export const studyGen: Gen<StudyGenParams> = {
+  name: "study",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    logCommitMessageContentCreated,
+    runPrettier,
+  } = genUtils;
+
+  const studyGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(studyGenParams)) {
     return;
   }

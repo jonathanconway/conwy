@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   labDynamicColorIllustrationStatic,
@@ -6,7 +6,7 @@ import {
   zoomDynamicColorIllustrationStatic,
 } from "../static";
 
-export const flakyTestsIllustration = createIllustrationCompositePost3Circle({
+export const flakyTestsIllustration = createIllustrationComposite3Circle({
   slug: "flaky-tests",
   illustrations: [
     zoomDynamicColorIllustrationStatic,

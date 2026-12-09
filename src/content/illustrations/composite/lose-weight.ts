@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   appleFruitIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const loseWeightIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "lose-weight",
     illustrations: [
       appleFruitIllustrationStatic,

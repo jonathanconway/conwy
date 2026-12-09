@@ -1,2 +1,2 @@
-export * from "./illustration-static";
 export * from "./illustration-composite";
+export * from "./illustration-static";

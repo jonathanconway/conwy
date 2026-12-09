@@ -1,10 +1,10 @@
 import { kebabCase } from "lodash";
 
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import { GenSchema, GenSchemaFieldTypes } from "@/framework";
 
 import { IdeaGenParams } from "./idea-gen-params";
 
-export const ideaGenSchema: GenSchema<IdeaGenParams> = {
+export const schema: GenSchema<IdeaGenParams> = {
   name: "idea",
   fields: {
     title: {

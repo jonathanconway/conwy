@@ -1,8 +1,13 @@
-import { IllustrationStaticGenTemplateParams } from "./illustration.params";
+import { IllustrationStaticGenTemplateParams } from "./illustration-static-gen-template-params";
 
-export default ({ name }: IllustrationStaticGenTemplateParams) =>
-  `
+export function illustrationsIndexGenTemplate(
+  params: IllustrationStaticGenTemplateParams,
+) {
+  const { slug } = params;
 
-export * from "./${name}";
+  return `
+
+export * from "./${slug}";
 
 `.trim();
+}

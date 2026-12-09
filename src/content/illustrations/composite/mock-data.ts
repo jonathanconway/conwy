@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   circlesStackedDynamicGradientIllustrationStatic,
@@ -6,8 +6,8 @@ import {
   sphereDynamicColorIllustrationStatic,
 } from "../static";
 
-export const mockDataIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+export const mockDataIllustrationComposite = createIllustrationComposite3Circle(
+  {
     slug: "mock-data",
     illustrations: [
       circlesStackedDynamicGradientIllustrationStatic,
@@ -15,4 +15,5 @@ export const mockDataIllustrationComposite =
       sphereDynamicColorIllustrationStatic,
     ],
     primaryColor: sphereDynamicColorIllustrationStatic.primaryColor!,
-  });
+  },
+);

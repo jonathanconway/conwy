@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   mapIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const systemsBlueprintIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "systems-blueprint",
     illustrations: [
       mapIllustrationStatic,

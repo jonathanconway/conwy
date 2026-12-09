@@ -11,6 +11,7 @@ export function generateFragmentGenTemplateParams(
   params: FragmentGenParams,
 ): FragmentGenTemplateParams {
   const { slug, content } = params;
+
   const nameRootObject = `${camelCase(slug)}Fragment`;
 
   const name = slug;

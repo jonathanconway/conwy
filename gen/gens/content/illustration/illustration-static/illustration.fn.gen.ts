@@ -1,16 +1,16 @@
-import { IllustrationStaticGenTemplateParams } from "./illustration.params";
+import { IllustrationStaticGenTemplateParams } from "./illustration-static-gen-template-params";
 
 export default ({
-  name,
-  nameCamel,
+  slug,
+  slugCamelCase,
   primaryColor,
 }: IllustrationStaticGenTemplateParams) =>
   `
 
 import { createIllustrationStatic } from "@/framework";
 
-export const ${nameCamel}IllustrationStatic = createIllustrationStatic({
-  slug: "${name}",${
+export const ${slugCamelCase}IllustrationStatic = createIllustrationStatic({
+  slug: "${slug}",${
     primaryColor
       ? `
   primaryColor: "${primaryColor}",

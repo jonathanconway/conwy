@@ -41,6 +41,7 @@ export function generateProjectGenTemplateParams(
 ): ProjectGenTemplateParams {
   const {
     title,
+    slug,
     blurb,
     content,
     subType,
@@ -52,8 +53,6 @@ export function generateProjectGenTemplateParams(
     platforms,
   } = params;
   const nameRootObject = `${camelCase(title)}Project`;
-
-  const slug = kebabCase(title);
 
   const date = DateTime.now().toFormat("yyyy-MM-dd");
   assert(checkIsDateString(date));

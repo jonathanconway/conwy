@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   chatBubbleDynamicGradientIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const betterPullRequestsIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "better-pull-requests",
     illustrations: [
       pullRequestIllustrationStatic,

@@ -1,24 +1,36 @@
-import { ContentTypes } from "@/framework";
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileAppendAndSortLines,
-  fileWrite,
-  folderWrite,
-  logCommitMessageContentCreated,
-} from "../../../gen-utils";
-import { runPrettier } from "../../../run-prettier";
+  ContentTypes,
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { promptGenContentMdxTemplate } from "./prompt-gen-content-mdx.template";
 import { promptGenIndexTemplate } from "./prompt-gen-index.template";
 import { promptGenMetaTemplate } from "./prompt-gen-meta.template";
-import { promptGenSchema } from "./prompt-gen-schema";
+import { PromptGenParams } from "./prompt-gen-params";
+import { schema } from "./prompt-gen-schema";
 import { generatePromptGenTemplateParams } from "./prompt-gen-template-params";
 import { promptsGenIndexTemplate } from "./prompts-gen-index.template";
 
-export async function prompt() {
-  const promptGenParams = await getGenSchemaValues(promptGenSchema);
+export const promptGen: Gen<PromptGenParams> = {
+  name: "prompt",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    folderWrite,
+    logCommitMessageContentCreated,
+    runPrettier,
+  } = genUtils;
+
+  const promptGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(promptGenParams)) {
     return;
   }

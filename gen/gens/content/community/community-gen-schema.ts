@@ -1,11 +1,14 @@
 import { kebabCase } from "lodash";
 
-import { CommunityCategories } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import {
+  CommunityCategories,
+  GenSchema,
+  GenSchemaFieldTypes,
+} from "@/framework";
 
 import { CommunityGenParams } from "./community-gen-params";
 
-export const communityGenSchema: GenSchema<CommunityGenParams> = {
+export const schema: GenSchema<CommunityGenParams> = {
   name: "book",
   fields: {
     title: {

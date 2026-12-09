@@ -4,7 +4,7 @@ export const articleGenMetaTemplate = ({
   slug,
   title,
   date,
-  tagsItems,
+  tagsEnumNames,
 }: ArticleGenTemplateParams) =>
   `
 
@@ -15,7 +15,7 @@ export const meta: ArticleMeta = {
   blurb: "",
   createdDate: "${date}",
   slug: "${slug}",
-  tags: [${tagsItems}],
+  tags: [${tagsEnumNames}],
   socialLinks: [],
   discussionLinks: []
 };

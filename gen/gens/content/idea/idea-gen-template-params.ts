@@ -10,6 +10,7 @@ export function generateIdeaGenTemplateParams(
   params: IdeaGenParams,
 ): IdeaGenTemplateParams {
   const { title, slug, blurb } = params;
+
   const nameRootObject = `${camelCase(title)}Idea`;
 
   return {

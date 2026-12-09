@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   fileTextIsoColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const testingStepsIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "testing-steps",
     illustrations: [
       routeIllustrationStatic,

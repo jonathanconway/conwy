@@ -1,40 +1,56 @@
-import { camelCase } from "lodash";
+import {
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+  getGenSchemaValues,
+} from "@/framework";
 
-import { fileAppendAndSortLines, fileWrite } from "../../../../gen-utils";
-import { runPrettier } from "../../../../run-prettier";
-
-import illustrationCompositeFnGen from "./illustration.fn.gen";
+import { schema } from "./illustration-composite-gen-schema";
+import { generateIllustrationCompositeGenTemplateParams } from "./illustration-composite-gen-template-params";
+import { illustrationCompositeGenTemplate } from "./illustration-composite-gen.template";
 import { IllustrationCompositeGenParams } from "./illustration.params";
-import illustrationsIndexGen from "./illustrations.index.gen";
+import { illustrationCompositesGenIndexTemplate } from "./illustrations-composite-gen-index.template";
 
-export async function illustrationComposite(
-  params: IllustrationCompositeGenParams,
-) {
-  const { name } = params;
+export const illustrationCompositeGen: Gen<IllustrationCompositeGenParams> = {
+  name: "illustration-static",
+  schema,
+  run,
+};
+
+export async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    logCommitMessageContentCreated,
+
+    runPrettier,
+  } = genUtils;
+
+  const genParams = await getGenSchemaValues(genUtils, schema);
+  if (checkIsGenSchemaPromptsRunResultUserCancelled(genParams)) {
+    return;
+  }
+  const genTemplateParams = generateIllustrationCompositeGenTemplateParams(
+    genParams.value,
+  );
+
+  const { slug } = genTemplateParams;
 
   const illustrationsCompositePath = `src/content/illustrations/composite`;
 
-  const nameCamel = camelCase(name);
-
-  const templateParams = {
-    ...params,
-    nameCamel,
-  };
-
-  const illustrationCompositePathFilename = `${illustrationsCompositePath}/${name}.ts`;
+  const illustrationCompositePathFilename = `${illustrationsCompositePath}/${slug}.ts`;
   fileWrite(
     illustrationCompositePathFilename,
-    illustrationCompositeFnGen(templateParams),
+    illustrationCompositeGenTemplate(genTemplateParams),
   );
   runPrettier(illustrationCompositePathFilename);
 
   const illustrationsCompositeIndexPath = `${illustrationsCompositePath}/index.ts`;
   fileAppendAndSortLines(
     illustrationsCompositeIndexPath,
-    illustrationsIndexGen(templateParams),
+    illustrationCompositesGenIndexTemplate(genTemplateParams),
   );
 
-  console.log(
-    `✅ Generated composite illustration content file: ${illustrationCompositePathFilename}`,
-  );
+  logCommitMessageContentCreated("illustration-composite", slug);
 }

@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   computerDynamicColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const manualTestingIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "manual-testing",
     illustrations: [
       mouseColorIllustrationStatic,

@@ -1,23 +1,35 @@
-import { ContentTypes } from "@/framework";
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileAppendAndSortLines,
-  fileWrite,
-  folderWrite,
-  logCommitMessageContentCreated,
-} from "../../../gen-utils";
-import { runPrettier } from "../../../run-prettier";
+  ContentTypes,
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { communitiesGenIndexTemplate } from "./communities-gen-index.template";
 import { communityGenBlurbShortMdxTemplate } from "./community-gen-blurb-short-mdx.template";
 import { communityGenIndexTemplate } from "./community-gen-index.template";
-import { communityGenSchema } from "./community-gen-schema";
+import { CommunityGenParams } from "./community-gen-params";
+import { schema } from "./community-gen-schema";
 import { generateCommunityGenTemplateParams } from "./community-gen-template-params";
 
-export async function community() {
-  const communityGenParams = await getGenSchemaValues(communityGenSchema);
+export const communityGen: Gen<CommunityGenParams> = {
+  name: "community",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    folderWrite,
+    logCommitMessageContentCreated,
+    runPrettier,
+  } = genUtils;
+
+  const communityGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(communityGenParams)) {
     return;
   }

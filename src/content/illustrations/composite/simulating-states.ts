@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   appColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const simulatingStatesIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "simulating-states",
     illustrations: [
       appColorIllustrationStatic,

@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   magicHatWandIllustrationStatic,
@@ -6,7 +6,7 @@ import {
 } from "../static";
 
 export const ephemeralWindowsIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "ephemeral-windows",
     illustrations: [
       terminalIllustrationStatic,

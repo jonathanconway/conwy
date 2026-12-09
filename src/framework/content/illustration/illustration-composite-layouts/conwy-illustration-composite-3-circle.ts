@@ -1,20 +1,23 @@
 import { IllustrationLayout } from "@/framework";
 
+import { IllustrationCompositeTargets } from "../illustration-composite-target";
+
 const size = {
-  w: 800,
-  h: 337,
+  w: 400,
+  h: 300,
 };
+const margin = 32;
+const staticDiameter = 125;
 
-const staticDiameter = 150;
-const margin = (size.h - staticDiameter) / 2;
-
-export const devPostIllustrationLayout: IllustrationLayout = {
-  name: "dev-post",
+export const conwyIllustrationComposite3CircleLayout: IllustrationLayout = {
+  name: "conwy-illustration-composite-3-circle",
+  fileNameSuffix: "",
+  filePathTarget: IllustrationCompositeTargets.Public,
   size,
   slots: {
     static1: {
       position: {
-        x: size.w / 2 - staticDiameter / 2 - margin - staticDiameter,
+        x: margin,
         y: margin,
       },
       size: {
@@ -24,7 +27,7 @@ export const devPostIllustrationLayout: IllustrationLayout = {
     },
     static2: {
       position: {
-        x: size.w / 2 - staticDiameter / 2,
+        x: size.w - staticDiameter - margin,
         y: margin,
       },
       size: {
@@ -34,8 +37,8 @@ export const devPostIllustrationLayout: IllustrationLayout = {
     },
     static3: {
       position: {
-        x: size.w / 2 + staticDiameter / 2 + margin,
-        y: margin,
+        x: size.w / 2 - staticDiameter / 2,
+        y: size.h - staticDiameter - margin,
       },
       size: {
         w: staticDiameter,

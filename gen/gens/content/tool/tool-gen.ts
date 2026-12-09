@@ -1,23 +1,35 @@
-import { ContentTypes } from "@/framework";
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileAppendAndSortLines,
-  fileWrite,
-  folderWrite,
-  logCommitMessageContentCreated,
-} from "../../../gen-utils";
-import { runPrettier } from "../../../run-prettier";
+  ContentTypes,
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { toolGenIndexTemplate } from "./tool-gen-index.template";
 import { toolGenMetaTemplate } from "./tool-gen-meta.template";
-import { toolGenSchema } from "./tool-gen-schema";
+import { ToolGenParams } from "./tool-gen-params";
+import { schema } from "./tool-gen-schema";
 import { generateToolGenTemplateParams } from "./tool-gen-template-params";
 import { toolsGenIndexTemplate } from "./tools-gen-index.template";
 
-export async function tool() {
-  const toolGenParams = await getGenSchemaValues(toolGenSchema);
+export const toolGen: Gen<ToolGenParams> = {
+  name: "tool",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    folderWrite,
+    logCommitMessageContentCreated,
+    runPrettier,
+  } = genUtils;
+
+  const toolGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(toolGenParams)) {
     return;
   }

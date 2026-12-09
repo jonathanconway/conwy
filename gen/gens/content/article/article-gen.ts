@@ -1,24 +1,36 @@
-import { ContentTypes } from "@/framework";
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileAppendAndSortLines,
-  fileWrite,
-  folderWrite,
-  logCommitMessageContentCreated,
-} from "../../../gen-utils";
-import { runPrettier } from "../../../run-prettier";
+  ContentTypes,
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { articleGenContentMdxTemplate } from "./article-gen-content-mdx.template";
 import { articleGenIndexTemplate } from "./article-gen-index.template";
 import { articleGenMetaTemplate } from "./article-gen-meta.template";
-import { articleGenSchema } from "./article-gen-schema";
+import { ArticleGenParams } from "./article-gen-params";
+import { schema } from "./article-gen-schema";
 import { generateArticleGenTemplateParams } from "./article-gen-template-params";
 import { articlesGenIndexTemplate } from "./articles-gen-index.template";
 
-export async function article() {
-  const articleGenParams = await getGenSchemaValues(articleGenSchema);
+export const articleGen: Gen<ArticleGenParams> = {
+  name: "article",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    folderWrite,
+    logCommitMessageContentCreated,
+    runPrettier,
+  } = genUtils;
+
+  const articleGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(articleGenParams)) {
     return;
   }

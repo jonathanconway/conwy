@@ -1,28 +1,37 @@
-import { camelCase } from "lodash";
-
-import { ContentTypes, titleCase } from "@/framework";
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileAppendAndSortLines,
-  fileWrite,
-  folderWrite,
-  logCommitMessageContentCreated,
-} from "../../../gen-utils";
-import { runPrettier } from "../../../run-prettier";
+  ContentTypes,
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { ideaGenBlurbMdxTemplate } from "./idea-gen-blurb-mdx.template";
 import { ideaGenContentMdxTemplate } from "./idea-gen-content-mdx.template";
 import { ideaGenIndexTemplate } from "./idea-gen-index.template";
 import { ideaGenMetaTemplate } from "./idea-gen-meta.template";
 import { IdeaGenParams } from "./idea-gen-params";
-import { ideaGenSchema } from "./idea-gen-schema";
+import { schema } from "./idea-gen-schema";
 import { generateIdeaGenTemplateParams } from "./idea-gen-template-params";
 import { ideasGenIndexTemplate } from "./ideas-gen-index.template";
 
-export async function idea() {
-  const ideaGenParams = await getGenSchemaValues(ideaGenSchema);
+export const ideaGen: Gen<IdeaGenParams> = {
+  name: "idea",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    folderWrite,
+    logCommitMessageContentCreated,
+    runPrettier,
+  } = genUtils;
+
+  const ideaGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(ideaGenParams)) {
     return;
   }

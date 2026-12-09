@@ -1,1 +1,1 @@
-export * from "./idea.gen";
+export * from "./idea-gen";

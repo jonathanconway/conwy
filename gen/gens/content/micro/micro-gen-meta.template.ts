@@ -16,7 +16,7 @@ import { MicroMeta, PostTags, SocialLinkTypes } from "@/framework";
 export const meta: MicroMeta = {
   createdDate: "${createdDate}",
   slug: "${slug}",
-  shortBlurb: "${shortBlurb ?? ""}",
+  shortBlurb: "${shortBlurb}",
   tags: [${tagsItems}],
   socialLinks: [${socialLinksItems}],
   discussionLinks: [${discussionLinksItems}],

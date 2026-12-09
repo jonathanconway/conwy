@@ -1,1 +1,1 @@
-export * from "./illustration-static.gen";
+export * from "./illustration-static-gen";

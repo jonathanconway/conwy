@@ -1,8 +1,30 @@
-import { existsSync, readFileSync, writeFileSync } from "fs";
+// todo: split these up into separate files and put them in gen-utils folder
+import {
+  Option as CommanderOption,
+  program as commanderProgram_,
+} from "commander";
+import {
+  cp,
+  cpSync,
+  existsSync,
+  readFile,
+  readFileSync,
+  writeFileSync,
+} from "fs";
 import { orderBy } from "lodash";
 import { join } from "path";
+import prettier from "prettier";
+import { cwd } from "process";
+import prompts_ from "prompts";
 
-import { CONTENT_TYPE_LABELS_PLURAL, ContentType, Slug } from "@/framework";
+import {
+  CONTENT_TYPE_LABELS_PLURAL,
+  CommanderProgramCommandOption,
+  ContentType,
+  PathFileName,
+  Prompts,
+  Slug,
+} from "@/framework";
 import { mkDirSyncIfNotExists } from "@/framework/server";
 
 function getFullPath(filePath: string) {
@@ -101,6 +123,20 @@ export function getEnumName<T extends Record<string, string>>(
   )?.[0] as string;
 }
 
+export function getEnumNames<T extends Record<string, string>>(
+  enumObject: T,
+  enumObjectName: string,
+  enumValues: readonly string[],
+) {
+  return enumValues
+    .map((tag) => getEnumName(enumObject, tag))
+    .map((tagEnumName) =>
+      `
+          ${enumObjectName}.${tagEnumName}
+      `.trim(),
+    );
+}
+
 export async function logCommitMessageConventional(
   prefix: string,
   subPrefix?: string,
@@ -130,4 +166,42 @@ export async function logCommitMessageContentCreated(
     CONTENT_TYPE_LABELS_PLURAL[contentType] ?? contentType;
 
   logCommitMessageConventional("content", contentTypeLabel, contentSlug);
+}
+
+const prompts = prompts_ as Prompts;
+
+export { prompts };
+
+const createCommanderOption = (
+  flags: string,
+  description?: string | undefined,
+) => new CommanderOption(flags, description) as CommanderProgramCommandOption;
+
+const commanderProgram = commanderProgram_;
+
+export { createCommanderOption, commanderProgram };
+
+const prettierConfig = JSON.parse(
+  readFileSync(`${cwd()}/.prettierrc`).toString(),
+);
+
+export async function runPrettier(sourcePath: string, parser = "typescript") {
+  return new Promise<void>((res) => {
+    readFile(sourcePath, async (_, sourceBefore) => {
+      const sourceAfter = await prettier.format(sourceBefore.toString(), {
+        ...prettierConfig,
+        parser,
+      });
+
+      writeFileSync(sourcePath, sourceAfter);
+      res();
+    });
+  });
+}
+
+export function fileCopy(
+  sourcePathFileName: PathFileName,
+  destinationPathFileName: PathFileName,
+) {
+  cpSync(sourcePathFileName, destinationPathFileName);
 }

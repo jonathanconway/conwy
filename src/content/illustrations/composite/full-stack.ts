@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   codeBracesHtmlIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const fullStackIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "full-stack",
     illustrations: [
       webBrowserIllustrationStatic,

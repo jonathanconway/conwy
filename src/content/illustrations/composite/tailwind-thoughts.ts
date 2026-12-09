@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   html5FrontColor,
@@ -6,9 +6,8 @@ import {
   tailwindFrontColor,
 } from "../static";
 
-export const tailwindThoughtsIllustration =
-  createIllustrationCompositePost3Circle({
-    slug: "tailwind-thoughts",
-    illustrations: [tailwindFrontColor, paintBrushIsoColor, html5FrontColor],
-    primaryColor: "#008CFF",
-  });
+export const tailwindThoughtsIllustration = createIllustrationComposite3Circle({
+  slug: "tailwind-thoughts",
+  illustrations: [tailwindFrontColor, paintBrushIsoColor, html5FrontColor],
+  primaryColor: "#008CFF",
+});

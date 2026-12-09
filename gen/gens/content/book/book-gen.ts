@@ -1,23 +1,35 @@
-import { ContentTypes } from "@/framework";
-import { checkIsGenSchemaPromptsRunResultUserCancelled } from "@/framework/gen";
-import { getGenSchemaValues } from "@/framework/server";
-
 import {
-  fileAppendAndSortLines,
-  fileWrite,
-  folderWrite,
-  logCommitMessageContentCreated,
-} from "../../../gen-utils";
-import { runPrettier } from "../../../run-prettier";
+  ContentTypes,
+  Gen,
+  GenRunnerParams,
+  checkIsGenSchemaPromptsRunResultUserCancelled,
+} from "@/framework";
+import { getGenSchemaValues } from "@/framework/server";
 
 import { bookGenIndexTemplate } from "./book-gen-index.template";
 import { bookGenMetaTemplate } from "./book-gen-meta.template";
-import { bookGenSchema } from "./book-gen-schema";
+import { BookGenParams } from "./book-gen-params";
+import { schema } from "./book-gen-schema";
 import { generateBookGenTemplateParams } from "./book-gen-template-params";
 import { booksGenIndexTemplate } from "./books-gen-index.template";
 
-export async function book() {
-  const bookGenParams = await getGenSchemaValues(bookGenSchema);
+export const bookGen: Gen<BookGenParams> = {
+  name: "book",
+  run,
+  schema,
+};
+
+async function run(params: GenRunnerParams) {
+  const { genUtils } = params;
+  const {
+    fileAppendAndSortLines,
+    fileWrite,
+    folderWrite,
+    logCommitMessageContentCreated,
+    runPrettier,
+  } = genUtils;
+
+  const bookGenParams = await getGenSchemaValues(genUtils, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(bookGenParams)) {
     return;
   }

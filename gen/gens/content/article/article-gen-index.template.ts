@@ -1,7 +1,7 @@
 import { ArticleGenTemplateParams } from "./article-gen-template-params";
 
 export const articleGenIndexTemplate = ({
-  nameRootObject,
+  articleName,
 }: ArticleGenTemplateParams) =>
   `
 
@@ -10,7 +10,7 @@ import { Article, ContentTypes } from "@/framework";
 import Content from "./content.mdx";
 import { meta } from "./meta";
 
-export const ${nameRootObject}: Article = {
+export const ${articleName}Article: Article = {
   type: ContentTypes.Article,
   meta,
   content: <Content />,

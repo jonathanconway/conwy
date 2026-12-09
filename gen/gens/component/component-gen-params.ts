@@ -1,5 +1,5 @@
 export interface ComponentGenParams {
   readonly componentName: string;
-  readonly path?: string;
+  readonly componentPath: string;
   readonly description?: string;
 }

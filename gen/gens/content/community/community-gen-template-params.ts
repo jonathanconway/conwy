@@ -15,7 +15,7 @@ export interface CommunityGenTemplateParams extends CommunityGenParams {
 export function generateCommunityGenTemplateParams(
   params: CommunityGenParams,
 ): CommunityGenTemplateParams {
-  const { title, slug, url, shortBlurb, category } = params;
+  const { title, slug, shortBlurb, url, category } = params;
 
   const nameRootObject = `${camelCase(title)}Community`;
 

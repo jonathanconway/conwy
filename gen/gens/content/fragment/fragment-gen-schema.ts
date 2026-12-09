@@ -1,8 +1,8 @@
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import { GenSchema, GenSchemaFieldTypes } from "@/framework";
 
 import { FragmentGenParams } from "./fragment-gen-params";
 
-export const fragmentGenSchema: GenSchema<FragmentGenParams> = {
+export const schema: GenSchema<FragmentGenParams> = {
   name: "fragment",
   fields: {
     slug: {

@@ -1,11 +1,10 @@
 import { kebabCase } from "lodash";
 
-import { PostTags } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import { GenSchema, GenSchemaFieldTypes, PostTags } from "@/framework";
 
 import { ArticleGenParams } from "./article-gen-params";
 
-export const articleGenSchema: GenSchema<ArticleGenParams> = {
+export const schema: GenSchema<ArticleGenParams> = {
   name: "article",
   fields: {
     title: {

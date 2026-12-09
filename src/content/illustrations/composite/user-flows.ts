@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   girlIsoColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const userFlowsIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "user-flows",
     illustrations: [
       girlIsoColorIllustrationStatic,

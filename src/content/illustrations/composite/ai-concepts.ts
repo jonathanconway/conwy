@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   bulbDynamicColorIllustrationStatic,
@@ -7,7 +7,7 @@ import {
 } from "../static";
 
 export const aiConceptsIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "ai-concepts",
     illustrations: [
       robotColorIllustrationStatic,

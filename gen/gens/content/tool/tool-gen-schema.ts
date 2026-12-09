@@ -1,10 +1,14 @@
-import { assert, generateSlugFromText } from "@/framework";
-import { UrlValidator } from "@/framework";
-import { GenSchema, GenSchemaFieldTypes } from "@/framework/gen";
+import {
+  GenSchema,
+  GenSchemaFieldTypes,
+  UrlValidator,
+  assert,
+  generateSlugFromText,
+} from "@/framework";
 
 import { ToolGenParams } from "./tool-gen-params";
 
-export const toolGenSchema: GenSchema<ToolGenParams> = {
+export const schema: GenSchema<ToolGenParams> = {
   name: "tool",
   fields: {
     title: {

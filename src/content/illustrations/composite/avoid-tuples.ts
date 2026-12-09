@@ -1,4 +1,4 @@
-import { createIllustrationCompositePost3Circle } from "@/framework";
+import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   codeBracesIllustrationStatic,
@@ -6,7 +6,7 @@ import {
 } from "../static";
 
 export const avoidTuplesIllustrationComposite =
-  createIllustrationCompositePost3Circle({
+  createIllustrationComposite3Circle({
     slug: "avoid-tuples",
     illustrations: [
       cubeDynamicClayIllustrationStatic,
