@@ -1,9 +1,19 @@
 import { debounce } from "lodash";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { TextBoxProps } from "./text-box-props";
 
 export function useTextBox(props: TextBoxProps) {
+  const textBoxAutoFocus = useTextBoxAutoFocus(props);
+  const textBoxDebounce = useTextBoxDebounce(props);
+
+  return {
+    ...textBoxAutoFocus,
+    ...textBoxDebounce,
+  };
+}
+
+function useTextBoxDebounce(props: TextBoxProps) {
   const [value, setValue] = useState(props.value);
 
   useEffect(
@@ -22,5 +32,23 @@ export function useTextBox(props: TextBoxProps) {
   return {
     value,
     handleChange,
+  };
+}
+
+function useTextBoxAutoFocus(props: TextBoxProps) {
+  const ref = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!props.autoFocus) {
+      return;
+    }
+
+    setTimeout(() => {
+      ref.current?.focus();
+    });
+  }, []);
+
+  return {
+    ref,
   };
 }

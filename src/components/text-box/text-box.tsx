@@ -8,7 +8,7 @@ import * as styles from "./text-box.css";
 import { useTextBox } from "./text-box.hooks";
 
 export function TextBox(props: TextBoxProps) {
-  const textBoxProps = useTextBox(props);
+  const textBox = useTextBox(props);
 
   const {
     className = styles.input,
@@ -29,10 +29,11 @@ export function TextBox(props: TextBoxProps) {
       )}
 
       <input
-        type="text"
-        value={textBoxProps.value}
         className={inputClassName}
-        onChange={textBoxProps.handleChange}
+        type="text"
+        ref={textBox.ref}
+        value={textBox.value}
+        onChange={textBox.handleChange}
         {...restProps}
       />
 
