@@ -31,7 +31,7 @@ export function MicrosPageListItemSmall(props: MicrosPageListItemSmallProps) {
       iconSlot={
         <Image
           className={styles.decorativeImage}
-          image={chatBubbleDynamicGradientIllustrationStatic}
+          image={chatBubbleDynamicGradientIllustrationStatic.meta}
         />
       }
     >

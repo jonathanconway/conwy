@@ -31,7 +31,7 @@ export function ArticlesListItemSmall(props: ArticlesListItemSmallProps) {
       }}
       iconSlot={
         meta.smallImage && (
-          <Image image={meta.smallImage} width={20} height={20} />
+          <Image image={meta.smallImage.meta} width={20} height={20} />
         )
       }
       size={LinkBoxSizes.Small}

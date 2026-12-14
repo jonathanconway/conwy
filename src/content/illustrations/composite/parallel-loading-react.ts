@@ -14,5 +14,5 @@ export const parallelLoadingReactIllustrationComposite =
       reactColorIllustrationStatic,
       cubeDynamicClayIllustrationStatic,
     ],
-    primaryColor: road2LaneIllustrationStatic.primaryColor!,
+    primaryColor: road2LaneIllustrationStatic.meta.primaryColor,
   });

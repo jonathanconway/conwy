@@ -3,6 +3,8 @@ import { ModelFieldValidator, ModelFieldValidatorResults } from "../validation";
 
 import { ModelFieldValidatorValueSingle } from "./model-field-validator-value";
 
+const validatorTypeName = "Url";
+
 export class UrlValidator<
   TModel extends object,
   TModelField extends TModel[keyof TModel] & ModelFieldValidatorValueSingle,
@@ -11,7 +13,7 @@ export class UrlValidator<
   validate(value: TModelField): ModelFieldValidatorResults {
     return checkIsUrl(String(value ?? ""))
       ? []
-      : [`Invalid URL. ${this.generateHelpText()}`];
+      : [`Invalid ${validatorTypeName}. ${this.generateHelpText()}`];
   }
 
   generateHelpText() {

@@ -4,7 +4,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework/server";
+import { getGenSchemaValues } from "@/framework";
 
 import { bookGenIndexTemplate } from "./book-gen-index.template";
 import { bookGenMetaTemplate } from "./book-gen-meta.template";
@@ -19,8 +19,8 @@ export const bookGen: Gen<BookGenParams> = {
   schema,
 };
 
-async function run(params: GenRunnerParams) {
-  const { genUtils } = params;
+async function run(genRunnerParams: GenRunnerParams) {
+  const { genUtils } = genRunnerParams;
   const {
     fileAppendAndSortLines,
     fileWrite,
@@ -29,7 +29,7 @@ async function run(params: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const bookGenParams = await getGenSchemaValues(genUtils, schema);
+  const bookGenParams = await getGenSchemaValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(bookGenParams)) {
     return;
   }

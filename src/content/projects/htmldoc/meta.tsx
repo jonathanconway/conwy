@@ -6,7 +6,7 @@ import {
 } from "@/framework";
 
 export const meta: ProjectMeta = {
-  title: "htmldoc",
+  title: "HTMLDoc",
   blurb: "Convention for adding code comments to HTML",
   date: "2017-12-03",
   slug: "htmldoc",

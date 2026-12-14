@@ -14,5 +14,5 @@ export const diagrammingTypescriptIllustrationComposite =
       pencilFrontColorIllustrationStatic,
       computerDynamicColorIllustrationStatic,
     ],
-    primaryColor: typescriptIllustrationStatic.primaryColor!,
+    primaryColor: typescriptIllustrationStatic.meta.primaryColor,
   });

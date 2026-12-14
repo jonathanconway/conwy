@@ -66,3 +66,46 @@ export function getNext<T>(items: readonly T[], item: T) {
   }
   return items[itemIndex + 1];
 }
+
+/**
+ * Returns an array of `T`, of length `length`, made up of non-empty `input` items, with empty slots filled by `filler`.
+ * @param input Input array to take items from, up to `length`.
+ * @param length Length of array to be returned.
+ * @param filler Item to use as filler for items in `input` where elements do not exist in `input` or are falsey in `input`.
+ * @returns Array of length `length` with non-empty items, from `input`, with `filler` item put in for non existent or falsey elements.
+ */
+export function fillEmpty<T>(input: readonly T[], length: number, filler: T) {
+  const inputNonEmpty = input.filter(Boolean);
+  const inputNonEmptyLength = inputNonEmpty.length;
+  if (inputNonEmptyLength >= length) {
+    return input;
+  }
+
+  const fillerItems = Array.from(Array(length - inputNonEmptyLength)).map(
+    (_) => filler,
+  );
+
+  return [...inputNonEmpty, ...fillerItems];
+}
+
+export function to<T>(fn: Function) {
+  return (item: T, _index: number) => fn(item);
+}
+
+export function padArrayEnd<TItem, TFiller>(
+  input: readonly TItem[],
+  length = 0,
+  filler: TFiller | null = null,
+) {
+  if (input.length > length) {
+    return input;
+  }
+
+  const fillers = Array.from(Array(length - input.length)).map(() => filler);
+
+  return [...input, ...fillers];
+}
+
+export function getArrayRandom<TItem>(input: readonly TItem[]) {
+  return input[Math.floor(Math.random() * input.length)];
+}

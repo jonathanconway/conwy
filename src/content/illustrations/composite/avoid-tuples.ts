@@ -13,5 +13,5 @@ export const avoidTuplesIllustrationComposite =
       cubeDynamicClayIllustrationStatic,
       codeBracesIllustrationStatic,
     ],
-    primaryColor: cubeDynamicClayIllustrationStatic.primaryColor!,
+    primaryColor: cubeDynamicClayIllustrationStatic.meta.primaryColor,
   });

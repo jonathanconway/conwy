@@ -4,6 +4,8 @@ import { checkIsPath } from "../utils";
 
 import { ModelFieldValidatorValueSingle } from "./model-field-validator-value";
 
+const validatorTypeName = "PathName";
+
 export class PathValidator<
   TModel extends object,
   TModelField extends TModel[keyof TModel] & ModelFieldValidatorValueSingle,
@@ -12,7 +14,7 @@ export class PathValidator<
   validate(value: TModelField): ModelFieldValidatorResults {
     return checkIsPath(String(value ?? ""))
       ? []
-      : [`Invalid path. ${this.generateHelpText()}`];
+      : [`Invalid ${validatorTypeName}. ${this.generateHelpText()}`];
   }
 
   generateHelpText() {

@@ -8,7 +8,6 @@ export const RECENTS_SECTION_TAGS: readonly PostTag[] = [
   PostTags.Learning,
   PostTags.Life,
   PostTags.Finance,
-  PostTags.Business,
 ];
 
 export const RECENTS_SECTION_PINNED_ARTICLES_TOP_COUNT = 2;

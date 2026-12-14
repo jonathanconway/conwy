@@ -1,6 +1,8 @@
+import { titleCase } from "../../utils";
+
 import { ContentType, ContentTypes } from "./content-types";
 
-export const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
+export const CONTENT_TYPE_LABELS: Partial<Record<ContentType, string>> = {
   [ContentTypes.Article]: "Article",
   [ContentTypes.Book]: "Book",
   [ContentTypes.Checklist]: "Checklist",
@@ -18,3 +20,7 @@ export const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
   [ContentTypes.Tool]: "Tool",
   [ContentTypes.Work]: "Work",
 } as const;
+
+export function getContentTypeLabel(contentType: ContentType) {
+  return CONTENT_TYPE_LABELS[contentType] ?? titleCase(contentType);
+}

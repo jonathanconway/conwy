@@ -1,7 +1,7 @@
 import { ProjectMeta, ProjectSubTypes, SocialLinkTypes } from "@/framework";
 
 export const meta: ProjectMeta = {
-  title: "testmatic",
+  title: "Testmatic",
   blurb: "Rapid-entry test case management system",
   date: "2024-05-01",
   slug: "testmatic",

@@ -1,34 +1,46 @@
-import { Color } from "./color";
+import { ColorString } from "../../utils";
+import { ContentBase } from "../content-base";
+import { ContentTypes } from "../content-type";
+
 import { Illustration } from "./illustration";
-import { IllustrationBase } from "./illustration-base";
+import { IllustrationMetaBase } from "./illustration-base";
+import { IllustrationCompositeType } from "./illustration-composite-type";
 import { IllustrationLayout } from "./illustration-layout";
 
-export interface IllustrationComposite<
-  TIllustrationLayout extends IllustrationLayout = IllustrationLayout,
-> extends IllustrationBase<"composite"> {
-  readonly illustrations: {
-    [key in keyof TIllustrationLayout["slots"]]: Illustration;
-  };
-  readonly primaryColor?: Color;
+interface IllustrationCompositeMeta extends IllustrationMetaBase {
+  readonly compositeType: IllustrationCompositeType;
+  readonly illustrations: Record<string, Illustration>;
+  readonly primaryColor: ColorString;
+  readonly layouts: readonly IllustrationLayout[];
 }
 
-export const checkIsIllustrationTypeComposite = (
-  illustration: IllustrationBase<string>,
-): illustration is IllustrationComposite => illustration.type === "composite";
+export interface IllustrationComposite
+  extends ContentBase<
+    typeof ContentTypes.IllustrationComposite,
+    IllustrationCompositeMeta
+  > {}
 
 export function createIllustrationComposite<
   TIllustrationLayout extends IllustrationLayout,
+  TIllustrationCompositeType extends IllustrationCompositeType,
 >(
   params: Pick<
-    IllustrationComposite<TIllustrationLayout>,
-    "slug" | "illustrations" | "primaryColor" | "size"
+    IllustrationCompositeMeta,
+    | "compositeType"
+    | "slug"
+    | "illustrations"
+    | "primaryColor"
+    | "size"
+    | "layouts"
   >,
-): IllustrationComposite<TIllustrationLayout> {
+): IllustrationComposite {
   const src = `/images/illustrations/composite/${params.slug}.png`;
 
   return {
-    type: "composite",
-    src,
-    ...params,
+    type: ContentTypes.IllustrationComposite,
+    meta: {
+      src,
+      ...params,
+    },
   };
 }

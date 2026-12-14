@@ -10,12 +10,14 @@ export interface IllustrationCompositeGenTemplateParams
 export function generateIllustrationCompositeGenTemplateParams(
   params: IllustrationCompositeGenParams,
 ): IllustrationCompositeGenTemplateParams {
-  const { slug } = params;
+  const { slug, illustrationNames, primaryColorIllustrationRef } = params;
 
   const slugCamelCase = camelCase(slug);
 
   return {
     slug,
     slugCamelCase,
+    illustrationNames,
+    primaryColorIllustrationRef,
   };
 }

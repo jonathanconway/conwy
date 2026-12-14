@@ -14,5 +14,5 @@ export const codeSketchesIllustrationComposite =
       pencilFrontColorIllustrationStatic,
       computerDynamicColorIllustrationStatic,
     ],
-    primaryColor: pencilFrontColorIllustrationStatic.primaryColor!,
+    primaryColor: pencilFrontColorIllustrationStatic.meta.primaryColor,
   });

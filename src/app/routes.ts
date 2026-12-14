@@ -3,7 +3,6 @@ import { meta as nowMeta } from "@/content/pages/now/meta";
 import {
   Article,
   Book,
-  CONTENT_TYPE_LABELS,
   Checklist,
   ChecklistItem,
   Commentary,
@@ -14,6 +13,7 @@ import {
   Quote,
   Tool,
   Work,
+  getContentTypeLabel,
   join,
   sentenceCase,
   titleCase,
@@ -64,7 +64,7 @@ export const commentariesRoute = {
 };
 
 export function createCommentariesCommentaryRoute(commentary: Commentary) {
-  const contentTypeLabel = CONTENT_TYPE_LABELS[commentary.meta.source.type];
+  const contentTypeLabel = getContentTypeLabel(commentary.meta.source.type);
   return {
     title: `Commentary on ${contentTypeLabel}: ${commentary.meta.source.title}`,
     url: join(commentariesRoute.url, commentary.meta.slug),

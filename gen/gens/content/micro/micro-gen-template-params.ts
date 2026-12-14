@@ -12,7 +12,7 @@ import {
   parseSocialLinkTypeFromUrl,
 } from "@/framework";
 
-import { getEnumName } from "../../../gen-utils";
+import { getEnumName } from "../../../gen-utils.server";
 
 import { MicroGenParams } from "./micro-gen-params";
 

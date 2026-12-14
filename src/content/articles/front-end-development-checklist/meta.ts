@@ -1,7 +1,7 @@
 import { ArticleMeta, PostTags } from "@/framework";
 
 import {
-  frontEndDevelopmentChecklistIllustration,
+  frontEndDevelopmentChecklistIllustrationComposite,
   tickDynamicColorIllustrationStatic,
 } from "../../illustrations";
 
@@ -12,7 +12,7 @@ export const meta: ArticleMeta = {
   createdDate: "2026-07-01",
   slug: "front-end-development-checklist",
   tags: [PostTags.SoftwareDevelopment],
-  mainImage: frontEndDevelopmentChecklistIllustration,
+  mainImage: frontEndDevelopmentChecklistIllustrationComposite,
   smallImage: tickDynamicColorIllustrationStatic,
   socialLinks: [],
   discussionLinks: [],

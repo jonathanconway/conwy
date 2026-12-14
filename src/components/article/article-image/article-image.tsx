@@ -23,7 +23,7 @@ export function ArticleImage(props: ArticleImageProps) {
     <Responsive maxWidth={Breakpoints.Medium}>
       <Image
         className={styles.image}
-        image={articleMeta.mainImage}
+        image={articleMeta.mainImage.meta}
         alt="Article main image"
         priority
         unoptimized={true}

@@ -14,5 +14,5 @@ export const combinatorialTestingIllustrationComposite =
       labDynamicColorIllustrationStatic,
       cubeDynamicClayIllustrationStatic,
     ],
-    primaryColor: labDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: labDynamicColorIllustrationStatic.meta.primaryColor,
   });

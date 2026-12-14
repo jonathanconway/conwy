@@ -1,4 +1,4 @@
-import { projectsRoute } from "@/app/routes";
+import { createProjectsProjectRoute, projectsRoute } from "@/app/routes";
 import { Project } from "@/framework";
 
 import { EngagementPageLayout } from "../../engagement";
@@ -20,11 +20,13 @@ interface ProjectPageProps {
 export function ProjectPage(props: ProjectPageProps) {
   const { project, projects } = props;
 
+  const projectRoute = createProjectsProjectRoute(project);
+
   return (
     <Page
       selectedNavItem={NavItems.Projects}
       title={<ProjectPageHeader projects={projects} project={project} />}
-      breadcrumbSegments={[projectsRoute, { title: projectsRoute.title }]}
+      breadcrumbSegments={[projectsRoute, { title: projectRoute.title }]}
     >
       <EngagementPageLayout
         summarySlot={<ProjectPageSummary project={project} />}

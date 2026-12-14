@@ -2,25 +2,19 @@ import { createWriteStream, existsSync, mkdirSync } from "fs";
 import { join } from "path";
 
 import * as illustrationsComposite from "@/content/illustrations/composite";
-import * as illustrationLayouts from "@/content/illustrations/layout";
 import {
+  ContentTypes,
   IllustrationComposite,
   IllustrationLayout,
-  checkIsIllustrationTypeComposite,
   checkIsNotNil,
 } from "@/framework";
-import { drawToCanvasNodeIllustration } from "@/framework/server";
+import { IllustrationCompositeTargets } from "@/framework/content/illustration/illustration-composite-target";
+import { drawIllustrationComposite3CircleToCanvas } from "@/framework/server";
 
-const illustrationFilePathsByFrame = {
-  [illustrationLayouts.conwyPostIllustrationLayout.name]:
+const illustrationFilePathsByCompositeTarget = {
+  [IllustrationCompositeTargets.Public]:
     "public/images/illustrations/composite",
-  [illustrationLayouts.devPostIllustrationLayout.name]:
-    "out/images/illustrations/composite",
-};
-
-const illustrationSuffixesByFrame = {
-  [illustrationLayouts.conwyPostIllustrationLayout.name]: "",
-  [illustrationLayouts.devPostIllustrationLayout.name]: "dev",
+  [IllustrationCompositeTargets.Out]: "out/images/illustrations/composite",
 };
 
 function getFullPath(pathRelativeToSolutionRoot: string) {
@@ -31,9 +25,9 @@ export async function toolIllustrationComposer() {
   const illustrationsCompositeItems = Object.values(
     illustrationsComposite,
   ) as readonly IllustrationComposite[];
-  for await (const illustrationComposite of illustrationsCompositeItems) {
-    if (checkIsIllustrationTypeComposite(illustrationComposite)) {
-      await buildIllustrationTypeComposite(illustrationComposite);
+  for await (const illustrationCompositeItem of illustrationsCompositeItems) {
+    if (illustrationCompositeItem.type === ContentTypes.IllustrationComposite) {
+      await buildIllustrationTypeComposite(illustrationCompositeItem);
     }
   }
 }
@@ -41,7 +35,7 @@ export async function toolIllustrationComposer() {
 async function buildIllustrationTypeComposite(
   illustration: IllustrationComposite,
 ) {
-  for await (const illustrationLayout of Object.values(illustrationLayouts)) {
+  for await (const illustrationLayout of illustration.meta.layouts) {
     await buildIllustrationTypeCompositeInLayout(
       illustration,
       illustrationLayout,
@@ -53,17 +47,18 @@ async function buildIllustrationTypeCompositeInLayout(
   illustration: IllustrationComposite,
   illustrationLayout: IllustrationLayout,
 ) {
-  const illustrationCompositeFilenameSuffix =
-    illustrationSuffixesByFrame[illustrationLayout.name];
+  const illustrationCompositeFilenameSuffix = illustrationLayout.fileNameSuffix;
+
   const illustrationCompositeFilenameBody = [
-    illustration.slug,
+    illustration.meta.slug,
     illustrationCompositeFilenameSuffix,
   ]
     .filter(checkIsNotNil)
     .join("--");
   const illustrationCompositeFilename = `${illustrationCompositeFilenameBody}.png`;
+
   const illustrationOutputPathRelative =
-    illustrationFilePathsByFrame[illustrationLayout.name];
+    illustrationFilePathsByCompositeTarget[illustrationLayout.filePathTarget];
   const illustrationOutputPathAbsolute = getFullPath(
     illustrationOutputPathRelative,
   );
@@ -83,7 +78,7 @@ async function buildIllustrationTypeCompositeInLayout(
     return;
   }
 
-  const canvas = await drawToCanvasNodeIllustration(
+  const canvas = await drawIllustrationComposite3CircleToCanvas(
     illustration,
     illustrationLayout,
   );

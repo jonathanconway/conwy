@@ -1,3 +1,7 @@
+import {
+  pencilFrontColorIllustrationStatic,
+  whyWriteIllustrationComposite,
+} from "@/content/illustrations";
 import { ArticleMeta, PostTags } from "@/framework";
 
 export const meta: ArticleMeta = {
@@ -6,6 +10,8 @@ export const meta: ArticleMeta = {
   createdDate: "2026-09-30",
   slug: "why-write",
   tags: [PostTags.Learning],
+  mainImage: whyWriteIllustrationComposite,
+  smallImage: pencilFrontColorIllustrationStatic,
   socialLinks: [],
   discussionLinks: [],
 };

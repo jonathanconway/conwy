@@ -8,7 +8,7 @@ export function MicroPageSidebarImage() {
   return (
     <Image
       className={styles.image}
-      image={chatBubbleDynamicGradientIllustrationStatic}
+      image={chatBubbleDynamicGradientIllustrationStatic.meta}
       alt="Micro main image"
       priority
       unoptimized={true}

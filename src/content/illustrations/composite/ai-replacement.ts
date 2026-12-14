@@ -14,5 +14,5 @@ export const aiReplacementIllustrationComposite =
       girlIsoColorIllustrationStatic,
       chartDynamicColorIllustrationStatic,
     ],
-    primaryColor: chartDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: chartDynamicColorIllustrationStatic.meta.primaryColor,
   });

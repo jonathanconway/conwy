@@ -26,3 +26,15 @@ export const stackChildrenDistributionEven: GlobalStyleRule = {
 };
 
 export const stackChildrenDistributionFlow: GlobalStyleRule = {};
+
+export const stackAlignStart: GlobalStyleRule = {
+  alignItems: "flex-start",
+};
+
+export const stackAlignCenter: GlobalStyleRule = {
+  alignItems: "center",
+};
+
+export const stackAlignEnd: GlobalStyleRule = {
+  alignItems: "flex-end",
+};

@@ -13,5 +13,5 @@ export const ephemeralWindowsIllustrationComposite =
       terminalIllustrationStatic,
       magicHatWandIllustrationStatic,
     ],
-    primaryColor: magicHatWandIllustrationStatic.primaryColor!,
+    primaryColor: magicHatWandIllustrationStatic.meta.primaryColor,
   });

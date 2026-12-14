@@ -11,7 +11,7 @@ import {
   to,
 } from "@/framework";
 
-import { getEnumName } from "../../../gen-utils";
+import { getEnumName } from "../../../gen-utils.server";
 
 import { BookGenParams } from "./book-gen-params";
 

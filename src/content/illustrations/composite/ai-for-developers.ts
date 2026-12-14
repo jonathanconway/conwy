@@ -14,5 +14,5 @@ export const aiForDevelopersIllustrationComposite =
       codeBracesIllustrationStatic,
       girlIsoColorIllustrationStatic,
     ],
-    primaryColor: robotColorIllustrationStatic.primaryColor!,
+    primaryColor: robotColorIllustrationStatic.meta.primaryColor,
   });

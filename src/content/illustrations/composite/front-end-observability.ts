@@ -14,5 +14,5 @@ export const frontEndObservabilityIllustrationComposite =
       codeHtmlColorIllustrationStatic,
       zoomDynamicColorIllustrationStatic,
     ],
-    primaryColor: codeHtmlColorIllustrationStatic.primaryColor!,
+    primaryColor: codeHtmlColorIllustrationStatic.meta.primaryColor,
   });

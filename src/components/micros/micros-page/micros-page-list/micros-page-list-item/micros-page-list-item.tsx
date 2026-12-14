@@ -56,7 +56,7 @@ export function MicrosPageListItem({
             <div className={styles.decorationContainer}>
               <Image
                 className={styles.decorativeImage}
-                image={chatBubbleDynamicGradientIllustrationStatic}
+                image={chatBubbleDynamicGradientIllustrationStatic.meta}
               />
             </div>
 

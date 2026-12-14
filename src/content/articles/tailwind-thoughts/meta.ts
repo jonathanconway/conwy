@@ -2,7 +2,7 @@ import { ArticleMeta, PostTags } from "@/framework";
 
 import {
   tailwindFrontColor,
-  tailwindThoughtsIllustration,
+  tailwindThoughtsIllustrationComposite,
 } from "../../illustrations";
 
 export const meta: ArticleMeta = {
@@ -13,7 +13,7 @@ export const meta: ArticleMeta = {
   createdDate: "2026-07-14",
   slug: "tailwind-thoughts",
   tags: [PostTags.SoftwareDevelopment],
-  mainImage: tailwindThoughtsIllustration,
+  mainImage: tailwindThoughtsIllustrationComposite,
   smallImage: tailwindFrontColor,
   socialLinks: [],
   discussionLinks: [],

@@ -47,9 +47,9 @@ export function ArticlesListItem(props: ArticlesListItemProps) {
         }
         asideSlot={
           <>
-            {mainImage?.src && (
+            {mainImage?.meta.src && (
               <ContentListItemImage
-                src={mainImage.src}
+                src={mainImage.meta.src}
                 alt="Article main image"
               />
             )}

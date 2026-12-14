@@ -19,11 +19,11 @@
   },
   "Component Css Theme": {
     "body": [
-      "export const $0ThemeBase = {};",
+      "export const ${1/(.*)/${1:/camelcase}/}ThemeBase = {};",
       "",
-      "export const $0ThemeLight = {};",
+      "export const ${1/(.*)/${1:/camelcase}/}ThemeLight = {};",
       "",
-      "export const $0ThemeDark = {};"
+      "export const ${1/(.*)/${1:/camelcase}/}ThemeDark = {};"
     ]
   },
   "Component Css": {
@@ -32,16 +32,20 @@
       "",
       "import * as mixins from \"./mixins\";",
       "",
-      "export const $0 = style(mixins.$0);"
+      "export const ${1/(.*)/${1:/camelcase}/} = style(mixins.${1/(.*)/${1:/camelcase}/});"
     ]
   },
-  "Component Index": { "body": ["export * from \"./$0\";"] },
-  "Component Mixins": { "body": ["export const $0 = {};"] },
+  "Component Index": {
+    "body": ["export * from \"./${1/(.*)/${1:/kebabcase}/}\";"]
+  },
+  "Component Mixins": {
+    "body": ["export const ${1/(.*)/${1:/camelcase}/} = {};"]
+  },
   "Component Mocks": {
     "body": [
-      "import { $0 } from \"./$1-props\";",
+      "import { ${1/(.*)/${1:/pascalcase}/}Props } from \"./${1/(.*)/${1:/kebabcase}/}-props\";",
       "",
-      "export function $2(): $0 {",
+      "export function create${1/(.*)/${1:/pascalcase}/}PropsMock(): ${1/(.*)/${1:/pascalcase}/}Props {",
       "  return {};",
       "}"
     ]
@@ -62,11 +66,11 @@
     "body": [
       "import type { Meta, StoryObj } from \"@storybook/nextjs-vite\";",
       "",
-      "import { $0 } from \"./$1\";",
-      "import { $2 } from \"./$1.mocks\";",
+      "import { $0 } from \"./${1/(.*)/${1:/kebabcase}/}\";",
+      "import { $1 } from \"./${1/(.*)/${1:/kebabcase}/}.mocks\";",
       "",
       "const meta = {",
-      "  title: \"Components/$3\",",
+      "  title: \"Components/$2\",",
       "  component: $0,",
       "  argTypes: {},",
       "} satisfies Meta<typeof $0>;",
@@ -75,20 +79,20 @@
       "type Story = StoryObj<typeof meta>;",
       "",
       "export const Default: Story = {",
-      "  args: $2(),",
+      "  args: $1(),",
       "};"
     ]
   },
   "Component Tsx": {
     "body": [
-      "import * as styles from \"./$0.css\";",
-      "import { $1 } from \"./$0-props\";",
+      "import * as styles from \"./${1/(.*)/${1:/kebabcase}/}.css\";",
+      "import { $1 } from \"./${1/(.*)/${1:/kebabcase}/}-props\";",
       "",
       "/**",
       " * $2",
       " */",
-      "export function $3(props: $1) {",
-      "  const { className = styles.$4, ...restProps } = props;",
+      "export function $0(props: $1) {",
+      "  const { className = styles.${1/(.*)/${1:/camelcase}/}, ...restProps } = props;",
       "  return (<div className={className} {...restProps} />);",
       "}"
     ]

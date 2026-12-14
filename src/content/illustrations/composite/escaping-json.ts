@@ -14,5 +14,5 @@ export const escapingJsonIllustrationComposite =
       codeBracesIllustrationStatic,
       fileTextIsoColorIllustrationStatic,
     ],
-    primaryColor: jsonFileIllustrationStatic.primaryColor!,
+    primaryColor: jsonFileIllustrationStatic.meta.primaryColor,
   });

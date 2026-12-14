@@ -1,4 +1,5 @@
 import { checkIsNotNil } from "../../utils/typing";
+import { CONTENT_TYPE_SUB_PATHS } from "../content-type-paths";
 
 import { Illustration } from "./illustration";
 import { IllustrationLayout } from "./illustration-layout";
@@ -8,7 +9,7 @@ export function createIllustrationAssetFilename(
   illustrationLayout: IllustrationLayout,
 ) {
   return (
-    [illustration.slug, illustrationLayout.name]
+    [illustration.meta.slug, illustrationLayout.name]
       .filter(checkIsNotNil)
       .join("--") + ".png"
   );
@@ -18,12 +19,14 @@ export function createIllustrationAssetPathFilename(
   illustration: Illustration,
   illustrationLayout: IllustrationLayout,
 ) {
-  return `public/images/illustrations/${illustration.type}/${createIllustrationAssetFilename(illustration, illustrationLayout)}`;
+  const illustrationTypeSubPath = CONTENT_TYPE_SUB_PATHS[illustration.type];
+  return `public/images/${illustrationTypeSubPath}/${createIllustrationAssetFilename(illustration, illustrationLayout)}`;
 }
 
 export function createIllustrationAssetUrlPath(
   illustration: Illustration,
   illustrationLayout: IllustrationLayout,
 ) {
-  return `/images/illustrations/${illustration.type}/${createIllustrationAssetFilename(illustration, illustrationLayout)}`;
+  const illustrationTypeSubPath = CONTENT_TYPE_SUB_PATHS[illustration.type];
+  return `/images/${illustrationTypeSubPath}/${createIllustrationAssetFilename(illustration, illustrationLayout)}`;
 }

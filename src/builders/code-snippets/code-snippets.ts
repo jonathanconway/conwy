@@ -1,32 +1,23 @@
-import { readFileSync, readdirSync, writeFileSync } from "fs";
+import { readFileSync, readdirSync } from "fs";
 import { startCase, toLower, trim, uniq } from "lodash";
 
 import {
   Gen,
+  GenSchema,
+  GenSchemaRoot,
+  GenSnippetTransformerContext,
   checkIsNotNil,
   getFilename,
   getParentFolder,
   getPath,
   join,
-  parseTemplate,
   removeConsecutiveEmptyLines,
   sanitizeJson,
 } from "@/framework";
-import { GenSchemaRoot } from "@/framework/gen/gen-schema-root";
-import { transformGenSnippet } from "@/framework/gen/gen-snippets/gen-snippet-transformer";
-// todo: move them all to root but split server only files to .server.ts files and export them to @/framework/server
-import { GenSnippetTransformerContext } from "@/framework/gen/gen-snippets/gen-snippet-transformer-context";
-import { GenSchema } from "@/framework/server";
+import { transformGenSnippet } from "@/framework/server";
 
-import { logCommitMessageConventional } from "../../../gen/gen-utils";
-import { runPrettier } from "../../../gen/gen-utils";
+import { logCommitMessageConventional } from "../../../gen/gen-utils.server";
 import * as gensMap from "../../../gen/gens";
-
-import {
-  TransformsKeys,
-  getVariableTransform,
-  getVariableTransformNameRootOrVariableName,
-} from "./transform";
 
 const genSchemasByGenName = Object.fromEntries(
   Object.entries(gensMap)

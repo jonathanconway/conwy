@@ -6,12 +6,13 @@ import {
   zoomDynamicColorIllustrationStatic,
 } from "../static";
 
-export const flakyTestsIllustration = createIllustrationComposite3Circle({
-  slug: "flaky-tests",
-  illustrations: [
-    zoomDynamicColorIllustrationStatic,
-    snowflakeDynamicColorIllustrationStatic,
-    labDynamicColorIllustrationStatic,
-  ],
-  primaryColor: labDynamicColorIllustrationStatic.primaryColor!,
-});
+export const flakyTestsIllustrationComposite =
+  createIllustrationComposite3Circle({
+    slug: "flaky-tests",
+    illustrations: [
+      zoomDynamicColorIllustrationStatic,
+      snowflakeDynamicColorIllustrationStatic,
+      labDynamicColorIllustrationStatic,
+    ],
+    primaryColor: labDynamicColorIllustrationStatic.meta.primaryColor,
+  });

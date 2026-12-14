@@ -2,7 +2,7 @@ import { ArticleMeta, PostTags, SocialLinkTypes } from "@/framework";
 
 import {
   folderDynamicColorIllustrationStatic,
-  selfSimilarFolderPatternIllustration,
+  selfSimilarFolderPatternIllustrationComposite,
 } from "../../illustrations";
 
 export const meta: ArticleMeta = {
@@ -12,7 +12,7 @@ export const meta: ArticleMeta = {
   createdDate: "2026-03-02",
   slug: "self-similar-folder-pattern",
   tags: [PostTags.SoftwareDevelopment],
-  mainImage: selfSimilarFolderPatternIllustration,
+  mainImage: selfSimilarFolderPatternIllustrationComposite,
   smallImage: folderDynamicColorIllustrationStatic,
   discussionLinks: [
     {

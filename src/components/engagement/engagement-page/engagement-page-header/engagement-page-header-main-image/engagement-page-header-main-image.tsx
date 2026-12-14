@@ -1,4 +1,4 @@
-import { CONTENT_TYPE_LABELS, Engagement } from "@/framework";
+import { Engagement, getContentTypeLabel } from "@/framework";
 
 import { Image } from "../../../../image";
 
@@ -22,7 +22,7 @@ export function EngagementPageHeaderMainImage(
     <Image
       className={styles.image}
       image={meta.mainImage}
-      alt={`${CONTENT_TYPE_LABELS[engagement.type]} thumbnail image for ${meta.title}`}
+      alt={`${getContentTypeLabel(engagement.type)} thumbnail image for ${meta.title}`}
       width={96}
       height={64}
     />

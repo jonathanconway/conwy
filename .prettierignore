@@ -1,3 +1,4 @@
 # Ignore due to import ordering.
 # `prism-toolbar` import needs to run before `prism-copy-to-clipboard`.
 src/components/code/code-syntax/code-syntax.tsx
+.vscode/conwy-test.code-snippets

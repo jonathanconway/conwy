@@ -4,7 +4,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework/server";
+import { getGenSchemaValues } from "@/framework";
 
 import { studiesGenIndexTemplate } from "./studies-gen-index.template";
 import { studyGenIndexTemplate } from "./study-gen-index.template";
@@ -18,8 +18,8 @@ export const studyGen: Gen<StudyGenParams> = {
   schema,
 };
 
-async function run(params: GenRunnerParams) {
-  const { genUtils } = params;
+async function run(genRunnerParams: GenRunnerParams) {
+  const { genUtils } = genRunnerParams;
   const {
     fileAppendAndSortLines,
     fileWrite,
@@ -27,7 +27,7 @@ async function run(params: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const studyGenParams = await getGenSchemaValues(genUtils, schema);
+  const studyGenParams = await getGenSchemaValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(studyGenParams)) {
     return;
   }

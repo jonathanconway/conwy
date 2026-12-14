@@ -14,5 +14,5 @@ export const fullStackIllustrationComposite =
       serverIllustrationStatic,
       codeBracesHtmlIllustrationStatic,
     ],
-    primaryColor: webBrowserIllustrationStatic.primaryColor!,
+    primaryColor: webBrowserIllustrationStatic.meta.primaryColor,
   });

@@ -14,5 +14,5 @@ export const dependencyUpdatesIllustrationComposite =
       cubeDynamicColorIllustrationStatic,
       sheildDynamicColorIllustrationStatic,
     ],
-    primaryColor: packageIllustrationStatic.primaryColor!,
+    primaryColor: packageIllustrationStatic.meta.primaryColor,
   });

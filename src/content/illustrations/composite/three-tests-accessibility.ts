@@ -14,5 +14,5 @@ export const threeTestsAccessibilityIllustrationComposite =
       earIllustrationStatic,
       labDynamicColorIllustrationStatic,
     ],
-    primaryColor: earIllustrationStatic.primaryColor!,
+    primaryColor: earIllustrationStatic.meta.primaryColor,
   });

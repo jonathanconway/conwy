@@ -14,5 +14,5 @@ export const wireframingTechniquesIllustrationComposite =
       cubeDynamicColorIllustrationStatic,
       sphereDynamicColorIllustrationStatic,
     ],
-    primaryColor: cubeDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: cubeDynamicColorIllustrationStatic.meta.primaryColor,
   });

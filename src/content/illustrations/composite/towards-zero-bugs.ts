@@ -14,5 +14,5 @@ export const towardsZeroBugsIllustrationComposite =
       tickDynamicColorIllustrationStatic,
       roadIllustrationStatic,
     ],
-    primaryColor: bugIllustrationStatic.primaryColor!,
+    primaryColor: bugIllustrationStatic.meta.primaryColor,
   });

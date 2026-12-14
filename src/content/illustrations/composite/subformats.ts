@@ -14,5 +14,5 @@ export const subformatsIllustrationComposite =
       codeHtmlColorIllustrationStatic,
       cubeDynamicClayIllustrationStatic,
     ],
-    primaryColor: mdIllustrationStatic.primaryColor!,
+    primaryColor: mdIllustrationStatic.meta.primaryColor,
   });

@@ -18,7 +18,7 @@ export function ArticleSidebarImage(props: ArticleSidebarImageProps) {
   return (
     <Image
       className={styles.image}
-      image={articleMeta.mainImage}
+      image={articleMeta.mainImage.meta}
       alt="Article main image"
       priority
       unoptimized={true}

@@ -4,7 +4,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework/server";
+import { getGenSchemaValues } from "@/framework";
 
 import { ideaGenBlurbMdxTemplate } from "./idea-gen-blurb-mdx.template";
 import { ideaGenContentMdxTemplate } from "./idea-gen-content-mdx.template";
@@ -21,8 +21,8 @@ export const ideaGen: Gen<IdeaGenParams> = {
   schema,
 };
 
-async function run(params: GenRunnerParams) {
-  const { genUtils } = params;
+async function run(genRunnerParams: GenRunnerParams) {
+  const { genUtils } = genRunnerParams;
   const {
     fileAppendAndSortLines,
     fileWrite,
@@ -31,7 +31,7 @@ async function run(params: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const ideaGenParams = await getGenSchemaValues(genUtils, schema);
+  const ideaGenParams = await getGenSchemaValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(ideaGenParams)) {
     return;
   }

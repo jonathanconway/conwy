@@ -1,11 +1,15 @@
-import { ContentType as ContentType_, ContentTypes } from "@/framework";
+import {
+  ContentType,
+  ContentType as ContentType_,
+  ContentTypes,
+} from "@/framework";
 
 export interface ContentTypeIconProps {
   readonly contentType: ContentType_;
 }
 
 export function ContentTypeIcon({ contentType }: ContentTypeIconProps) {
-  const contentTypeEmoji = {
+  const contentTypeEmojis: Partial<Record<ContentType, string>> = {
     [ContentTypes.Article]: "📄",
     [ContentTypes.Book]: "📕",
     [ContentTypes.Checklist]: "📋",
@@ -22,7 +26,8 @@ export function ContentTypeIcon({ contentType }: ContentTypeIconProps) {
     [ContentTypes.Testimonial]: "🙌",
     [ContentTypes.Tool]: "🛠️",
     [ContentTypes.Work]: "🏢",
-  }[contentType];
+  };
+  const contentTypeEmoji = contentTypeEmojis[contentType] ?? "";
 
   return <>{contentTypeEmoji}</>;
 }

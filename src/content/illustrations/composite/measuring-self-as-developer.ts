@@ -14,5 +14,5 @@ export const measuringSelfAsDeveloperIllustrationComposite =
       girlIsoColorIllustrationStatic,
       targetDynamicColorIllustrationStatic,
     ],
-    primaryColor: tapeMeterIllustrationStatic.primaryColor!,
+    primaryColor: tapeMeterIllustrationStatic.meta.primaryColor,
   });

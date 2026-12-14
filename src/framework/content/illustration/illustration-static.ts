@@ -1,22 +1,29 @@
-import { Color } from "./color";
-import { IllustrationBase } from "./illustration-base";
+import { ColorString } from "../../utils";
+import { ContentBase } from "../content-base";
+import { ContentTypes } from "../content-type";
 
-export interface IllustrationStatic extends IllustrationBase<"static"> {
-  readonly primaryColor?: Color;
+import { IllustrationMetaBase } from "./illustration-base";
+
+interface IllustrationStaticMeta extends IllustrationMetaBase {
+  readonly primaryColor: ColorString;
 }
 
-export const checkIsIllustrationTypeStatic = (
-  illustration: IllustrationBase<string>,
-): illustration is IllustrationStatic => illustration.type === "static";
+export interface IllustrationStatic
+  extends ContentBase<
+    typeof ContentTypes.IllustrationStatic,
+    IllustrationStaticMeta
+  > {}
 
 export function createIllustrationStatic(
-  params: Pick<IllustrationStatic, "slug" | "primaryColor">,
+  params: Pick<IllustrationStaticMeta, "slug" | "primaryColor">,
 ): IllustrationStatic {
   const src = `/images/illustrations/static/${params.slug}.png`;
 
   return {
-    type: "static",
-    src,
-    ...params,
+    type: ContentTypes.IllustrationStatic,
+    meta: {
+      src,
+      ...params,
+    },
   };
 }

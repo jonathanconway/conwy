@@ -1,4 +1,5 @@
 import { DateString } from "../date";
+import { Illustration } from "../illustration";
 import { Image } from "../image";
 import { PostTag } from "../post";
 import { PostMetaBase } from "../post/post-meta-base";
@@ -14,8 +15,8 @@ export interface ArticleMeta extends PostMetaBase<ArticleMetaExtensions> {
   readonly blurb: string;
   readonly shortBlurb?: string;
 
-  readonly mainImage?: Image;
-  readonly smallImage?: Image;
+  readonly mainImage?: Illustration;
+  readonly smallImage?: Illustration;
 
   readonly socialLinks: readonly SocialLink[];
   readonly tags: readonly PostTag[];

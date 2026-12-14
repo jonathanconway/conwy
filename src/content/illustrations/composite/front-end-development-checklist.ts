@@ -6,7 +6,7 @@ import {
   tickDynamicColorIllustrationStatic,
 } from "../static";
 
-export const frontEndDevelopmentChecklistIllustration =
+export const frontEndDevelopmentChecklistIllustrationComposite =
   createIllustrationComposite3Circle({
     slug: "front-end-development-checklist",
     illustrations: [
@@ -14,5 +14,5 @@ export const frontEndDevelopmentChecklistIllustration =
       chatBubbleDynamicGradientIllustrationStatic,
       codeHtmlColorIllustrationStatic,
     ],
-    primaryColor: tickDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: tickDynamicColorIllustrationStatic.meta.primaryColor,
   });

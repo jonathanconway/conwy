@@ -1,7 +1,12 @@
 import { ContentBase } from "../content-base";
+import {
+  CONTENT_TYPE_FOLDER_STRUCTURES,
+  FolderStructures,
+} from "../content-type-folder-structures";
 import { ContentType } from "../content-type/content-types";
 import { MetaBase } from "../meta/meta-base";
 
+import { getContentFiles } from "./content-files-get.server";
 import { getContentFolders } from "./content-folders-get.server";
 import { importContent } from "./content-import";
 
@@ -13,10 +18,20 @@ export async function importContents<
   TMeta extends MetaBase,
   TContent extends ContentBase<TType, TMeta>,
 >(type: ContentType): Promise<readonly TContent[]> {
-  const contentFolders = getContentFolders(type);
+  const contentFilesFolders = (() => {
+    const folderStructure =
+      CONTENT_TYPE_FOLDER_STRUCTURES[type] ?? FolderStructures.Folder;
+
+    switch (folderStructure) {
+      case FolderStructures.File:
+        return getContentFiles(type);
+      case FolderStructures.Folder:
+        return getContentFolders(type);
+    }
+  })();
 
   return await Promise.all(
-    contentFolders.map(
+    contentFilesFolders.map(
       async (slug) => await importContent<TType, TMeta, TContent>(type, slug),
     ),
   );

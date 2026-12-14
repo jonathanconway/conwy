@@ -1,4 +1,4 @@
-import { TypeOfConst } from "../utils/typing";
+import { TypeOfConst } from "../utils/enum";
 
 export const GenSchemaPromptRunResultStatuses = {
   Ok: "ok",

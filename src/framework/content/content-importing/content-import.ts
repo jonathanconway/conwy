@@ -13,5 +13,8 @@ export async function importContent<
   TMeta extends MetaBase,
   TContent extends ContentBase<TType, TMeta>,
 >(type: ContentType, slug: Slug): Promise<TContent> {
-  return import(`${getContentImportPath({ type, slug })}/index`);
+  const importedModule = await import(
+    `${getContentImportPath({ type, slug })}`
+  );
+  return Object.values(importedModule)[0] as TContent;
 }

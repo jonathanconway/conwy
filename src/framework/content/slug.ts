@@ -4,3 +4,9 @@
  * It consists of descriptive keywords in all lower case separated by hyphens.
  */
 export type Slug = string;
+
+const SLUG_REGEXP = new RegExp(/^[a-z]+(?:-[a-z0-9]+)*$/);
+
+export function checkIsSlug(input: string): input is Slug {
+  return !!input.match(SLUG_REGEXP)?.[0];
+}

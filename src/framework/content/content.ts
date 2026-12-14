@@ -5,6 +5,7 @@ import { Colleague } from "./colleague/colleague";
 import { Commentary } from "./commentary/commentary";
 import { Community } from "./community/community";
 import { Idea } from "./idea/idea";
+import { IllustrationComposite, IllustrationStatic } from "./illustration";
 import { Micro } from "./micro/micro";
 import { Page } from "./page/page";
 import { Project } from "./project/project";
@@ -23,6 +24,8 @@ export type Content =
   | Community
   | Colleague
   | Idea
+  | IllustrationStatic
+  | IllustrationComposite
   | Micro
   | Page
   | Project

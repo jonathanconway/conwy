@@ -4,7 +4,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework/server";
+import { getGenSchemaValues } from "@/framework";
 
 import { microGenContentMdxTemplate } from "./micro-gen-content-mdx.template";
 import { microGenIndexTemplate } from "./micro-gen-index.template";
@@ -20,8 +20,8 @@ export const microGen: Gen<MicroGenParams> = {
   schema,
 };
 
-async function run(params: GenRunnerParams) {
-  const { genUtils } = params;
+async function run(genRunnerParams: GenRunnerParams) {
+  const { genUtils } = genRunnerParams;
   const {
     fileAppendAndSortLines,
     fileWrite,
@@ -30,7 +30,7 @@ async function run(params: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const microGenParams = await getGenSchemaValues(genUtils, schema);
+  const microGenParams = await getGenSchemaValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(microGenParams)) {
     return;
   }

@@ -1,8 +1,8 @@
 import {
-  CONTENT_TYPE_LABELS,
   ContentAnchor as ContentAnchor_,
   ContentLinkAndInfo,
   getContentAnchorLink,
+  getContentTypeLabel,
 } from "@/framework";
 
 import { Link } from "../link";
@@ -30,7 +30,7 @@ export function ContentAnchor(props: ContentAnchorProps) {
     containingContentLink,
   });
 
-  const anchorContentTypeLabel = CONTENT_TYPE_LABELS[anchorContentLink.type];
+  const anchorContentTypeLabel = getContentTypeLabel(anchorContentLink.type);
 
   return (
     <Link href={anchorLinkHref} size={TextSizes.XXS}>

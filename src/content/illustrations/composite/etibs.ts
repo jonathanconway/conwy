@@ -13,5 +13,5 @@ export const etibsIllustrationComposite = createIllustrationComposite3Circle({
     moneyBagDynamicColorIllustrationStatic,
     cubeDynamicPremiumIllustrationStatic,
   ],
-  primaryColor: percentageIllustrationStatic.primaryColor!,
+  primaryColor: percentageIllustrationStatic.meta.primaryColor,
 });

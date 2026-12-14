@@ -14,5 +14,5 @@ export const aiUiPatternsIllustrationComposite =
       webBrowserIllustrationStatic,
       cubeDynamicClayIllustrationStatic,
     ],
-    primaryColor: robotColorIllustrationStatic.primaryColor!,
+    primaryColor: robotColorIllustrationStatic.meta.primaryColor,
   });

@@ -14,5 +14,5 @@ export const manualTestingIllustrationComposite =
       computerDynamicColorIllustrationStatic,
       labDynamicColorIllustrationStatic,
     ],
-    primaryColor: labDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: labDynamicColorIllustrationStatic.meta.primaryColor,
   });

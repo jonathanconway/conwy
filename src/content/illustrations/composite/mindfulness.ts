@@ -14,5 +14,5 @@ export const mindfulnessIllustrationComposite =
       sunDynamicColorIllustrationStatic,
       crossLeggedIllustrationStatic,
     ],
-    primaryColor: treesIllustrationStatic.primaryColor!,
+    primaryColor: treesIllustrationStatic.meta.primaryColor,
   });

@@ -14,5 +14,5 @@ export const typesVsAssertionsIllustrationComposite =
       codeBracesIllustrationStatic,
       tickDynamicColorIllustrationStatic,
     ],
-    primaryColor: codeBracesIllustrationStatic.primaryColor!,
+    primaryColor: codeBracesIllustrationStatic.meta.primaryColor,
   });

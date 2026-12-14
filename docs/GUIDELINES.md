@@ -45,9 +45,9 @@ This section contains coding guidelines such as naming and organisation of files
     - `.ts` - Typescript files containing structures such as functions, classes, objects, interface/type definitions, utils and more
     - `.tsx` - Typescript files containing HTML-style JSX, such as pages and components.
     - `.json` - Large data files, generally for large mocks and hard-coded data sets
-    - `.css`
-    - `.mdx`
-    - `.json`
+    - `.css` - Stylesheets
+    - `.mdx`- Markdown with Extensions
+    - `.json` - JSON
 - Files can have sub extensions, in the format: `{sub-extension}.{extension}`.
   - For example: `text.css.ts`.
   - Sub extensions typically used include:
@@ -62,6 +62,10 @@ This section contains coding guidelines such as naming and organisation of files
     - `.svg.tsx` - Components that render SVG elements.
     - `.server.ts` - Files that can only run server side.
     - `.client.ts` - Files that can only run client side.
+- Files inside a folder can follow a "file per x" pattern.
+  - For example: file per enum entry.
+  - Each file is named simply after the entry, in kebab-case.
+  - Example: `red.ts`, `green.ts`, `blue.ts` for `Colors` enum.
 
 ### Naming of code structures
 
@@ -86,11 +90,29 @@ This section contains coding guidelines such as naming and organisation of files
 #### Components
 
 - React components should be in title case. Example: `Text`.
+- React components should be declared as functions. Example: `function Text() { ... }`.
 - React component props should be named the same as the component suffixed by `Props`. Example: `TextProps`.
 - React component subtypes:
   - Page components. Suffixed with `Page`. These render a whole page.
   - Layout components. Suffixed with `Layout`. These are passed slots and configuration and only lay out the slots.
   - Part components. Suffixed with `Part`. These present part of a larger object.
+- React components wrapped in higher order components before exporting should be suffixed with `_`. The exported wrapped component should have the same name without the suffix. Example: `Button_` (unwrapped component), `Button` (wrapped component).
+
+#### Functions
+
+- Function names are in camel case.
+- Function names can be prefixed by one of the following prefixes:
+  - `check` - Checker - Performs a conditional check on an input, returns boolean.
+  - `by` - Filterer - Passed to a `filter` call on an array. Takes a contextual input and returns a Checker which performs a conditional check on the input of each filter call.
+  - `convert` - Transformer - Converts an input to a different output.
+  - `to` - Mapper - Passed to a `map` call on an array. Takes a contextual input and returns a Transform which transforms the input of each filter call to an output.
+
+#### Hooks
+
+- React hooks should be in camel case prefixed by `use`. Example: `useModal`.
+- React hooks should be declared as functions. Example: `function useModal() { ... }`.
+- React hooks params should be named the same as the hook suffixed by `Params`. Example: `UseModalParam`.
+- React hooks return types should be named the same as the hook suffixed by `Result`. Example: `UseModalResult`.
 
 #### Folder structure
 
@@ -115,13 +137,17 @@ This section contains coding guidelines such as naming and organisation of files
 - Render props of type `() => ReactNode` should be suffixed with `Slot` and prefixed with `render`. Example: `renderLabelSlot`.
 - Props whose value is appended to a list of default values should be suffixed with `extended`. Example: `classNameExtended`.
 
-### Internal code structures ordering
+### Logging
+
+To facilitate adding logging for debugging purposes, break up transforms, destructurings and other manipulations into separate blocks with named intermediate constants.
+
+### Internal structure and ordering
 
 #### Declaration ordering
 
 - Exported structures should precede non exported (private) structures
 - Shorter names should precede longer names
-- Dependencies of exported structures should come after the structures that depend on them
+- Dependencies of exported structures should come after the structures they depend on, as soon after as possible
 
 #### Component ordering
 
@@ -147,6 +173,22 @@ JSDoc comments should be formatted as follows:
 >  * @type (if not provided by code)
 >  */
 > ```
+
+### Tests
+
+Automated unit tests.
+
+#### Internal structure and ordering
+
+Each test should have the following inner structure:
+
+1. Arrange
+2. Act
+3. Assert
+4. Log
+5. Snapshot
+
+Snapshots should always come at the end, as we only want to write them after we have verified that the outputs are correct.
 
 ### Styling
 

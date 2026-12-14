@@ -14,5 +14,5 @@ export const unitTestsCloudIllustrationComposite =
       terminalIllustrationStatic,
       cloudIllustrationStatic,
     ],
-    primaryColor: labDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: labDynamicColorIllustrationStatic.meta.primaryColor,
   });

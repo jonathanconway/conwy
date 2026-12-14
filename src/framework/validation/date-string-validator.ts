@@ -3,6 +3,8 @@ import { ModelFieldValidator, ModelFieldValidatorResults } from "../validation";
 
 import { ModelFieldValidatorValueSingle } from "./model-field-validator-value";
 
+const validatorTypeName = "DateString";
+
 export class DateStringValidator<
   TModel extends object,
   TModelField extends TModel[keyof TModel] & ModelFieldValidatorValueSingle,
@@ -11,7 +13,7 @@ export class DateStringValidator<
   validate(value: TModelField): ModelFieldValidatorResults {
     return checkIsDateString(String(value ?? ""))
       ? []
-      : [`Invalid DateString. ${this.generateHelpText()}`];
+      : [`Invalid ${validatorTypeName}. ${this.generateHelpText()}`];
   }
 
   generateHelpText() {

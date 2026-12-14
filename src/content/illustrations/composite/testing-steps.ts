@@ -14,5 +14,5 @@ export const testingStepsIllustrationComposite =
       labDynamicColorIllustrationStatic,
       fileTextIsoColorIllustrationStatic,
     ],
-    primaryColor: fileTextIsoColorIllustrationStatic.primaryColor!,
+    primaryColor: fileTextIsoColorIllustrationStatic.meta.primaryColor,
   });

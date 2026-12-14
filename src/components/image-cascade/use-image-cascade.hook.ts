@@ -63,7 +63,6 @@ export function useImageCascade(
   };
 
   const handleImageClick = (newSelectedImage: Image) => () => {
-    console.log("handleImageClick", newSelectedImage);
     carousel.handleTabClick(newSelectedImage);
   };
 

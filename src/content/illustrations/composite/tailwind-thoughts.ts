@@ -6,8 +6,9 @@ import {
   tailwindFrontColor,
 } from "../static";
 
-export const tailwindThoughtsIllustration = createIllustrationComposite3Circle({
-  slug: "tailwind-thoughts",
-  illustrations: [tailwindFrontColor, paintBrushIsoColor, html5FrontColor],
-  primaryColor: "#008CFF",
-});
+export const tailwindThoughtsIllustrationComposite =
+  createIllustrationComposite3Circle({
+    slug: "tailwind-thoughts",
+    illustrations: [tailwindFrontColor, paintBrushIsoColor, html5FrontColor],
+    primaryColor: "#008CFF",
+  });

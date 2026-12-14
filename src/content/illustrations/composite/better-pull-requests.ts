@@ -14,5 +14,5 @@ export const betterPullRequestsIllustrationComposite =
       chatBubbleDynamicGradientIllustrationStatic,
       fileTextDynamicColorIllustrationStatic,
     ],
-    primaryColor: pullRequestIllustrationStatic.primaryColor!,
+    primaryColor: pullRequestIllustrationStatic.meta.primaryColor,
   });

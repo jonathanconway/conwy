@@ -14,6 +14,6 @@ export const mockDataIllustrationComposite = createIllustrationComposite3Circle(
       labDynamicColorIllustrationStatic,
       sphereDynamicColorIllustrationStatic,
     ],
-    primaryColor: sphereDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: sphereDynamicColorIllustrationStatic.meta.primaryColor,
   },
 );

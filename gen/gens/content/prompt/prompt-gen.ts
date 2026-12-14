@@ -4,7 +4,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework/server";
+import { getGenSchemaValues } from "@/framework";
 
 import { promptGenContentMdxTemplate } from "./prompt-gen-content-mdx.template";
 import { promptGenIndexTemplate } from "./prompt-gen-index.template";
@@ -20,8 +20,8 @@ export const promptGen: Gen<PromptGenParams> = {
   schema,
 };
 
-async function run(params: GenRunnerParams) {
-  const { genUtils } = params;
+async function run(genRunnerParams: GenRunnerParams) {
+  const { genUtils } = genRunnerParams;
   const {
     fileAppendAndSortLines,
     fileWrite,
@@ -30,7 +30,7 @@ async function run(params: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const promptGenParams = await getGenSchemaValues(genUtils, schema);
+  const promptGenParams = await getGenSchemaValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(promptGenParams)) {
     return;
   }

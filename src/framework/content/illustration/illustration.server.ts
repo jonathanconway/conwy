@@ -1,1 +1,1 @@
-export * from "./illustration-draw-to-canvas-node.server";
+export * from "./illustration-composite-3-circle-draw-to-canvas.server";

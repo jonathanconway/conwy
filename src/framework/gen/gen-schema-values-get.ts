@@ -1,9 +1,10 @@
 import { omit } from "lodash";
 
+import { GenRunnerParams } from "./gen-runner";
 import { GenSchema, GenSchemaFields } from "./gen-schema";
 import { convertGenSchemaToCommandOptionValues } from "./gen-schema-command-convert-to";
 import { generateSchemaFieldLabel } from "./gen-schema-field-label-generate";
-import { runGenPrompts } from "./gen-schema-prompt-run";
+import { runGenPrompts } from "./gen-schema-prompt-run.server";
 import {
   checkIsGenSchemaPromptsRunResultUserCancelled,
   createGenSchemaPromptsRunResultOk,
@@ -11,9 +12,12 @@ import {
 import { GenSchemaRoot } from "./gen-schema-root";
 
 export async function getGenSchemaValues<TGenSchemaRoot extends GenSchemaRoot>(
+  genRunnerParams: GenRunnerParams,
   genSchema: GenSchema<TGenSchemaRoot>,
 ) {
+  const { genUtils } = genRunnerParams;
   const commandOptionValues = await convertGenSchemaToCommandOptionValues(
+    genUtils,
     genSchema.fields,
     genSchema.name,
   );
@@ -24,6 +28,7 @@ export async function getGenSchemaValues<TGenSchemaRoot extends GenSchemaRoot>(
   ) as GenSchemaFields<TGenSchemaRoot>;
 
   const promptsAnswer = await runGenPrompts(
+    genRunnerParams,
     genSchemaExceptCommandOptionValue,
     commandOptionValues,
   );

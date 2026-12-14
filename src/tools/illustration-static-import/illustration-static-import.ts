@@ -4,7 +4,7 @@ import { join } from "path";
 
 import { assert, createColorRgb } from "@/framework";
 
-import { illustrationStatic } from "../../../gen/gens";
+import { illustrationStaticGen } from "../../../gen/gens";
 
 const illustrationsPublicStaticRelativePath =
   "public/images/illustrations/static";
@@ -38,10 +38,11 @@ export async function toolIllustrationStaticImport() {
     copyFileSync(imageFileArgValue, imageFileDestinationPublicPathFilename);
   }
 
-  illustrationStatic({
-    name: slug,
-    primaryColor,
-  });
+  // illustrationStaticGen.run({
+  //   genUtils,
+  //   slug,
+  //   primaryColor,
+  // });
 
   const illustrationsPublicRelativePathFilename = `${illustrationsPublicStaticRelativePath}/${imageFileArgValueFilename}`;
 

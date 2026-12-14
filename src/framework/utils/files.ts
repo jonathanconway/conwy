@@ -12,7 +12,7 @@ import pluralize from "pluralize";
 
 import { ContentType } from "../content/content-type/content-types";
 
-import { TypeOfConst } from "./typing";
+import { TypeOfConst } from "./enum";
 
 export const PublicStaticAssetTypes = {
   Images: "images",

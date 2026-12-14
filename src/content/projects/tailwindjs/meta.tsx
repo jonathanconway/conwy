@@ -1,7 +1,7 @@
 import { ProjectMeta, SocialLinkTypes } from "@/framework";
 
 export const meta: ProjectMeta = {
-  title: "tailwindjs",
+  title: "TailwindJS",
   blurb: "Tailwind as Javascript functions for intellisense and type safety",
   date: "2024-05-02",
   slug: "tailwindjs",

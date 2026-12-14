@@ -29,6 +29,7 @@ export * from "./freakonomics";
 export * from "./full-catastrophe-living";
 export * from "./geometry-of-wealth";
 export * from "./good-life";
+export * from "./greek-buddha";
 export * from "./how-brands-grow";
 export * from "./how-not-to-age";
 export * from "./how-the-world-really-works";

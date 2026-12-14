@@ -14,5 +14,5 @@ export const keyboardShortcutsIllustrationComposite =
       flashDynamicColorIllustrationStatic,
       codeBracesIllustrationStatic,
     ],
-    primaryColor: keyboardIllustrationStatic.primaryColor!,
+    primaryColor: keyboardIllustrationStatic.meta.primaryColor,
   });

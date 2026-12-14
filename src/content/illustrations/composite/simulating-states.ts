@@ -14,5 +14,5 @@ export const simulatingStatesIllustrationComposite =
       memoryChipIllustrationStatic,
       cubeDynamicClayIllustrationStatic,
     ],
-    primaryColor: appColorIllustrationStatic.primaryColor!,
+    primaryColor: appColorIllustrationStatic.meta.primaryColor,
   });

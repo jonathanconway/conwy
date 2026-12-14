@@ -14,5 +14,5 @@ export const studyingCalculusIllustrationComposite =
       bulbDynamicColorIllustrationStatic,
       pencilFrontColorIllustrationStatic,
     ],
-    primaryColor: curveIllustrationStatic.primaryColor!,
+    primaryColor: curveIllustrationStatic.meta.primaryColor,
   });

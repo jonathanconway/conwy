@@ -18,6 +18,8 @@ const contentLinkAuthorsGetters: ContentLinkTitleGetterMap = {
   [ContentTypes.Community]: noopUndefined,
   [ContentTypes.Colleague]: noopUndefined,
   [ContentTypes.Idea]: noopUndefined,
+  [ContentTypes.IllustrationComposite]: noopUndefined,
+  [ContentTypes.IllustrationStatic]: noopUndefined,
   [ContentTypes.Micro]: noopUndefined,
   [ContentTypes.Page]: noopUndefined,
   [ContentTypes.Project]: noopUndefined,

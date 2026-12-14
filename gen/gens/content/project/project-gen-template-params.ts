@@ -13,7 +13,7 @@ import {
   parseSocialLinkTypeFromUrl,
 } from "@/framework";
 
-import { getEnumName } from "../../../gen-utils";
+import { getEnumName } from "../../../gen-utils.server";
 
 import { ProjectGenParams } from "./project-gen-params";
 

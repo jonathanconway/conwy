@@ -4,7 +4,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework/server";
+import { getGenSchemaValues } from "@/framework";
 
 import { communitiesGenIndexTemplate } from "./communities-gen-index.template";
 import { communityGenBlurbShortMdxTemplate } from "./community-gen-blurb-short-mdx.template";
@@ -19,8 +19,8 @@ export const communityGen: Gen<CommunityGenParams> = {
   schema,
 };
 
-async function run(params: GenRunnerParams) {
-  const { genUtils } = params;
+async function run(genRunnerParams: GenRunnerParams) {
+  const { genUtils } = genRunnerParams;
   const {
     fileAppendAndSortLines,
     fileWrite,
@@ -29,7 +29,7 @@ async function run(params: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const communityGenParams = await getGenSchemaValues(genUtils, schema);
+  const communityGenParams = await getGenSchemaValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(communityGenParams)) {
     return;
   }

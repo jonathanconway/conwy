@@ -14,5 +14,5 @@ export const userFlowsIllustrationComposite =
       routeIllustrationStatic,
       pencilFrontColorIllustrationStatic,
     ],
-    primaryColor: pencilFrontColorIllustrationStatic.primaryColor!,
+    primaryColor: pencilFrontColorIllustrationStatic.meta.primaryColor,
   });

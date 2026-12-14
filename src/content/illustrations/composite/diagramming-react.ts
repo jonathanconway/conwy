@@ -14,5 +14,5 @@ export const diagrammingReactIllustrationComposite =
       pencilFrontColorIllustrationStatic,
       computerDynamicColorIllustrationStatic,
     ],
-    primaryColor: reactColorIllustrationStatic.primaryColor!,
+    primaryColor: reactColorIllustrationStatic.meta.primaryColor,
   });

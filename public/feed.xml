@@ -888,7 +888,7 @@ The fact AI mimics human thinking/behaviour suggests that we user interfaces sho
 
 As Ethan Mollick puts it in the book _Co-Intelligence_ (bold mine):
 
-&gt; AI doesn’t act like software, but it does act like a human being. I’m not suggesting that AI systems are sentient like humans,
+&gt; Pull-quote: AI doesn’t act like software, but it does act like a human being. I’m not suggesting that AI systems are sentient like humans,
 &gt; or that they will ever be. Instead, I’m proposing a pragmatic approach: ***treat AI as if it were human*** because, in many ways,
 &gt; it behaves like one. This mindset, which echoes my “treat it like a person” principle of AI, can significantly improve your
 &gt; understanding of how and when to use AI in a practical, if not technical, sense.
@@ -998,7 +998,9 @@ A &quot;work in progress&quot; is displayed in the center while command-buttons 
     <link href="https://conwy.co/articles/ai-replacement" />
     <updated>2026-02-18T00:00:00.000Z</updated>
     <id>ai-replacement</id>
-    <content xml:lang="en" type="html">&gt; Caveat: As always, I&#39;m open to, and actively seeking, critiques. So please share your disagreements if you will. Here&#39;s an alternative opinion by Marc Brooker that seems well thought through.
+    <content xml:lang="en" type="html">&gt; Caveat: As always, I&#39;m open to, and actively seeking, critiques. So please share your disagreements if you will. Here&#39;s an [alternative opinion by Marc Brooker](https://brooker.co.za/blog/2025/12/16/natural-language.html) that seems well thought through.
+
+
 
 
   ![](/images/articles/ai-replacement/missed-calls.png)
@@ -2689,9 +2691,11 @@ Whenever I need to focus on one specific window for a while, I double click its 
 
 ![Screen recording demonstrating double click to zoom on ephemeral windows](/screencasts/articles/ephemeral-windows/double-click-zoom.gif)
 
-Some apps have a &quot;Rename Title&quot; feature. For example, [iTerm2 has &quot;Edit Window Title&quot;](https://iterm2.com/python-api/menu_ids.html). Occasionally I use this feature when I have many Terminal windows open, to help me to quickly locate whichever one I need.
+Some apps have a &quot;Rename Title&quot; feature. For example, [iTerm2 has &quot;Edit Window Title&quot;](https://iterm2.com/python-api/menu_ids.html) and Google Chrome has a similar feature. Occasionally I use this feature when I have many Terminal windows open, to help me to quickly locate whichever one I need.
 
-![Screenshots of &quot;Edit Window Title&quot; feature in iTerm2](/images/articles/ephemeral-windows/rename-window-title.png)
+
+  
+  
 
 
 ## Examples and details
@@ -2728,9 +2732,8 @@ For deep and focussed work, such as a complex Git operation like a merge, I find
 
 I find the ephemeral window technique fits well with efficient AI use.
 
-**Assistant and model optimisation:** I can use different assistants and models for different tasks. For example, Codex with a simpler model for code review but Claude with a more sophisticated model for an in-depth research or planning task.
-
-**Phase optimisation:** I can keep different phases (e.g. research, plan, implement) in separate windows.
+- **Assistant and model optimisation:** I can use different assistants and models for different tasks. For example, Codex with a simpler model for code review but Claude with a more sophisticated model for an in-depth research or planning task.
+- **Phase optimisation:** I can keep different phases (e.g. research, plan, implement) in separate windows.
 
 For example:
 - One AI assistant ***researching*** a task in one window
@@ -2796,10 +2799,10 @@ I find this setup of lots of small, ephemeral windows easier to manage than tryi
 You might recall a phase in the early 2010s, when it was fashionable to do everything in the IDE. And another phase later in the 2010s, when it was fashionable to do everything in the Terminal.  In a funny way, working with agents and heterogeneous tools, it feels like I&#39;ve come full circle, back to the old school 90s world of GUIs and windowing.
 
 
-## Further reading
+## Related materials
 
 - [Blog: Commanding Your Claude Code Army • Peter STEINBERGER](https://steipete.me/posts/2025/commanding-your-claude-code-army)
-
+- [Tool: ResizeMe](/tools/resize-me)
 </content>
   </entry>
   
@@ -2850,7 +2853,7 @@ Notice the `Message` field containing JSON content with escape sequences:
 ```
 
 
-## Web tools and browser extensions
+## Browser extension and snippet
 
 I tried searching for Chrome extensions that could format any piece of JSON, but was unable to find one.
 
@@ -2861,15 +2864,11 @@ You can access it here [Format Selected JSON](https://chromewebstore.google.com/
 The code and prompts used to generate it are open source and available here: [json-selection-formatter](https://github.com/jonathanconway/json-selection-formatter).
 
 
+  
+  
 
 
-
-
-
-
-
-
-
+For environments where browser extensions cannot be added (such as locked down corporate profiles) you can instead add the following script as a Chrome snippet in the Sources tab: [format-selected-json.snippet.js](https://github.com/jonathanconway/json-selection-formatter/blob/main/format-selected-json.snippet.js). Then simply select some JSON in the browser window, open Chrome Dev Tools &gt; Sources &gt; Snippets, right click the snippet and click Run.
 
 
 
@@ -2878,47 +2877,31 @@ The code and prompts used to generate it are open source and available here: [js
 
 Browser extensions might not be suitable for sensitive data that needs to be kept private and/or corporate environments where browser extensions are blocked.
 
-For sensitive, work related or file system based work, I&#39;ve found a good solution: [Sublime Text](https://www.sublimetext.com) with [SublimeStringEncode](https://github.com/colinta/SublimeStringEncode), [SublimePrettyJson](https://github.com/dzhibas/SublimePrettyJson) extensions.
+For sensitive, work related or file system based work, I&#39;ve found a good solution: [Sublime Text](https://www.sublimetext.com) with [SublimeStringEncode](https://github.com/colinta/SublimeStringEncode), [SublimePrettyJson](https://github.com/dzhibas/SublimePrettyJson) extensions:
 
-I use `StringEncode: JSON Unescape` to unescape then `Pretty JSON: Format JSON` to automatically add spacing and `Set Syntax: JSON` to add syntax highlighting.
+1. Paste the string into Sublime Text
+2. Run the `StringEncode: JSON Unescape` extension to unescape
+3. Run the `Pretty JSON: Format JSON` extension to add indentation
+4. Run the `Set Syntax: JSON` extension to add syntax highlighting
 
 This solution is fast, reliable and private (keeps data locally). Being integrated into Sublime Text, it fits easily into my existing folder / file structure and file based workflows.
 
 
+  
 
+  
 
+  
 
+  
 
+  
 
+  
 
+  
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  
 
 
 
@@ -2961,6 +2944,10 @@ Hopefully major logging tools will future provide this kind of unpacking out of 
     <content xml:lang="en" type="html">&gt; Disclaimer: The information and the links provided here are for general information only and should not be taken as constituting professional advice. You should always seek professional advice and do your own research when making any financial decisions. 
 
 &gt; Summary: eTIBs, bought directly and held to maturity, can help to protect you against medium-to-long-term inflation in Australia, sitting between cash (short-term) and equities or other risk assets (long-term).
+
+&gt; “Speculation is an effort, probably unsuccessful, to turn a little money into a lot. Investment is an effort, which should be successful, to prevent a lot of money from becoming a little.”
+&gt;
+&gt; – Fred SCHWED
 
 There is much general discussion about inflation. Recent years have seen higher-than-average inflation rates on basic goods and services such as food and housing, both in Australia and abroad. In my own search for inflation protection, I stumbled upon an interesting solution available to retail investors like me.
 
@@ -3602,9 +3589,11 @@ Note that the flaky test itself might not be the culprit here, but rather, some 
 
 ### Increase timeouts
 
-Most test frameworks provide allow timeouts to be configured.
+**Problem:** Some tests are necessarily long running and need longer timeouts than the default.
 
-Increasing the timeout allows tests to run longer without failing, which may solve flakiness.
+**Solution:** Increase the timeout for long running tests.
+
+Most test frameworks provide allow timeouts to be configured. Increasing the timeout allows tests to run longer without failing, which may solve flakiness.
 
 - Jest has [testTimeout](https://jestjs.io/docs/configuration#testtimeout-number) configuration and the [timeout](https://jestjs.io/docs/api#testname-fn-timeout) parameter
 - Playwright has [timeout configuration](https://playwright.dev/docs/test-timeouts) and [test.slow()](https://playwright.dev/docs/api/class-test#test-slow) (called within a test)
@@ -3660,7 +3649,7 @@ These might be used temporarily as an emergency resort or permanently if conside
 
 **Problem:** Some features of our application may be resource-intensive, causing flakiness, while not offering much value in an automated testing context.
 
-Mitigation: Disable resource-intensive features for test environment only.
+**Mitigation:** Disable resource-intensive features for test environment only.
 
 Certain application features may be inherently resource intensive and not needed to verify correctness for a given automated test.
 
@@ -3675,7 +3664,7 @@ These features can be disabled only for test execution, via, say, feature flags.
 
 **Problem:** Flakiness produced by resource-constrained environments is not worth the cost savings of the resource constraints.
 
-Mitigation: Increase resources to get better value for investment, such as higher developer productivity during a critical period.
+**Mitigation:** Increase resources to get better value for investment, such as higher developer productivity during a critical period.
 
 Depending on the cause, test flakiness might be drastically reduced in the short-term by simply beefing up resources on the test runners. Depending on the organisation, business context, timeframe, etc. this might be an optimal approach.
 
@@ -3687,7 +3676,7 @@ Or suppose the business context is seasonally sensitive, such as an online retai
 
 **Problem:** Flaky tests block the whole pipeline, interfering with delivery velocity.
 
-Mitigation: Separate flaky tests from non-flaky tests, to ensure that they run correctly or at least do not disrupt other tests.
+**Mitigation:** Separate flaky tests from non-flaky tests, to ensure that they run correctly or at least do not disrupt other tests.
 
 Many test frameworks allow tags to be applied to tests, allowing those tests to be grouped and treated as a unit, for separate execution, separate configuration, or some other kind of separation.
 
@@ -3713,6 +3702,10 @@ Once separated, flaky tests might be treated in various ways:
 
 ### Use a different kind of test
 
+**Problem:** The kind of test(s) being used just aren&#39;t suitable for reliably verifying the specific behaviour being tested.
+
+**Mitigation:** Use a more reliable kind of test to verify the behaviour, such as a faster integration-style unit test.
+
 Full end-to-end browser tests are known to be more flaky than traditional unit or unit-style integration tests. This is due to the performance overhead of loading a whole browser, loading the whole application at once, triggering interactions with whole DOM elements and waiting for feedback.
 
 We could instead shift some of these tests to integration-style unit tests. Described in Kent C. Dodd&#39;s famous article [Static vs Unit vs Integration vs E2E Testing for Frontend Apps](https://kentcdodds.com/blog/static-vs-unit-vs-integration-vs-e2e-tests#integration), these tests can cover entire user flows (such as logging in) while mocking the calls that could otherwise call flakiness, such as server-side API calls.
@@ -3737,16 +3730,21 @@ Another option, for tests target intermittent but approximately deterministic be
 
 ### Use a different method of verification
 
+**Problem:** Automated testing in general just isn&#39;t suitable for reliably verifying the specific behaviour being tested.
+
+**Mitigation:** Use an alternative means of verifying the behaviour, such as monitoring, manual testing, visual diff testing or others.
+
 If our automated test is trying to exercise something that is inherently prone to intermittent failure, within no acceptable margin of error, perhaps we need a different method of verification altogether.
 
 For example, there is probably no good way to write an automated test for generating the next Bitcoin hash on the official fork. (Until/unless we get quantum computing in the cloud, in which case, any crypto-based business model might be in jeopardy!) For this case, we would probably need to wait until we have a large and engaged enough user base and then apply observability.
 
 Various methods of verification that might fit the scenario:
 
-- **Local browser tests:** tests that are run locally and manually by engineers, not in CI.
-- **Monitoring / observability:** simply provide observability into a feature without necessarily testing it. Failures can be surfaced in a dashboard or alert. Downside of this method: we risk catching a failure too late, after it has already affected a significant number of users before being discovered.
-- **Manual testing:** periodically manually test a feature in a prod-like environment.
-- **Visual diff testing:** automatically capture screenshots of the application or component, raising alerts when differences are detected. Causes of differences can be sought by, say, comparing versions of the code base (using [`git bisect`](https://git-scm.com/docs/git-bisect) or similar).
+- **Local browser tests.** Tests that are run locally and manually by engineers, not in CI.
+- **Monitoring / observability.** Simply build observability into a feature, so failures can be discovered in production. Metrics that indicate failure could be gathered and surfaced in a dashboard or via an alert. Downside of this method: we risk catching a failure too late, after it has already affected a significant number of users before being discovered.
+- **Manual testing.** Periodically manually test a feature in a prod-like environment.
+- **Hybrid or &quot;human-in-the-loop&quot; testing.** Automate as much of the test as possible, but isolate the flaky / non-deterministic part and add a manual verification checkpoint. The checkpoint might be, say, log output in a unit test that is manually inspected in CI by an engineer and checked off via a button. Or it might be an email or alert sent to the team on each CI build which contains a sample of test outputs and button to click for approval.
+- **Visual diff testing.** Automatically capture screenshots of the application or component, raising alerts when differences are detected. Causes of differences can be sought by, say, comparing versions of the code base (using [`git bisect`](https://git-scm.com/docs/git-bisect) or similar).
 
 ## Preventing flakiness
 
@@ -4256,7 +4254,17 @@ What explains it? A few factors from what I can gather:
 
 With quite a few independent factors seeming to be involved, this seems like a pretty robust trend, which is likely to continue.
 
-That said, I don&#39;t think the specialisations will disappear. I think there will continue to be distinct roles: front end, back end, platform, data, etc. But I think individuals in these roles will be expected to have knowledge beyond their area and be flexible about contributing in other areas.</content>
+That said, I don&#39;t think the specialisations will disappear. I think there will continue to be distinct roles: front end, back end, platform, data, etc. But I think individuals in these roles will be expected to have knowledge beyond their area and be flexible about contributing in other areas.
+
+## Other views
+
+&gt; Pull-quote: “The team should not be 10 people anymore … it should 2-3 people at best. One developer can do Front End, Backend, even Data Science.”
+&gt; 
+&gt; – Nik STORONSKY on [How AI is changing Revolut&#39;s team structure](https://www.youtube.com/watch?v=hT_MAAwFLIc&amp;t=1411s)
+
+## Further reading
+
+- [Jeeps, Ferraris, and Other Engineers | mahesh&#39;s blog](https://maheshba.bitbucket.io/blog/2025/04/29/cars.html)</content>
   </entry>
   
 
@@ -5205,22 +5213,23 @@ Optimizing my exercise and diet has been a fun and fascinating (though sometimes
 
 ## Further viewing
 
-- [Food and Health on Coursera](https://www.coursera.org/learn/food-and-health)
-- [The Miraculous Healing Power of Food • Anthony LIM](https://www.youtube.com/watch?v=Nuts6ZE5wok)
-- [Miche, PhD](https://www.youtube.com/@MichePhD)
-- [Simon Hill](https://www.youtube.com/@TheProofWithSimonHill)
-- [Physicians Committee](https://www.youtube.com/@PhysiciansCommittee)
-- [NutritionFacts.org](https://www.youtube.com/@NutritionFactsOrg)
-- [Talking with Docs](https://www.youtube.com/@TalkingWithDocs)
+- [Course: Food and Health on Coursera](https://www.coursera.org/learn/food-and-health)
+- [Talk: The Miraculous Healing Power of Food • Anthony LIM](https://www.youtube.com/watch?v=Nuts6ZE5wok)
+- [Talk: Food as Medicine: What is Healthy Eating? • Sky HANKA](https://www.youtube.com/watch?v=uy6xpX_d0vU)
+- [Channel: Miche, PhD](https://www.youtube.com/@MichePhD)
+- [Channel: Simon Hill](https://www.youtube.com/@TheProofWithSimonHill)
+- [Channel: Physicians Committee](https://www.youtube.com/@PhysiciansCommittee)
+- [Channel: NutritionFacts.org](https://www.youtube.com/@NutritionFactsOrg)
+- [Channel: Talking with Docs](https://www.youtube.com/@TalkingWithDocs)
 
 ## Further reading
 
-- [Eat, Drink, and Be Healthy • Walter WILLETT](https://nutritionsource.hsph.harvard.edu/2017/10/15/eat-drink-and-be-healthy-willett/)
-- [NutritionFacts.org • Michael GREGER](http://nutritionfacts.org)
-- [Food - What the Heck Should I Eat • Mark HYMAN](https://drhyman.com/products/food-what-the-heck-should-i-eat)
-- [Losing weight mega-thread on MrMoneyMustache.com](https://forum.mrmoneymustache.com/ask-a-mustachian/help-with-diet-and-weight-loss!-way-too-chunky!)
-- [Essentials of Human Nutrition • Jim MANN, Arthur TRUSWELL](https://global.oup.com/ukhe/product/essentials-of-human-nutrition-9780198866671?cc=au&amp;lang=en&amp;)
-- [The Ultimate Volumetrics Diet • Barbara ROLLS](https://www.harpercollins.com.au/9780062060655/the-ultimate-volumetrics-diet/)
+- [Book: Eat, Drink, and Be Healthy • Walter WILLETT](https://nutritionsource.hsph.harvard.edu/2017/10/15/eat-drink-and-be-healthy-willett/)
+- [Book: Food - What the Heck Should I Eat • Mark HYMAN](https://drhyman.com/products/food-what-the-heck-should-i-eat)
+- [Website: NutritionFacts.org • Michael GREGER](http://nutritionfacts.org)
+- [Forum: Losing weight mega-thread on MrMoneyMustache.com](https://forum.mrmoneymustache.com/ask-a-mustachian/help-with-diet-and-weight-loss!-way-too-chunky!)
+- [Book: Essentials of Human Nutrition • Jim MANN, Arthur TRUSWELL](https://global.oup.com/ukhe/product/essentials-of-human-nutrition-9780198866671?cc=au&amp;lang=en&amp;)
+- [Book: The Ultimate Volumetrics Diet • Barbara ROLLS](https://www.harpercollins.com.au/9780062060655/the-ultimate-volumetrics-diet/)
 
 ## Tools
 
@@ -8379,7 +8388,7 @@ These books inspired this article:
 
 - [_The Pocket Guide to Debugging_](https://jvns.ca/blog/2022/12/21/new-zine--the-pocket-guide-to-debugging/) • Julia EVANS
 - [_UML Distilled_](https://www.martinfowler.com/books/uml.html) • Martin FOWLER
-
+- [_Fundamentals of Software Engineering_](https://www.oreilly.com/library/view/fundamentals-of-software/9781098143220/) - Chapter 6. Exploring and Modifying Unfamiliar Systems - Understand the Execution Flow, Build Mental Models Incrementally • Nathaniel SCHUTTA, Dan VEGA
 </content>
   </entry>
   

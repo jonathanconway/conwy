@@ -14,5 +14,5 @@ export const loseWeightIllustrationComposite =
       gymDynamicPremiumIllustrationStatic,
       roadIllustrationStatic,
     ],
-    primaryColor: roadIllustrationStatic.primaryColor!,
+    primaryColor: roadIllustrationStatic.meta.primaryColor,
   });

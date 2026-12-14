@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    illustration: compositesMap.tailwindThoughtsIllustration,
+    illustration: compositesMap.tailwindThoughtsIllustrationComposite,
     illustrationLayout: layoutsMap.conwyIllustrationComposite3CircleLayout,
   },
   render: IllustrationComposite,

@@ -14,5 +14,5 @@ export const universalFolderStructureIllustrationComposite =
       chartDynamicColorIllustrationStatic,
       folderDynamicColorIllustrationStatic,
     ],
-    primaryColor: flightIllustrationStatic.primaryColor!,
+    primaryColor: flightIllustrationStatic.meta.primaryColor,
   });

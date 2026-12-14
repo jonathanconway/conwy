@@ -6,7 +6,7 @@ import {
 } from "@/framework";
 
 export const meta: ProjectMeta = {
-  title: "codeselectors",
+  title: "CodeSelectors",
   blurb: "Convention for referencing parts of code",
   date: "2023-08-01",
   slug: "codeselectors",

@@ -1,28 +1,35 @@
-import { Color } from "./color";
-import { IllustrationBase } from "./illustration-base";
+import { ColorString } from "../../utils";
+import { ContentBase } from "../content-base";
+import { ContentTypes } from "../content-type";
 
-export interface IllustrationBackground extends IllustrationBase<"background"> {
+import { IllustrationMetaBase } from "./illustration-base";
+
+export interface IllustrationBackgroundMeta extends IllustrationMetaBase {
   readonly colorStops: readonly IllustrationBackgroundColorStop[];
 }
 
+export interface IllustrationBackground
+  extends ContentBase<
+    typeof ContentTypes.IllustrationBackground,
+    IllustrationBackgroundMeta
+  > {}
+
 export interface IllustrationBackgroundColorStop {
   readonly offset: number;
-  readonly color: Color;
+  readonly color: ColorString;
 }
 
-export const checkIsIllustrationTypeBackground = (
-  illustration: IllustrationBase<string>,
-): illustration is IllustrationBackground => illustration.type === "background";
-
 export function createIllustrationBackground(
-  params: Pick<IllustrationBackground, "slug" | "colorStops" | "size">,
+  params: Pick<IllustrationBackgroundMeta, "slug" | "colorStops" | "size">,
 ): IllustrationBackground {
   const type = "background";
   const src = `/images/illustrations/${type}/${params.slug}.png`;
 
   return {
-    type,
-    src,
-    ...params,
+    type: ContentTypes.IllustrationBackground,
+    meta: {
+      src,
+      ...params,
+    },
   };
 }

@@ -14,5 +14,5 @@ export const reactGenericHocPatternIllustrationComposite =
       reactColorIllustrationStatic,
       codeHtmlColorIllustrationStatic,
     ],
-    primaryColor: reactColorIllustrationStatic.primaryColor!,
+    primaryColor: reactColorIllustrationStatic.meta.primaryColor,
   });

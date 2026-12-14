@@ -6,7 +6,7 @@ import {
   folderDynamicColorIllustrationStatic,
 } from "../static";
 
-export const selfSimilarFolderPatternIllustration =
+export const selfSimilarFolderPatternIllustrationComposite =
   createIllustrationComposite3Circle({
     slug: "self-similar-folder-pattern",
     illustrations: [
@@ -14,5 +14,5 @@ export const selfSimilarFolderPatternIllustration =
       fileTextDynamicColorIllustrationStatic,
       cubeDynamicColorIllustrationStatic,
     ],
-    primaryColor: cubeDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: cubeDynamicColorIllustrationStatic.meta.primaryColor,
   });

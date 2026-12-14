@@ -1,5 +1,3 @@
-export type TypeOfConst<Const> = Const[keyof Const];
-
 export function checkIsNotNil<T>(
   item?: T | undefined | null | false,
 ): item is T {

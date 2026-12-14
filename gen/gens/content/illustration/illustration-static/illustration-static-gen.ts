@@ -1,6 +1,7 @@
 import {
   Gen,
   GenRunnerParams,
+  GenUtils,
   PathFileName,
   checkIsGenSchemaPromptsRunResultUserCancelled,
   getGenSchemaValues,
@@ -8,7 +9,10 @@ import {
 
 import { IllustrationStaticGenParams } from "./illustration-static-gen-params";
 import { schema } from "./illustration-static-gen-schema";
-import { generateIllustrationStaticGenTemplateParams } from "./illustration-static-gen-template-params";
+import {
+  IllustrationStaticGenTemplateParams,
+  generateIllustrationStaticGenTemplateParams,
+} from "./illustration-static-gen-template-params";
 import illustrationStaticFnGen from "./illustration.fn.gen";
 import { illustrationsIndexGenTemplate } from "./illustrations.index.gen";
 
@@ -18,8 +22,8 @@ export const illustrationStaticGen: Gen<IllustrationStaticGenParams> = {
   run,
 };
 
-async function run(params: GenRunnerParams) {
-  const { genUtils } = params;
+async function run(genRunnerParams: GenRunnerParams) {
+  const { genUtils } = genRunnerParams;
   const {
     fileWrite,
     fileCopy,
@@ -28,7 +32,7 @@ async function run(params: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const genParams = await getGenSchemaValues(genUtils, schema);
+  const genParams = await getGenSchemaValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(genParams)) {
     return;
   }
@@ -41,7 +45,19 @@ async function run(params: GenRunnerParams) {
   const illustrationsStaticPath = `src/content/illustrations/static`;
 
   const illustrationStaticPath = `${illustrationsStaticPath}/${slug}.ts`;
-  fileWrite(illustrationStaticPath, illustrationStaticFnGen(genTemplateParams));
+
+  const primaryColor = await getPrimaryColorFromInputOrImagePalette(
+    genUtils,
+    genTemplateParams,
+  );
+  const genTemplateParamsWithPrimaryColor = {
+    ...genTemplateParams,
+    primaryColor,
+  };
+  fileWrite(
+    illustrationStaticPath,
+    illustrationStaticFnGen(genTemplateParamsWithPrimaryColor),
+  );
   runPrettier(illustrationStaticPath);
 
   const illustrationsStaticIndexPath = `${illustrationsStaticPath}/index.ts`;
@@ -56,4 +72,19 @@ async function run(params: GenRunnerParams) {
   fileCopy(genTemplateParams.inputPathFileName, illustrationsImagePath);
 
   logCommitMessageStructureCreated("illustration-static", slugCamelCase);
+}
+
+async function getPrimaryColorFromInputOrImagePalette(
+  genUtils: GenUtils,
+  genTemplateParams: IllustrationStaticGenTemplateParams,
+) {
+  if (genTemplateParams.primaryColor.trim()) {
+    return genTemplateParams.primaryColor;
+  }
+
+  const { generateColorPaletteFromImage } = genUtils;
+  const inputImageColorPalette = await generateColorPaletteFromImage(
+    genTemplateParams.inputPathFileName,
+  );
+  return inputImageColorPalette.primaryColor;
 }

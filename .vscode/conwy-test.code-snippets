@@ -1,0 +1,42 @@
+{
+  "Test Snippet Upper Case": {
+    "body": [
+      " ${1|One,Two|} "
+    ]
+  },
+  "Test Snippet Lower Case": {
+    "body": [
+      " ${1|One,Two|} "
+    ]
+  },
+  "Test Snippet Title Case": {
+    "body": [
+      " ${1|One,Two|} "
+    ]
+  },
+  "Test Snippet Pascal Case": {
+    "body": [
+      " ${1|One,Two|} "
+    ]
+  },
+  "Test Snippet Camel Case": {
+    "body": [
+      " ${1|One,Two|} "
+    ]
+  },
+  "Test Snippet Snake Case": {
+    "body": [
+      " ${1|One,Two|} "
+    ]
+  },
+  "Test Snippet Kebab Case": {
+    "body": [
+      " ${1|One,Two|} "
+    ]
+  },
+  "Test Snippet Enum Name": {
+    "body": [
+      " ${1|One,Two|} "
+    ]
+  }
+}

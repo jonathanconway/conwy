@@ -14,5 +14,5 @@ export const designerlyCvIllustrationComposite =
       paintBrushIsoColor,
       mouseColorIllustrationStatic,
     ],
-    primaryColor: documentIllustrationStatic.primaryColor!,
+    primaryColor: documentIllustrationStatic.meta.primaryColor,
   });

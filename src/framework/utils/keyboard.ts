@@ -1,4 +1,4 @@
-import type { TypeOfConst } from "./typing";
+import type { TypeOfConst } from "./enum";
 
 export const KeyboardKeys = {
   Enter: "Enter",

@@ -14,5 +14,5 @@ export const codeReviewsIllustrationComposite =
       zoomDynamicColorIllustrationStatic,
       chatBubbleDynamicGradientIllustrationStatic,
     ],
-    primaryColor: codeBracesIllustrationStatic.primaryColor!,
+    primaryColor: codeBracesIllustrationStatic.meta.primaryColor,
   });

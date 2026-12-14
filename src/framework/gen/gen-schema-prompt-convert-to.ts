@@ -1,19 +1,22 @@
-import { isFunction } from "lodash";
-import { PromptObject } from "prompts";
+import { UnexpectedSwitchCaseError } from "../utils";
 
-import {
-  GenSchemaField,
-  GenSchemaFieldMultiSelect,
-  GenSchemaFieldSelect,
-  GenSchemaFieldYesNo,
-} from "./gen-schema-field";
-import { GenSchemaFieldDefault } from "./gen-schema-field-default";
-import { generateSchemaFieldHint } from "./gen-schema-field-hint-generate";
-import { generateSchemaFieldLabel } from "./gen-schema-field-label-generate";
+import { GenRunnerParams } from "./gen-runner";
+import { GenSchemaField } from "./gen-schema-field";
 import { GenSchemaFieldTypes } from "./gen-schema-field-type";
+import {
+  convertGenSchemaFieldToPromptFieldMultiSelect,
+  convertGenSchemaFieldToPromptFieldMultiSelectDynamic,
+  convertGenSchemaFieldToPromptFieldSelect,
+  convertGenSchemaFieldToPromptFieldSelectDynamic,
+  convertGenSchemaFieldToPromptFieldText,
+  convertGenSchemaFieldToPromptFieldTextList,
+  convertGenSchemaFieldToPromptFieldTextMultiLine,
+  convertGenSchemaFieldToPromptFieldYesNo,
+} from "./gen-schema-prompt-field-converters";
 import { GenSchemaRoot } from "./gen-schema-root";
+import { PromptObject } from "./gen-utils";
 
-export function convertGenSchemaFieldToPromptField<
+export async function convertGenSchemaFieldToPromptField<
   TGenSchemaRoot extends GenSchemaRoot,
 >(
   name: string,
@@ -22,193 +25,66 @@ export function convertGenSchemaFieldToPromptField<
     TGenSchemaRoot[keyof TGenSchemaRoot]
   >,
   valuesSoFar: Partial<TGenSchemaRoot>,
-): PromptObject {
+  genRunnerParams: GenRunnerParams,
+): Promise<PromptObject> {
   switch (genSchemaField.type) {
     case GenSchemaFieldTypes.Text:
       return convertGenSchemaFieldToPromptFieldText(
         name,
         genSchemaField,
         valuesSoFar,
+        genRunnerParams,
       );
     case GenSchemaFieldTypes.TextMultiLine:
       return convertGenSchemaFieldToPromptFieldTextMultiLine(
         name,
         genSchemaField,
         valuesSoFar,
+        genRunnerParams,
       );
     case GenSchemaFieldTypes.TextList:
       return convertGenSchemaFieldToPromptFieldTextList(
         name,
         genSchemaField,
         valuesSoFar,
+        genRunnerParams,
       );
     case GenSchemaFieldTypes.YesNo:
       return convertGenSchemaFieldToPromptFieldYesNo(
         name,
         genSchemaField,
         valuesSoFar,
+        genRunnerParams,
       );
     case GenSchemaFieldTypes.Select:
       return convertGenSchemaFieldToPromptFieldSelect(
         name,
         genSchemaField,
         valuesSoFar,
+        genRunnerParams,
+      );
+    case GenSchemaFieldTypes.SelectDynamic:
+      return convertGenSchemaFieldToPromptFieldSelectDynamic(
+        name,
+        genSchemaField,
+        valuesSoFar,
+        genRunnerParams,
       );
     case GenSchemaFieldTypes.MultiSelect:
       return convertGenSchemaFieldToPromptFieldMultiSelect(
         name,
         genSchemaField,
         valuesSoFar,
+        genRunnerParams,
       );
+    case GenSchemaFieldTypes.MultiSelectDynamic:
+      return convertGenSchemaFieldToPromptFieldMultiSelectDynamic(
+        name,
+        genSchemaField,
+        valuesSoFar,
+        genRunnerParams,
+      );
+    default:
+      throw new UnexpectedSwitchCaseError(Object.values(GenSchemaFieldTypes));
   }
-}
-
-function evalDefault<TGenSchemaRoot extends GenSchemaRoot>(
-  default_: GenSchemaFieldDefault<TGenSchemaRoot> | undefined,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-) {
-  if (!default_) {
-    return;
-  }
-
-  if (isFunction(default_)) {
-    return default_({ valuesSoFar });
-  }
-
-  return default_;
-}
-
-function convertGenSchemaFieldToPromptFieldBase<
-  TGenSchemaRoot extends GenSchemaRoot,
->(
-  name: string,
-  genSchemaField: GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
-  >,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-): Omit<PromptObject, "type"> {
-  const message = generateSchemaFieldLabel(name, genSchemaField);
-  const hint = generateSchemaFieldHint(genSchemaField);
-  const initial = evalDefault(genSchemaField.default, valuesSoFar);
-
-  return {
-    name,
-    message,
-    hint,
-    initial,
-  };
-}
-
-export function convertGenSchemaFieldToPromptFieldText<
-  TGenSchemaRoot extends GenSchemaRoot,
->(
-  name: string,
-  genSchemaField: GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
-  >,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-): PromptObject {
-  return {
-    ...convertGenSchemaFieldToPromptFieldBase(
-      name,
-      genSchemaField,
-      valuesSoFar,
-    ),
-    type: "text",
-  };
-}
-
-export function convertGenSchemaFieldToPromptFieldTextMultiLine<
-  TGenSchemaRoot extends GenSchemaRoot,
->(
-  name: string,
-  genSchemaField: GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
-  >,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-): PromptObject {
-  return {
-    ...convertGenSchemaFieldToPromptFieldBase(
-      name,
-      genSchemaField,
-      valuesSoFar,
-    ),
-    type: "text",
-  };
-}
-
-export function convertGenSchemaFieldToPromptFieldTextList<
-  TGenSchemaRoot extends GenSchemaRoot,
->(
-  name: string,
-  genSchemaField: GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
-  >,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-): PromptObject {
-  return {
-    ...convertGenSchemaFieldToPromptFieldBase(
-      name,
-      genSchemaField,
-      valuesSoFar,
-    ),
-    type: "list",
-  };
-}
-
-export function convertGenSchemaFieldToPromptFieldYesNo<
-  TGenSchemaRoot extends GenSchemaRoot,
->(
-  name: string,
-  genSchemaField: GenSchemaFieldYesNo<TGenSchemaRoot>,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-): PromptObject {
-  return {
-    ...convertGenSchemaFieldToPromptFieldBase(
-      name,
-      genSchemaField,
-      valuesSoFar,
-    ),
-    type: "confirm",
-  };
-}
-
-export function convertGenSchemaFieldToPromptFieldSelect<
-  TGenSchemaRoot extends GenSchemaRoot,
->(
-  name: string,
-  genSchemaField: GenSchemaFieldSelect<TGenSchemaRoot>,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-): PromptObject {
-  return {
-    ...convertGenSchemaFieldToPromptFieldBase(
-      name,
-      genSchemaField,
-      valuesSoFar,
-    ),
-    type: "select",
-    choices: genSchemaField.options.map((option) => ({ title: option })),
-  };
-}
-
-export function convertGenSchemaFieldToPromptFieldMultiSelect<
-  TGenSchemaRoot extends GenSchemaRoot,
->(
-  name: string,
-  genSchemaField: GenSchemaFieldMultiSelect<TGenSchemaRoot>,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-): PromptObject {
-  return {
-    ...convertGenSchemaFieldToPromptFieldBase(
-      name,
-      genSchemaField,
-      valuesSoFar,
-    ),
-    type: "multiselect",
-    choices: genSchemaField.options.map((option) => ({ title: option })),
-  };
 }

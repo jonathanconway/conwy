@@ -14,5 +14,5 @@ export const refactoringDocumentationIllustrationComposite =
       codeBracesIllustrationStatic,
       cycleIllustrationStatic,
     ],
-    primaryColor: fileTextIsoColorIllustrationStatic.primaryColor!,
+    primaryColor: fileTextIsoColorIllustrationStatic.meta.primaryColor,
   });

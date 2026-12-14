@@ -1,14 +1,15 @@
+import { throwUnexpectedSwitchCaseError } from "../utils";
 import { checkIsNotNil } from "../utils/typing";
 
 import { GenSchemaField } from "./gen-schema-field";
 import { GenSchemaFieldTypes } from "./gen-schema-field-type";
 import { GenSchemaRoot } from "./gen-schema-root";
 
-export function generateSchemaFieldHint(
-  genSchemaField: GenSchemaField<
-    GenSchemaRoot,
-    GenSchemaRoot[keyof GenSchemaRoot]
-  >,
+export function generateSchemaFieldHint<
+  TGenSchemaRoot extends GenSchemaRoot,
+  TGenSchemaRootField extends TGenSchemaRoot[keyof TGenSchemaRoot],
+>(
+  genSchemaField: GenSchemaField<TGenSchemaRoot, TGenSchemaRootField>,
   includeInputInstructions = true,
 ) {
   const inputInstructions = includeInputInstructions
@@ -30,12 +31,10 @@ export function generateSchemaFieldHint(
     .join("\n");
 }
 
-export function generateSchemaFieldInputInstructions(
-  genSchemaField: GenSchemaField<
-    GenSchemaRoot,
-    GenSchemaRoot[keyof GenSchemaRoot]
-  >,
-) {
+export function generateSchemaFieldInputInstructions<
+  TGenSchemaRoot extends GenSchemaRoot,
+  TGenSchemaRootField extends TGenSchemaRoot[keyof TGenSchemaRoot],
+>(genSchemaField: GenSchemaField<TGenSchemaRoot, TGenSchemaRootField>) {
   switch (genSchemaField.type) {
     case GenSchemaFieldTypes.Text:
       return "Input text in one line.";
@@ -46,8 +45,12 @@ export function generateSchemaFieldInputInstructions(
     case GenSchemaFieldTypes.YesNo:
       return "Select yes or no.";
     case GenSchemaFieldTypes.Select:
+    case GenSchemaFieldTypes.SelectDynamic:
       return "Select one of the available choices.";
     case GenSchemaFieldTypes.MultiSelect:
+    case GenSchemaFieldTypes.MultiSelectDynamic:
       return "Select one or more of the available choices.";
+    default:
+      throwUnexpectedSwitchCaseError(Object.values(GenSchemaFieldTypes));
   }
 }

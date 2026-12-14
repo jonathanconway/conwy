@@ -14,5 +14,5 @@ export const aiConceptsIllustrationComposite =
       bulbDynamicColorIllustrationStatic,
       fileTextDynamicColorIllustrationStatic,
     ],
-    primaryColor: bulbDynamicColorIllustrationStatic.primaryColor!,
+    primaryColor: bulbDynamicColorIllustrationStatic.meta.primaryColor,
   });

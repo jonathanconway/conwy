@@ -1,18 +1,7 @@
+import { MaybePromise } from "../utils";
+
 import { GenSchemaRoot } from "./gen-schema-root";
-
-export type GenSchemaFieldDefaultValue<TGenSchemaRootField> =
-  TGenSchemaRootField;
-
-export interface GenSchemaFieldDefaultFunctionParams<TGenSchemaRoot> {
-  readonly valuesSoFar: Partial<TGenSchemaRoot>;
-}
-
-export type GenSchemaFieldDefaultFunction<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaRootField extends GenSchemaRoot[keyof GenSchemaRoot],
-> = (
-  params: GenSchemaFieldDefaultFunctionParams<TGenSchemaRoot>,
-) => TGenSchemaRootField;
+import { GenUtils } from "./gen-utils";
 
 export type GenSchemaFieldDefault<
   TGenSchemaRoot extends GenSchemaRoot,
@@ -21,3 +10,18 @@ export type GenSchemaFieldDefault<
 > =
   | GenSchemaFieldDefaultValue<TGenSchemaRootField>
   | GenSchemaFieldDefaultFunction<TGenSchemaRoot, TGenSchemaRootField>;
+
+export type GenSchemaFieldDefaultValue<TGenSchemaRootField> =
+  TGenSchemaRootField;
+
+export interface GenSchemaFieldDefaultFunctionParams<TGenSchemaRoot> {
+  readonly valuesSoFar: Partial<TGenSchemaRoot>;
+  readonly genUtils: GenUtils;
+}
+
+export type GenSchemaFieldDefaultFunction<
+  TGenSchemaRoot extends GenSchemaRoot,
+  TGenSchemaRootField extends GenSchemaRoot[keyof GenSchemaRoot],
+> = (
+  params: GenSchemaFieldDefaultFunctionParams<TGenSchemaRoot>,
+) => MaybePromise<TGenSchemaRootField>;

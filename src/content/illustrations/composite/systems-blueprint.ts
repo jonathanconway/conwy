@@ -14,5 +14,5 @@ export const systemsBlueprintIllustrationComposite =
       pencilFrontColorIllustrationStatic,
       terminalIllustrationStatic,
     ],
-    primaryColor: mapIllustrationStatic.primaryColor!,
+    primaryColor: mapIllustrationStatic.meta.primaryColor,
   });

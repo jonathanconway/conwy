@@ -3,7 +3,7 @@ import { DateTime } from "luxon";
 
 import { DateString, PostTags, assert, checkIsDateString } from "@/framework";
 
-import { getEnumNames } from "../../../gen-utils";
+import { getEnumNames } from "../../../gen-utils.server";
 
 import { ArticleGenParams } from "./article-gen-params";
 

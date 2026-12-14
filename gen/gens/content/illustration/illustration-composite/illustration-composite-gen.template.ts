@@ -3,16 +3,22 @@ import { IllustrationCompositeGenTemplateParams } from "./illustration-composite
 export function illustrationCompositeGenTemplate(
   params: IllustrationCompositeGenTemplateParams,
 ) {
-  const { slug, slugCamelCase } = params;
+  const {
+    slug,
+    slugCamelCase,
+    illustrationNames,
+    primaryColorIllustrationRef,
+  } = params;
 
   return `
 import { createIllustrationComposite3Circle } from "@/framework";
+import { ${illustrationNames} } from "../static";
 
 export const ${slugCamelCase}IllustrationComposite =
   createIllustrationComposite3Circle({
     slug: "${slug}",
-    illustrations: [],
-    primaryColor: "",
+    illustrations: [${illustrationNames}],
+    primaryColor: ${primaryColorIllustrationRef}.meta.primaryColor,
   });
 
 `.trim();

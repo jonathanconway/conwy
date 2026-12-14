@@ -14,5 +14,5 @@ export const visualisingExecutionFlowsIllustrationComposite =
       pathIllustrationStatic,
       zoomDynamicColorIllustrationStatic,
     ],
-    primaryColor: pathIllustrationStatic.primaryColor!,
+    primaryColor: pathIllustrationStatic.meta.primaryColor,
   });
