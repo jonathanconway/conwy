@@ -25,6 +25,7 @@ export * from "./measuring-self-as-developer";
 export * from "./mindfulness";
 export * from "./mock-data";
 export * from "./parallel-loading-react";
+export * from "./personal-security";
 export * from "./react-generic-hoc-pattern";
 export * from "./refactoring-documentation";
 export * from "./self-similar-folder-pattern";

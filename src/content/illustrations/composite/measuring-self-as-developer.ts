@@ -1,7 +1,7 @@
 import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
-  girlIsoColorIllustrationStatic,
+  girlIllustrationStatic,
   tapeMeterIllustrationStatic,
   targetDynamicColorIllustrationStatic,
 } from "../static";
@@ -11,7 +11,7 @@ export const measuringSelfAsDeveloperIllustrationComposite =
     slug: "measuring-self-as-developer",
     illustrations: [
       tapeMeterIllustrationStatic,
-      girlIsoColorIllustrationStatic,
+      girlIllustrationStatic,
       targetDynamicColorIllustrationStatic,
     ],
     primaryColor: tapeMeterIllustrationStatic.meta.primaryColor,

@@ -2,7 +2,7 @@ import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   codeBracesIllustrationStatic,
-  girlIsoColorIllustrationStatic,
+  girlIllustrationStatic,
   robotColorIllustrationStatic,
 } from "../static";
 
@@ -12,7 +12,7 @@ export const aiForDevelopersIllustrationComposite =
     illustrations: [
       robotColorIllustrationStatic,
       codeBracesIllustrationStatic,
-      girlIsoColorIllustrationStatic,
+      girlIllustrationStatic,
     ],
     primaryColor: robotColorIllustrationStatic.meta.primaryColor,
   });

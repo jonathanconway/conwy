@@ -1,7 +1,7 @@
 import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
-  girlIsoColorIllustrationStatic,
+  girlIllustrationStatic,
   pencilFrontColorIllustrationStatic,
   routeIllustrationStatic,
 } from "../static";
@@ -10,7 +10,7 @@ export const userFlowsIllustrationComposite =
   createIllustrationComposite3Circle({
     slug: "user-flows",
     illustrations: [
-      girlIsoColorIllustrationStatic,
+      girlIllustrationStatic,
       routeIllustrationStatic,
       pencilFrontColorIllustrationStatic,
     ],

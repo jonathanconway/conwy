@@ -2,7 +2,7 @@ import { createIllustrationComposite3Circle } from "@/framework";
 
 import {
   chartDynamicColorIllustrationStatic,
-  girlIsoColorIllustrationStatic,
+  girlIllustrationStatic,
   robotColorIllustrationStatic,
 } from "../static";
 
@@ -11,7 +11,7 @@ export const aiReplacementIllustrationComposite =
     slug: "ai-replacement",
     illustrations: [
       robotColorIllustrationStatic,
-      girlIsoColorIllustrationStatic,
+      girlIllustrationStatic,
       chartDynamicColorIllustrationStatic,
     ],
     primaryColor: chartDynamicColorIllustrationStatic.meta.primaryColor,

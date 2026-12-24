@@ -1,4 +1,3 @@
-
 export * from "./app-color";
 export * from "./apple-fruit";
 export * from "./bug";
@@ -25,12 +24,13 @@ export * from "./flash-dynamic-color";
 export * from "./flight";
 export * from "./folder-dynamic-color";
 export * from "./folder-dynamic-color";
-export * from "./girl-iso-color";
+export * from "./girl";
 export * from "./globe";
 export * from "./gym-dynamic-premium";
 export * from "./hand";
 export * from "./html5-front-color";
 export * from "./json-file";
+export * from "./key";
 export * from "./key-front-gradient";
 export * from "./keyboard";
 export * from "./lab-dynamic-color";
@@ -43,6 +43,7 @@ export * from "./memory-chip";
 export * from "./money-bag-dynamic-color";
 export * from "./mouse-color";
 export * from "./package";
+export * from "./padlock";
 export * from "./paint-brush-iso-color";
 export * from "./path";
 export * from "./pencil-front-color";

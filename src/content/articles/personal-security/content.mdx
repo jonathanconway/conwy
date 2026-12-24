@@ -1,0 +1,142 @@
+import { meta } from "./meta";
+
+> Summary: Everyone should keep an eye on personal online security. In this article, I share some tips and practices that I found helpful for personal security.
+
+Ultimately we're all end users. Pretty much everyone has an online bank account and an email address at least, if not many more sensitive accounts. This is true, whether you're a senior software architect at a tech firm, a neurosurgeon, a tradie or a retail store team member.
+
+Security is of increasing concern, given the long term trend of increasing cyber attacks and exploits. This is a long term trend, not beyond just the events of the recent weeks.
+
+In view of this, I'm sharing some measures I've been personally taking, to protect myself, and which I recommend to others. These are based on my experience, both as an end user, and as an IT professional in various environments over the past ~20 years.
+
+## Use secure passwords and a manager
+
+I use a different secure password for each of my sensitive accounts.
+
+Secure passwords are:
+
+- Long (30+ characters)
+- Random and difficult to predict
+- Include letters, numbers and symbols
+
+Sensitive accounts include:
+
+- Online email services
+- Banking and investments
+- Government services
+
+I keep all my usernames and passwords in a password manager, which encrypts its contents and requires a long password to access. This long password is also secure and I have committed it to memory.
+
+Some password managers I recommend include:
+
+- [LastPass](https://www.lastpass.com/)
+- [KeePass](https://keepass.info/)
+- [1Password](https://1password.com/)
+
+## Periodically rotate sensitive passwords
+
+Periodically (say, every few months) I rotate all my sensitive account passwords, including the password manager password.
+
+I use my password manager to generate one fresh new secure password for each account, then go into each account one by one and update its secure password.
+
+Is this a tedious, annoying process? Yes. But, like health checkups, it's worth the trouble.
+
+## Use Multi Factor Authentication
+
+For sensitive accounts, I always enable [Multi Factor Authentication](https://en.wikipedia.org/wiki/Multi-factor_authentication) (also known as "MFA" or "2FA"). This reinforces security on each login by requiring additional verification via Text/SMS, Email and/or an Authenticator app.
+
+I try to enable as many verification methods as possible. For example, SMS + Email or SMS + Authenticator app is more secure than just SMS.
+
+Some authenticator apps I recommend:
+
+- [Google Authenticator](https://github.com/google/google-authenticator)
+- [Microsoft Authenticator](https://www.microsoft.com/en-au/security/mobile-authenticator-app)
+- [FreeOTP](https://freeotp.github.io/)
+
+## Minimise sharing of information
+
+Obviously, I would avoid sharing each password with anyone or anything other than the specific account the password is attached to. I also avoid sharing credit cards or bank account details where at all possible.
+
+But additionally, I try to minimise sharing of any other kind of less obvious specific personal information with any person or service. This includes data points such as my age, gender, address, phone number. But also less obvious data points such as places I've visited, dates and times of travel, medical history, etc.
+
+In IT, these are sometimes referred to as "Personal Data" or "Personally Identifiable Information" ([PII](https://en.wikipedia.org/wiki/Personal_data)).
+
+If a website or stranger asks for these details, I try to decline if possible. If they are in a "required" field, which must be filled before I can proceed, I'll put in fake data or a very general response that maintains my privacy.
+
+Sharing less personal information with the fewer recipients makes it less likely that I will lose personal data to a bad actor if there is a hack or data breach. It also makes it less likely that my personal data will be used to gain unauthorised access to other accounts - via, say, answering "secret questions" to reset the password.
+
+## Careful which websites you visit
+
+For sensitive accounts, such as bank accounts, email, etc., it's best to bookmark the official web URL and use only that URL. I would avoid accidentally going to a scammer website that is "dressed up" to look the official one.
+
+I'm also careful when following a link in my email to log in. I ensure that the sender is from a domain that is trusted – ideally with the official website host name in the 'From' field.
+
+If possible, after reading the email, I will not follow any link, but instead go directly to the official website and perform the action I want. For example, if I get an email reminding me to pay an account, after reading the email, I will open a separate browser tab, go to the site and make the payment myself.
+
+Before logging in, I carefully check the URL in the address bar and ensure the HTTPS/SSL padlock is there.
+
+## Careful which applications you install
+
+Carefully vet any software before downloading and running it. Make sure the download is from a reputable and official domain name and/or the official third party account (for example, the official GitHub account of an open source project).
+
+I also prefer to use the Long-Term Support (LTS) version or choose a version that is 1-2 releases behind the latest. This allows time for any security vulnerabilities to become known and addressed or patched, reducing the likelihood that the software will increase my vulnerability to an attack.
+
+Finally, I prefer to use open source software where possible. Being open source means that application code is available to scrutiny by the public, which reduces its risk of harbouring vulnerabilities or malware and increases the likelihood of any vulnerabilities or malware being identified and addressed.
+
+## Regularly clear browser storage
+
+For each browser I use, I try to clear all local storage and caches periodically.
+
+Bonus: this can also give a performance boost and free up some system storage.
+
+I think this is a secure best practice, as it reduces the likelihood of accidentally leaking sensitive data, which may have been inadvertently stored in a previous session.
+
+## Contact providers in case of breach
+
+If, for any reason, you suspect that an account's security has been breached, it's a good idea to contact the provider as fast as possible. Once they are aware of the breach, they can take protective actions, such as temporarily locking your account, increasing security around your account, helping you to reset your password and other details and potentially contacting law enforcement.
+
+## Keep a low installation footprint
+
+I try to minimise the number of applications I have installed. If there is secure web based alternative to an app, I will prefer to use that. Or if I only need to use an app very rarely, I will just install it whenever I need it and uninstall it after use.
+
+The fewer apps you have installed, the less "surface area" is available and vulnerable to attack.
+
+Also I occasionally wipe my drive and reinstall my whole operating system and essential applications from the ground up. (After taking backups of valuable data, of course.) This occasional "total reset" prevents any undetected malware or vulnerable software from gaining a long term foothold.
+
+## Encrypt storage devices
+
+For all my personal storage that might contain sensitive data, such as my laptop and phone storage, as well as certain external drives, I enable encryption. This prevents sensitive information from being accessed in case of physical theft.
+
+## Check online website reputation
+
+I try to check beforehand that any online retailer I buy from is legitimate and reliable. If they are a widely known "household name", then I consider them pretty safe. Otherwise, I run a quick check on a service such as [TrustPilot](https://au.trustpilot.com/) and consumer forums such as [OzBargain](https://ozbargain.com.au/forum) and [Whirlpool](https://forums.whirlpool.net.au/) just to be sure.
+
+## Use virtual cards for payments
+
+Where possible, for "tap & go" or online payments, I try to use a disposable or lockable card (also known as a "virtual card").
+
+- Disposable: Create a card just for one purchase, make the purchase, then dispose. [BankWest Virtual Cards](https://www.bankwest.com.au/virtual-cards) are an example of this facility.
+- Lockable: Use a card dedicated to purchases, unlock for each individual purpose, and lock it when not in use. [Revolut Virtual Cards](https://www.revolut.com/en-AU/cards/) and [Wise Card](https://wise.com/au/card/) are examples.
+
+## Keep software up to date
+
+As security attacks continue to evolve, it's best to keep all essential software as up to date as possible.
+
+I try to keep all my operating systems up to date with upgrades - MacOS, Windows and Linux. I also quickly install updates to significant applications such as my IDE, editor, browser and similar.
+
+One exception is third party (non OS) software that has access to sensitive data. For those tools, such as my password manager, I prefer to stay 1-2 versions behind, just in case a vulnerability is discovered. But if a patch becomes available for a specific known vulnerability, and is published as a [Common Vulnerabilities and Exposures](https://en.wikipedia.org/wiki/Common_Vulnerabilities_and_Exposures) item (CVE), I will patch it immediately.
+
+## Use built in or quality anti virus
+
+Most users can rely on the built in antivirus in their operating system, without having to install any additional application.
+
+- Windows users have [Microsoft Defender](https://support.microsoft.com/en-us/defender/getting-started-with-microsoft-defender).
+- MacOS users have [various built in safeguards](https://support.apple.com/en-au/guide/security/sec469d47bd8/web): Apple Store safeguards, Gatekeeper, Notarisation, XProtect.
+- Linux users can use [ClamUI](https://clamui.com/).
+
+It is just as important (if not more important) as installing an antivirus to...
+
+**_Avoid installing a fraudulent or fake anti virus_**
+
+Ignore any pop up ads or warnings. They might actually be malware, disguised as anti virus software. Just redirect your browser to a different page or find and uninstall the offending program.
+
+Anti virus software should quiet and out of the way most of the time. The only reason you should have to interact with anti virus software is to do a system upgrade. Learn how to do a system upgrade on your operating system and/or chosen anti virus tool.
