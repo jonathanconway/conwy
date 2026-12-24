@@ -1,0 +1,14 @@
+- [ ] Use secure passwords and a manager
+- [ ] Periodically rotate sensitive passwords
+- [ ] Use Multi Factor Authentication
+- [ ] Minimise sharing of information
+- [ ] Careful which websites you visit
+- [ ] Careful which applications you install
+- [ ] Regularly clear browser storage
+- [ ] Contact providers in case of breach
+- [ ] Keep a low installation footprint
+- [ ] Encrypt storage devices
+- [ ] Check online website reputation
+- [ ] Use virtual cards for payments
+- [ ] Keep software up to date
+- [ ] Use built in or quality anti virus
