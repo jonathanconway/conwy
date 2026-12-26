@@ -1,15 +1,16 @@
 import { throwUnexpectedSwitchCaseError } from "../utils";
 import { checkIsNotNil } from "../utils/typing";
 
+import { GenModel } from "./gen-model";
+import { GenSchema } from "./gen-schema";
 import { GenSchemaField } from "./gen-schema-field";
 import { GenSchemaFieldTypes } from "./gen-schema-field-type";
-import { GenSchemaRoot } from "./gen-schema-root";
 
 export function generateSchemaFieldHint<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaRootField extends TGenSchemaRoot[keyof TGenSchemaRoot],
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
 >(
-  genSchemaField: GenSchemaField<TGenSchemaRoot, TGenSchemaRootField>,
+  genSchemaField: GenSchemaField<TGenModel, TGenModelField>,
   includeInputInstructions = true,
 ) {
   const inputInstructions = includeInputInstructions
@@ -32,9 +33,10 @@ export function generateSchemaFieldHint<
 }
 
 export function generateSchemaFieldInputInstructions<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaRootField extends TGenSchemaRoot[keyof TGenSchemaRoot],
->(genSchemaField: GenSchemaField<TGenSchemaRoot, TGenSchemaRootField>) {
+  TGenModel extends GenModel,
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]],
+>(genSchemaField: TGenSchemaField) {
   switch (genSchemaField.type) {
     case GenSchemaFieldTypes.Text:
       return "Input text in one line.";

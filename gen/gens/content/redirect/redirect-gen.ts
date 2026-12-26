@@ -3,7 +3,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework";
+import { getGenFieldValues } from "@/framework";
 
 import { RedirectGenParams } from "./redirect-gen-params";
 import { schema } from "./redirect-gen-schema";
@@ -23,7 +23,7 @@ async function run(genRunnerParams: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const redirectGenParams = await getGenSchemaValues(genRunnerParams, schema);
+  const redirectGenParams = await getGenFieldValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(redirectGenParams)) {
     return;
   }

@@ -1,3 +1,4 @@
+import { GenModel } from "./gen-model";
 import {
   GenSchemaFieldMultiSelect,
   GenSchemaFieldMultiSelectDynamic,
@@ -8,17 +9,16 @@ import {
   GenSchemaFieldTextMultiLine,
   GenSchemaFieldYesNo,
 } from "./gen-schema-fields";
-import { GenSchemaRoot } from "./gen-schema-root";
 
 export type GenSchemaField<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaRootField extends TGenSchemaRoot[keyof TGenSchemaRoot],
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
 > =
-  | GenSchemaFieldText<TGenSchemaRoot, TGenSchemaRootField>
-  | GenSchemaFieldTextList<TGenSchemaRoot, TGenSchemaRootField>
-  | GenSchemaFieldTextMultiLine<TGenSchemaRoot, TGenSchemaRootField>
-  | GenSchemaFieldYesNo<TGenSchemaRoot, TGenSchemaRootField>
-  | GenSchemaFieldSelect<TGenSchemaRoot, TGenSchemaRootField>
-  | GenSchemaFieldSelectDynamic<TGenSchemaRoot, TGenSchemaRootField>
-  | GenSchemaFieldMultiSelect<TGenSchemaRoot, TGenSchemaRootField>
-  | GenSchemaFieldMultiSelectDynamic<TGenSchemaRoot, TGenSchemaRootField>;
+  | GenSchemaFieldText<TGenModel, TGenModelField>
+  | GenSchemaFieldTextList<TGenModel, TGenModelField>
+  | GenSchemaFieldTextMultiLine<TGenModel, TGenModelField>
+  | GenSchemaFieldYesNo<TGenModel, TGenModelField>
+  | GenSchemaFieldSelect<TGenModel, TGenModelField>
+  | GenSchemaFieldSelectDynamic<TGenModel, TGenModelField>
+  | GenSchemaFieldMultiSelect<TGenModel, TGenModelField>
+  | GenSchemaFieldMultiSelectDynamic<TGenModel, TGenModelField>;

@@ -4,7 +4,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework";
+import { getGenFieldValues } from "@/framework";
 
 import { promptGenContentMdxTemplate } from "./prompt-gen-content-mdx.template";
 import { promptGenIndexTemplate } from "./prompt-gen-index.template";
@@ -30,7 +30,7 @@ async function run(genRunnerParams: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const promptGenParams = await getGenSchemaValues(genRunnerParams, schema);
+  const promptGenParams = await getGenFieldValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(promptGenParams)) {
     return;
   }

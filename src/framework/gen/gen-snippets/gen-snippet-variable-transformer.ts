@@ -1,3 +1,7 @@
+import { MatcherMatchFn, StringMatcher } from "../../utils";
+import { GenModelFieldsMap } from "../gen-model-fields-map";
+import { GenSchemaTransformersRoot } from "../gen-schema-transformers-root";
+import { GenUtils } from "../gen-utils";
 import { GenVariableTransformerType } from "../gen-variable-transformer-type";
 
 import { GenSnippetTransformerContext } from "./gen-snippet-transformer-context";
@@ -8,14 +12,17 @@ import { GenSnippetTransformerContext } from "./gen-snippet-transformer-context"
 export interface GenSnippetVariableTransformer {
   readonly type: GenVariableTransformerType;
 
-  readonly tokenMatcher: RegExp;
+  readonly tokenMatcher: MatcherMatchFn<string, string>;
 
   readonly transform: GenVariableTransformerTransform;
 
   readonly getTokenRoot: GenSnippetVariableTransformerGetTokenRoot;
 }
 
-export interface GenVariableTransformerTransformParams {
+export interface GenVariableTransformerTransformParams<
+  TGenSchemaRoot extends GenModelFieldsMap,
+  TGenSchemaTransformersRoot extends GenSchemaTransformersRoot,
+> {
   readonly templateBody: string;
 
   /**
@@ -25,14 +32,25 @@ export interface GenVariableTransformerTransformParams {
    */
   readonly templateBodyTokenRoots: readonly string[];
 
-  readonly genContext: GenSnippetTransformerContext;
+  readonly genContext: GenSnippetTransformerContext<
+    TGenSchemaRoot,
+    TGenSchemaTransformersRoot
+  >;
 
   readonly matchedToken: string;
+
+  readonly genUtils: GenUtils;
 }
 
-export type GenVariableTransformerTransform = (
-  params: GenVariableTransformerTransformParams,
-) => GenVariableTransformerTransformResult;
+export type GenVariableTransformerTransform = <
+  TGenSchemaRoot extends GenModelFieldsMap,
+  TGenSchemaTransformersRoot extends GenSchemaTransformersRoot,
+>(
+  params: GenVariableTransformerTransformParams<
+    TGenSchemaRoot,
+    TGenSchemaTransformersRoot
+  >,
+) => Promise<GenVariableTransformerTransformResult>;
 
 export interface GenVariableTransformerTransformResult {
   readonly output: string;

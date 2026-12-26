@@ -1,56 +1,32 @@
-import { omit } from "lodash";
-
+import { getGenFieldValues } from "./gen-field-values-get";
+import { GenModel } from "./gen-model";
 import { GenRunnerParams } from "./gen-runner";
-import { GenSchema, GenSchemaFields } from "./gen-schema";
-import { convertGenSchemaToCommandOptionValues } from "./gen-schema-command-convert-to";
-import { generateSchemaFieldLabel } from "./gen-schema-field-label-generate";
-import { runGenPrompts } from "./gen-schema-prompt-run.server";
-import {
-  checkIsGenSchemaPromptsRunResultUserCancelled,
-  createGenSchemaPromptsRunResultOk,
-} from "./gen-schema-prompts-run-result";
-import { GenSchemaRoot } from "./gen-schema-root";
+import { GenSchema } from "./gen-schema";
+import { checkIsGenSchemaPromptsRunResultUserCancelled } from "./gen-schema-prompts-run-result";
+import { getGenTransformValues } from "./gen-transform-values-get";
 
-export async function getGenSchemaValues<TGenSchemaRoot extends GenSchemaRoot>(
-  genRunnerParams: GenRunnerParams,
-  genSchema: GenSchema<TGenSchemaRoot>,
-) {
-  const { genUtils } = genRunnerParams;
-  const commandOptionValues = await convertGenSchemaToCommandOptionValues(
-    genUtils,
-    genSchema.fields,
-    genSchema.name,
-  );
-
-  const genSchemaExceptCommandOptionValue = omit(
-    genSchema.fields,
-    Object.keys(commandOptionValues),
-  ) as GenSchemaFields<TGenSchemaRoot>;
-
-  const promptsAnswer = await runGenPrompts(
+export async function getGenValues<TGenModel extends GenModel>(
+  genRunnerParams: GenRunnerParams<TGenModel>,
+  genSchema: GenSchema<TGenModel>,
+): Promise<TGenModel | undefined> {
+  const genFieldValuesResult = await getGenFieldValues(
     genRunnerParams,
-    genSchemaExceptCommandOptionValue,
-    commandOptionValues,
+    genSchema,
+  );
+  if (checkIsGenSchemaPromptsRunResultUserCancelled(genFieldValuesResult)) {
+    return;
+  }
+  const genFieldValues = genFieldValuesResult.value;
+
+  const genTransformedValues = getGenTransformValues(
+    genRunnerParams,
+    genSchema,
   );
 
-  if (checkIsGenSchemaPromptsRunResultUserCancelled(promptsAnswer)) {
-    console.log("Generator process cancelled.");
-    return promptsAnswer;
-  }
-
-  const promptsAnswerValues = promptsAnswer.value;
-
-  const combinedValues = {
-    ...commandOptionValues,
-    ...promptsAnswerValues,
+  const genValues = {
+    ...genFieldValues,
+    ...genTransformedValues,
   };
 
-  console.table(
-    Object.entries(combinedValues).map(([key, value]) => [
-      generateSchemaFieldLabel(key, genSchema.fields[key]),
-      value,
-    ]),
-  );
-
-  return createGenSchemaPromptsRunResultOk(combinedValues as TGenSchemaRoot);
+  return genValues as unknown as TGenModel;
 }

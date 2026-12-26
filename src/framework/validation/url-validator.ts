@@ -10,6 +10,8 @@ export class UrlValidator<
   TModelField extends TModel[keyof TModel] & ModelFieldValidatorValueSingle,
 > implements ModelFieldValidator<TModel, TModelField>
 {
+  name = UrlValidator.name;
+
   validate(value: TModelField): ModelFieldValidatorResults {
     return checkIsUrl(String(value ?? ""))
       ? []

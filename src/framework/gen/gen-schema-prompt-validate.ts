@@ -1,16 +1,19 @@
+import { GenModel } from "./gen-model";
 import { GenSchemaField } from "./gen-schema-field";
-import { GenSchemaRoot } from "./gen-schema-root";
 
 export function validateGenSchemaPrompt<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaFieldValue extends TGenSchemaRoot[keyof TGenSchemaRoot],
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
 >(
-  genSchemaField: GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
-  >,
-  answerValue: TGenSchemaFieldValue,
+  genSchemaField: GenSchemaField<TGenModel, TGenModelField>,
+  answerValue: TGenModelField,
 ) {
+  // Skip validation if field is not required and empty
+  if (!genSchemaField.required && String(answerValue) === null) {
+    return [];
+  }
+
+  // Run each validator
   const validationErrors = [];
   for (const validator of genSchemaField.validators ?? []) {
     validationErrors.push(...validator.validate(answerValue));

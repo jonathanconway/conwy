@@ -1,11 +1,12 @@
 import { throwUnexpectedSwitchCaseError } from "../utils";
 import { assert } from "../utils/assert";
 
+import { GenModel } from "./gen-model";
+import { GenModelFieldsMap } from "./gen-model-fields-map";
 import { GenRunnerParams } from "./gen-runner";
+import { GenSchema } from "./gen-schema";
 import { GenSchemaField } from "./gen-schema-field";
 import { generateSchemaFieldLabel } from "./gen-schema-field-label-generate";
-import { GenSchemaFieldTypes } from "./gen-schema-field-type";
-import { convertGenSchemaFieldToPromptField } from "./gen-schema-prompt-convert-to";
 import {
   runGenPromptMultiSelect,
   runGenPromptMultiSelectDynamic,
@@ -15,30 +16,34 @@ import {
   runGenPromptTextList,
   runGenPromptTextMultiLine,
   runGenPromptYesNo,
-} from "./gen-schema-prompt-field-runners";
+} from "./gen-schema-field-prompt-runners";
+import { GenSchemaFieldTypes } from "./gen-schema-field-type";
+import { convertGenSchemaFieldToPromptField } from "./gen-schema-prompt-convert-to";
 import {
   createGenSchemaPromptRunResultOk,
   createGenSchemaPromptRunResultUserCancelled,
 } from "./gen-schema-prompt-run-result";
 import { validateGenSchemaPrompt } from "./gen-schema-prompt-validate";
-import { GenSchemaRoot } from "./gen-schema-root";
+import { GenSchemaTransformersRoot } from "./gen-schema-transformers-root";
 import { PromptObject, PromptsAnswers } from "./gen-utils";
 
 export async function runGenPrompt<
-  TGenSchemaRoot extends GenSchemaRoot,
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof GenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaRoot extends GenModelFieldsMap,
+  TGenSchemaTransformersRoot extends GenSchemaTransformersRoot,
   TGenSchemaRootField extends TGenSchemaRoot[keyof TGenSchemaRoot],
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]],
 >(
-  genRunnerParams: GenRunnerParams,
+  genRunnerParams: GenRunnerParams<TGenModel>,
   name: string,
-  genSchemaField: GenSchemaField<TGenSchemaRoot, TGenSchemaRootField>,
-  valuesSoFar: Partial<TGenSchemaRoot>,
+  genSchemaField: TGenSchemaField,
 ) {
-  const prompt = await convertGenSchemaFieldToPromptField<TGenSchemaRoot>(
-    name,
-    genSchemaField,
-    valuesSoFar,
-    genRunnerParams,
-  );
+  const prompt = await convertGenSchemaFieldToPromptField<
+    TGenModel,
+    TGenModelField
+  >(name, genSchemaField, genRunnerParams);
 
   const answer = await getGenPromptAnswer(
     genRunnerParams,
@@ -51,7 +56,7 @@ export async function runGenPrompt<
     return createGenSchemaPromptRunResultUserCancelled();
   }
 
-  const answerValue = answer?.[name] as TGenSchemaRoot[keyof TGenSchemaRoot];
+  const answerValue = answer?.[name] as TGenModelField;
 
   const validationErrors = validateGenSchemaPrompt(genSchemaField, answerValue);
   if (validationErrors.length > 0) {
@@ -61,36 +66,26 @@ export async function runGenPrompt<
         ...validationErrors.map((validationError) => `- ${validationError}`),
       ].join("\n"),
     );
-    return await runGenPrompt(
-      genRunnerParams,
-      name,
-      genSchemaField,
-      valuesSoFar,
-    );
+    return await runGenPrompt(genRunnerParams, name, genSchemaField);
   }
 
   if (!answerValue && genSchemaField.required) {
     console.log(
       `${generateSchemaFieldLabel(name, genSchemaField)} is required.`,
     );
-    return await runGenPrompt(
-      genRunnerParams,
-      name,
-      genSchemaField,
-      valuesSoFar,
-    );
+    return await runGenPrompt(genRunnerParams, name, genSchemaField);
   }
 
   return createGenSchemaPromptRunResultOk(answerValue);
 }
 
-async function getGenPromptAnswer<TGenSchemaRoot extends GenSchemaRoot>(
-  genRunnerParams: GenRunnerParams,
+async function getGenPromptAnswer<
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+>(
+  genRunnerParams: GenRunnerParams<TGenModel>,
   prompt: PromptObject,
-  genSchemaField: GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
-  >,
+  genSchemaField: GenSchemaField<TGenModel, TGenModelField>,
 ): Promise<PromptsAnswers | undefined> {
   switch (genSchemaField.type) {
     case GenSchemaFieldTypes.Text:

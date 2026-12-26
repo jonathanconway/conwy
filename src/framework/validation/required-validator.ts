@@ -7,6 +7,8 @@ export class RequiredValidator<
   TModelField extends TModel[keyof TModel] & ModelFieldValidatorValueSingle,
 > implements ModelFieldValidator<TModel, TModelField>
 {
+  name = RequiredValidator.name;
+
   validate(value: TModelField): ModelFieldValidatorResults {
     return !!value ? [] : [`Invalid answer. ${this.generateHelpText()}`];
   }

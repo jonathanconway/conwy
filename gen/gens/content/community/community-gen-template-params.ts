@@ -1,8 +1,7 @@
 import { camelCase } from "lodash";
 
 import { CommunityCategories } from "@/framework";
-
-import { getEnumName } from "../../../gen-utils.server";
+import { getEnumName } from "@/framework/gen/gen-utils.server";
 
 import { CommunityGenParams } from "./community-gen-params";
 

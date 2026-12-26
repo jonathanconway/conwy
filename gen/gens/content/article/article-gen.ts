@@ -2,25 +2,24 @@ import {
   ContentTypes,
   Gen,
   GenRunnerParams,
-  checkIsGenSchemaPromptsRunResultUserCancelled,
+  assert,
+  getGenValues,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework";
 
 import { articleGenContentMdxTemplate } from "./article-gen-content-mdx.template";
 import { articleGenIndexTemplate } from "./article-gen-index.template";
 import { articleGenMetaTemplate } from "./article-gen-meta.template";
-import { ArticleGenParams } from "./article-gen-params";
-import { schema } from "./article-gen-schema";
-import { generateArticleGenTemplateParams } from "./article-gen-template-params";
+import { ArticleGenModel } from "./article-gen-model";
+import { genSchema } from "./article-gen-schema";
 import { articlesGenIndexTemplate } from "./articles-gen-index.template";
 
-export const articleGen: Gen<ArticleGenParams> = {
+export const articleGen: Gen<ArticleGenModel> = {
   name: "article",
   run,
-  schema,
+  schema: genSchema,
 };
 
-async function run(genRunnerParams: GenRunnerParams) {
+async function run(genRunnerParams: GenRunnerParams<ArticleGenModel>) {
   const { genUtils } = genRunnerParams;
   const {
     fileAppendAndSortLines,
@@ -30,44 +29,37 @@ async function run(genRunnerParams: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const articleGenParams = await getGenSchemaValues(genRunnerParams, schema);
-  if (checkIsGenSchemaPromptsRunResultUserCancelled(articleGenParams)) {
-    return;
-  }
-  const articleGenTemplateParams = generateArticleGenTemplateParams(
-    articleGenParams.value,
-  );
+  const genValues = await getGenValues(genRunnerParams, genSchema);
+  assert(genValues);
+
+  const {
+    fields: { slug },
+  } = genValues;
 
   const articlesPath = `src/content/articles`;
-  const articlePath = `${articlesPath}/${articleGenTemplateParams.slug}`;
+  const articlePath = `${articlesPath}/${slug}`;
 
   folderWrite(articlePath);
 
   fileWrite(
     `${articlePath}/content.mdx`,
-    articleGenContentMdxTemplate(articleGenTemplateParams),
+    articleGenContentMdxTemplate(genValues),
   );
 
   const articleIndexPath = `${articlePath}/index.tsx`;
-  fileWrite(
-    articleIndexPath,
-    articleGenIndexTemplate(articleGenTemplateParams),
-  );
+  fileWrite(articleIndexPath, articleGenIndexTemplate(genValues));
   runPrettier(articleIndexPath);
 
   const articleMetaPath = `${articlePath}/meta.ts`;
-  fileWrite(articleMetaPath, articleGenMetaTemplate(articleGenTemplateParams));
+  fileWrite(articleMetaPath, articleGenMetaTemplate(genValues));
   runPrettier(articleMetaPath);
 
   const articlesIndexPath = `${articlesPath}/index.ts`;
   fileAppendAndSortLines(
     articlesIndexPath,
-    articlesGenIndexTemplate(articleGenTemplateParams),
+    articlesGenIndexTemplate(genValues),
   );
   runPrettier(articlesIndexPath);
 
-  logCommitMessageContentCreated(
-    ContentTypes.Article,
-    articleGenTemplateParams.slug,
-  );
+  logCommitMessageContentCreated(ContentTypes.Article, slug);
 }

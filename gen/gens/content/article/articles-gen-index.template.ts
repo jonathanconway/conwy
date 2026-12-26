@@ -1,8 +1,13 @@
-import { ArticleGenTemplateParams } from "./article-gen-template-params";
+import { ArticleGenModel } from "./article-gen-model";
 
-export const articlesGenIndexTemplate = ({ slug }: ArticleGenTemplateParams) =>
-  `
+export function articlesGenIndexTemplate(params: ArticleGenModel) {
+  const {
+    fields: { slug },
+  } = params;
+
+  return `
 
 export * from "./${slug}";
 
 `.trim();
+}

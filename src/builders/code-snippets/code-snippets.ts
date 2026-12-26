@@ -1,10 +1,10 @@
-import { readFileSync, readdirSync } from "fs";
+import { readFileSync, readdirSync, writeFileSync } from "fs";
 import { startCase, toLower, trim, uniq } from "lodash";
 
 import {
   Gen,
+  GenModelFieldsMap,
   GenSchema,
-  GenSchemaRoot,
   GenSnippetTransformerContext,
   checkIsNotNil,
   getFilename,
@@ -14,9 +14,10 @@ import {
   removeConsecutiveEmptyLines,
   sanitizeJson,
 } from "@/framework";
+import { logCommitMessageConventional } from "@/framework/gen/gen-utils.server";
+import * as genUtils from "@/framework/gen/gen-utils.server";
 import { transformGenSnippet } from "@/framework/server";
 
-import { logCommitMessageConventional } from "../../../gen/gen-utils.server";
 import * as gensMap from "../../../gen/gens";
 
 const genSchemasByGenName = Object.fromEntries(
@@ -24,7 +25,7 @@ const genSchemasByGenName = Object.fromEntries(
     .filter(([gensMapKey]) => gensMapKey.endsWith("Gen"))
     .map(([, gensMapValue]) => gensMapValue)
     .map((gensMapValue) => [gensMapValue.name, gensMapValue]),
-) as Record<string, Gen<GenSchemaRoot>>;
+) as Record<string, Gen<GenModelFieldsMap>>;
 
 /**
  * Builds VS Code compatible code snippets.
@@ -38,6 +39,7 @@ export async function codeSnippetsBuilder() {
   const gensTemplates = gensFolders
     .filter((genFile) => String(genFile).endsWith(".template.ts"))
     .map(String);
+  const { runPrettier } = genUtils;
   // const gensSchemas = gensFolders
   //   .filter((genFile) => String(genFile).endsWith("-gen-schema.ts"))
   //   .map(String);
@@ -80,9 +82,9 @@ export async function codeSnippetsBuilder() {
     ...codeSnippetEntries,
   };
   const snippetsContentsOutput = JSON.stringify(snippetsJSONOutput, null, 2);
-  console.log(snippetsContentsOutput);
-  // writeFileSync(snippetsFoldersPathFilename, snippetsContentsOutput);
-  // runPrettier(snippetsFoldersPathFilename, "json");
+
+  writeFileSync(snippetsFoldersPathFilename, snippetsContentsOutput);
+  runPrettier(snippetsFoldersPathFilename, "json");
 
   logCommitMessageConventional("chore", undefined, "update vscode snippets");
 }
@@ -90,7 +92,7 @@ export async function codeSnippetsBuilder() {
 async function codeSnippetEntryBuilder(
   templateFilePathAndName: string,
   templateContent: string,
-  genSchema: GenSchema<GenSchemaRoot>,
+  genSchema: GenSchema<GenModelFieldsMap>,
 ) {
   const genName = genSchema?.name ?? getParentFolder(templateFilePathAndName);
   const genTitle = startCase(genName);
@@ -135,9 +137,10 @@ async function codeSnippetEntryBuilder(
   // const results = parseTemplate(testParams);
   // let templateInnerReplaced = templateInner;
 
-  const { snippetStringTransformed } = transformGenSnippet({
-    genContext: genContext,
+  const { snippetStringTransformed } = await transformGenSnippet({
+    genContext,
     templateBody,
+    genUtils,
   });
 
   // const tokens = uniq(

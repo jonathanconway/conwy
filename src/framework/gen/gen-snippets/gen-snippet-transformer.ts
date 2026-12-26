@@ -1,6 +1,9 @@
 import { uniq } from "lodash";
 
-import { byDoesMatchRegExp, parseTemplate } from "../../utils";
+import { parseTemplate } from "../../utils";
+import { GenModel } from "../gen-model";
+import { GenSchema } from "../gen-schema";
+import { GenUtils } from "../gen-utils";
 import { GenVariableTransformerType } from "../gen-variable-transformer-type";
 
 import { GenSnippetTransformerContext } from "./gen-snippet-transformer-context";
@@ -10,9 +13,13 @@ import * as variableTransformersMap from "./gen-snippet-variable-transformers";
 const variableTransformers: readonly GenSnippetVariableTransformer[] =
   Object.values(variableTransformersMap);
 
-export interface GenSnippetTransformerParams {
+export interface GenSnippetTransformerParams<
+  TGenModel extends GenModel,
+  TGenSchema extends GenSchema<TGenModel>,
+> {
   readonly templateBody: string;
-  readonly genContext: GenSnippetTransformerContext;
+  readonly genContext: GenSnippetTransformerContext<TGenModel, TGenSchema>;
+  readonly genUtils: GenUtils;
 }
 
 export interface GenSnippetTransformerResult {
@@ -31,10 +38,16 @@ const JS_TEMPLATE_TOKEN_DELIMITERS = {
 /**
  * Transforms a generator template (`*.template.ts`) into a VSCode snippet.
  */
-export function transformGenSnippet(
-  params: GenSnippetTransformerParams,
-): GenSnippetTransformerResult {
-  const { templateBody, genContext } = params;
+export async function transformGenSnippet<
+  TGenModel extends GenModel,
+  TGenSchema extends GenSchema<TGenModel>,
+>(
+  genSnippetTransformerParams: GenSnippetTransformerParams<
+    TGenModel,
+    TGenSchema
+  >,
+): Promise<GenSnippetTransformerResult> {
+  const { templateBody, genContext, genUtils } = genSnippetTransformerParams;
   const variableTransformersByType = Object.fromEntries(
     variableTransformers.map((variableTransformer) => [
       variableTransformer.type,
@@ -59,7 +72,7 @@ export function transformGenSnippet(
     readonly string[],
   ][] = variableTransformers.map((variableTransformer) => [
     variableTransformer.type,
-    matchedTokens.filter(byDoesMatchRegExp(variableTransformer.tokenMatcher)),
+    matchedTokens.filter(variableTransformer.tokenMatcher),
   ]);
 
   const templateBodyTokenRoots = uniq(
@@ -78,20 +91,20 @@ export function transformGenSnippet(
 
   for (const matchedToken of matchedTokens) {
     const variableTransformer = variableTransformers.find(
-      (t) => (matchedToken.match(t.tokenMatcher)?.length ?? 0) > 0,
+      (variableTransformer) => variableTransformer.tokenMatcher(matchedToken),
     );
 
     if (!variableTransformer) {
       continue;
     }
 
-    const { output } = variableTransformer.transform({
+    const { output } = await variableTransformer.transform({
       templateBody,
       templateBodyTokenRoots,
       matchedToken,
       genContext,
+      genUtils,
     });
-
     snippetStringTransformed = snippetStringTransformed.replaceAll(
       `\${${matchedToken}}`,
       output,

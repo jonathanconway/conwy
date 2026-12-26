@@ -9,6 +9,8 @@ export class ColorStringValidator<
   TModelField extends TModel[keyof TModel] & ModelFieldValidatorValueSingle,
 > implements ModelFieldValidator<TModel, TModelField>
 {
+  name = ColorStringValidator.name;
+
   validate(value: TModelField): ModelFieldValidatorResults {
     if (value === "") {
       return [];
@@ -20,6 +22,6 @@ export class ColorStringValidator<
   }
 
   generateHelpText() {
-    return "Should be: yyyy-mm-dd. For example: 2025-01-01.";
+    return "Should be hex or rgb value. For example: #efefef or rgb(239, 239, 239).";
   }
 }

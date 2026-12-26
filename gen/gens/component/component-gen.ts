@@ -2,7 +2,7 @@ import {
   Gen,
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
-  getGenSchemaValues,
+  getGenFieldValues,
 } from "@/framework";
 
 import { componentGenCssThemeTemplate } from "./component-gen-css-theme.template";
@@ -28,7 +28,7 @@ async function run(genRunnerParams: GenRunnerParams) {
   const { runPrettier } = genUtils;
   const { folderWrite, fileWrite, logCommitMessageStructureCreated } = genUtils;
 
-  const componentGenParams = await getGenSchemaValues(genRunnerParams, schema);
+  const componentGenParams = await getGenFieldValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(componentGenParams)) {
     return;
   }

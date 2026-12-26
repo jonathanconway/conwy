@@ -7,8 +7,7 @@ import {
   assert,
   checkIsDateString,
 } from "@/framework";
-
-import { getEnumName } from "../../../gen-utils.server";
+import { getEnumName } from "@/framework/gen/gen-utils.server";
 
 import { ToolGenParams } from "./tool-gen-params";
 

@@ -1,55 +1,90 @@
-import { camelCase, kebabCase } from "lodash";
-
 import {
-  ColorStringValidator,
+  CaseTypes,
   ContentTypes,
+  GenModel,
   GenSchema,
+  GenSchemaFieldSelectDynamicCreateOptionsParams,
   GenSchemaFieldTypes,
-  IllustrationStatic,
-  MultiSelectRangeSelectionsValidator,
+  GenSchemaTransformerTypes,
   SlugValidator,
+  checkIsNotNil,
   getArrayRandom,
 } from "@/framework";
-import { getContentRootPathFileName } from "@/framework/server";
 
-import { IllustrationCompositeGenParams } from "./illustration-composite-gen-params";
+import { IllustrationCompositeGenModel } from "./illustration-composite-gen-model";
 
-export const schema: GenSchema<IllustrationCompositeGenParams> = {
+export const genSchema: GenSchema<IllustrationCompositeGenModel> = {
   name: "illustration-composite",
   fields: {
-    slug: {
+    name: {
       type: GenSchemaFieldTypes.Text,
       validators: [new SlugValidator()],
       // todo: add required's to all schemas where possible
       required: true,
     },
-    illustrationNames: {
-      type: GenSchemaFieldTypes.MultiSelectDynamic,
-      createOptions: async ({ genUtils }) => {
-        // todo: try to make a cleaner interface for this
-        const illustrationsStatic = await genUtils.importContents(
-          ContentTypes.IllustrationStatic,
-        );
-        const optionsSlugs = illustrationsStatic.map(
-          (illustration) => illustration.meta.slug,
-        );
-        const options = optionsSlugs.map(
-          (optionSlug) => `${camelCase(optionSlug)}IllustrationStatic`,
-        );
-
-        return options;
-      },
-      validators: [new MultiSelectRangeSelectionsValidator([3, 3])],
+    illustrationStatic1: {
+      type: GenSchemaFieldTypes.SelectDynamic,
+      createOptions: illustrationStatic1ContentReferenceCreateOptions,
+      required: true,
     },
-    primaryColorIllustrationRef: {
+    illustrationStatic2: {
+      type: GenSchemaFieldTypes.SelectDynamic,
+      createOptions: illustrationStatic1ContentReferenceCreateOptions,
+      required: true,
+    },
+    illustrationStatic3: {
+      type: GenSchemaFieldTypes.SelectDynamic,
+      createOptions: illustrationStatic1ContentReferenceCreateOptions,
+      required: true,
+    },
+    primaryColorIllustration: {
       type: GenSchemaFieldTypes.SelectDynamic,
       required: true,
       createOptions: async ({ valuesSoFar }) =>
-        valuesSoFar?.illustrationNames ?? [],
+        valuesSoFar
+          ? [
+              valuesSoFar.illustrationStatic1,
+              valuesSoFar.illustrationStatic2,
+              valuesSoFar.illustrationStatic3,
+            ].filter(checkIsNotNil)
+          : [],
       default: ({ valuesSoFar }) => {
-        const { illustrationNames = [] } = valuesSoFar;
-        return getArrayRandom(illustrationNames);
+        const {
+          illustrationStatic1,
+          illustrationStatic2,
+          illustrationStatic3,
+        } = valuesSoFar;
+        const illustrationStaticContentReferences = [
+          illustrationStatic1,
+          illustrationStatic2,
+          illustrationStatic3,
+        ].filter(checkIsNotNil);
+        return getArrayRandom(illustrationStaticContentReferences);
       },
     },
   },
+  transforms: {
+    nameCamelCase: {
+      type: GenSchemaTransformerTypes.Case,
+      caseType: CaseTypes.Camel,
+      sourceFieldKey: "name",
+    },
+    nameKebabCase: {
+      type: GenSchemaTransformerTypes.Case,
+      caseType: CaseTypes.Kebab,
+      sourceFieldKey: "name",
+    },
+  },
 };
+
+async function illustrationStatic1ContentReferenceCreateOptions<
+  TGenModel extends GenModel,
+>({
+  genUtils,
+}: GenSchemaFieldSelectDynamicCreateOptionsParams<TGenModel>): Promise<
+  readonly string[]
+> {
+  return genUtils.getContentTypeContentReferences(
+    ContentTypes.IllustrationStatic,
+  );
+}

@@ -1,23 +1,22 @@
+import { GenModel } from "../gen-model";
 import { GenSchemaFieldBase } from "../gen-schema-field-base";
 import { GenSchemaFieldDynamicParams } from "../gen-schema-field-dynamic-params";
 import { GenSchemaFieldTypes } from "../gen-schema-field-type";
-import { GenSchemaRoot } from "../gen-schema-root";
 
 export interface GenSchemaFieldSelectDynamicCreateOptionsParams<
-  TGenSchemaRoot extends GenSchemaRoot,
-> extends GenSchemaFieldDynamicParams<TGenSchemaRoot> {}
+  TGenModel extends GenModel,
+> extends GenSchemaFieldDynamicParams<TGenModel> {}
 
 export interface GenSchemaFieldSelectDynamic<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaRootField extends
-    TGenSchemaRoot[keyof TGenSchemaRoot] = TGenSchemaRoot[keyof TGenSchemaRoot],
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
 > extends GenSchemaFieldBase<
-    typeof GenSchemaFieldTypes.SelectDynamic,
-    TGenSchemaRoot,
-    TGenSchemaRootField
+    TGenModel,
+    TGenModelField,
+    typeof GenSchemaFieldTypes.SelectDynamic
   > {
   // todo: should be MaybePromise, same for multi-select-dynamic
   readonly createOptions: (
-    params: GenSchemaFieldSelectDynamicCreateOptionsParams<TGenSchemaRoot>,
+    params: GenSchemaFieldSelectDynamicCreateOptionsParams<TGenModel>,
   ) => Promise<readonly string[]>;
 }

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { GenSchemaFieldTypes } from "../../gen-schema-field-type";
+import * as genUtils from "../../gen-utils.server";
 import { GenSnippetTransformerContext } from "../gen-snippet-transformer-context";
 import { GenVariableTransformerTransformParams } from "../gen-snippet-variable-transformer";
 import { writeTestSnippet } from "../utils.server";
@@ -26,7 +27,7 @@ describe("enum-name", () => {
     expect(result[0]).toEqual(`fooEnumName`);
   });
 
-  test("transform", () => {
+  test("transform", async () => {
     // Arrange
     const templateBody = `
       \${fooEnumName}
@@ -53,10 +54,12 @@ describe("enum-name", () => {
       templateBodyTokenRoots,
       matchedToken: `fooEnumName`,
       genContext,
+      genUtils,
     };
 
     // Act
-    const result = enumNameGenSnippetVariableTransformer.transform(params);
+    const result =
+      await enumNameGenSnippetVariableTransformer.transform(params);
 
     // Assert
     const expectedOutput = ` \${1|One,Two|} `;

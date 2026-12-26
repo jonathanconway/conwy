@@ -10,8 +10,7 @@ import {
   checkIsDateString,
   to,
 } from "@/framework";
-
-import { getEnumName } from "../../../gen-utils.server";
+import { getEnumName } from "@/framework/gen/gen-utils.server";
 
 import { BookGenParams } from "./book-gen-params";
 

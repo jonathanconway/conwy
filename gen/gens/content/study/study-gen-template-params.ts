@@ -1,8 +1,7 @@
 import { camelCase } from "lodash";
 
 import { Link, StudyCategories, StudyStatuses } from "@/framework";
-
-import { getEnumName } from "../../../gen-utils.server";
+import { getEnumName } from "@/framework/gen/gen-utils.server";
 
 import { StudyGenParams } from "./study-gen-params";
 

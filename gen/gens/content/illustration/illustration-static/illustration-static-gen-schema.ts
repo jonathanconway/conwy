@@ -1,26 +1,59 @@
 import {
+  CaseTypes,
+  ColorString,
+  ColorStringValidator,
   GenSchema,
+  GenSchemaFieldDefaultFunctionParams,
   GenSchemaFieldTypes,
+  GenSchemaTransformerTypes,
   PathFileNameValidator,
+  hasTruthy,
 } from "@/framework";
 
-import { IllustrationStaticGenParams } from "./illustration-static-gen-params";
+import { IllustrationStaticGenModel } from "./illustration-static-gen-model";
 
-export const schema: GenSchema<IllustrationStaticGenParams> = {
+// todo: rename all these to genSchema
+export const genSchema: GenSchema<IllustrationStaticGenModel> = {
   name: "component",
   fields: {
     slug: {
       type: GenSchemaFieldTypes.Text,
       required: true,
     },
-    primaryColor: {
-      type: GenSchemaFieldTypes.Text,
-      // todo: ColorValidator
-      validators: [],
-    },
     inputPathFileName: {
       type: GenSchemaFieldTypes.Text,
       validators: [new PathFileNameValidator()],
     },
+    primaryColor: {
+      type: GenSchemaFieldTypes.Text,
+      required: false,
+      validators: [new ColorStringValidator()],
+      default: async (params) => {
+        const primaryColor =
+          await getPrimaryColorFromInputOrImagePalette(params);
+        return primaryColor as ColorString;
+      },
+    },
+  },
+  transforms: {
+    slugCamelCase: {
+      type: GenSchemaTransformerTypes.Case,
+      caseType: CaseTypes.Camel,
+      sourceFieldKey: "slug",
+    },
   },
 };
+
+async function getPrimaryColorFromInputOrImagePalette(
+  params: GenSchemaFieldDefaultFunctionParams<IllustrationStaticGenModel>,
+) {
+  const { genUtils, valuesSoFar } = params;
+  const { generateColorPaletteFromImage } = genUtils;
+
+  if (hasTruthy(valuesSoFar, "inputPathFileName")) {
+    const inputImageColorPalette = await generateColorPaletteFromImage(
+      valuesSoFar.inputPathFileName,
+    );
+    return inputImageColorPalette.primaryColor;
+  }
+}

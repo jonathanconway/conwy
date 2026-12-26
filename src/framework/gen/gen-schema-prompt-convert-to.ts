@@ -1,8 +1,8 @@
 import { UnexpectedSwitchCaseError } from "../utils";
 
+import { GenModel } from "./gen-model";
 import { GenRunnerParams } from "./gen-runner";
 import { GenSchemaField } from "./gen-schema-field";
-import { GenSchemaFieldTypes } from "./gen-schema-field-type";
 import {
   convertGenSchemaFieldToPromptFieldMultiSelect,
   convertGenSchemaFieldToPromptFieldMultiSelectDynamic,
@@ -12,76 +12,65 @@ import {
   convertGenSchemaFieldToPromptFieldTextList,
   convertGenSchemaFieldToPromptFieldTextMultiLine,
   convertGenSchemaFieldToPromptFieldYesNo,
-} from "./gen-schema-prompt-field-converters";
-import { GenSchemaRoot } from "./gen-schema-root";
+} from "./gen-schema-field-prompt-converters";
+import { GenSchemaFieldTypes } from "./gen-schema-field-type";
 import { PromptObject } from "./gen-utils";
 
 export async function convertGenSchemaFieldToPromptField<
-  TGenSchemaRoot extends GenSchemaRoot,
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
 >(
   name: string,
-  genSchemaField: GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
-  >,
-  valuesSoFar: Partial<TGenSchemaRoot>,
-  genRunnerParams: GenRunnerParams,
+  genSchemaField: GenSchemaField<TGenModel, TGenModelField>,
+  genRunnerParams: GenRunnerParams<TGenModel>,
 ): Promise<PromptObject> {
   switch (genSchemaField.type) {
     case GenSchemaFieldTypes.Text:
       return convertGenSchemaFieldToPromptFieldText(
         name,
         genSchemaField,
-        valuesSoFar,
         genRunnerParams,
       );
     case GenSchemaFieldTypes.TextMultiLine:
       return convertGenSchemaFieldToPromptFieldTextMultiLine(
         name,
         genSchemaField,
-        valuesSoFar,
         genRunnerParams,
       );
     case GenSchemaFieldTypes.TextList:
       return convertGenSchemaFieldToPromptFieldTextList(
         name,
         genSchemaField,
-        valuesSoFar,
         genRunnerParams,
       );
     case GenSchemaFieldTypes.YesNo:
       return convertGenSchemaFieldToPromptFieldYesNo(
         name,
         genSchemaField,
-        valuesSoFar,
         genRunnerParams,
       );
     case GenSchemaFieldTypes.Select:
       return convertGenSchemaFieldToPromptFieldSelect(
         name,
         genSchemaField,
-        valuesSoFar,
         genRunnerParams,
       );
     case GenSchemaFieldTypes.SelectDynamic:
       return convertGenSchemaFieldToPromptFieldSelectDynamic(
         name,
         genSchemaField,
-        valuesSoFar,
         genRunnerParams,
       );
     case GenSchemaFieldTypes.MultiSelect:
       return convertGenSchemaFieldToPromptFieldMultiSelect(
         name,
         genSchemaField,
-        valuesSoFar,
         genRunnerParams,
       );
     case GenSchemaFieldTypes.MultiSelectDynamic:
       return convertGenSchemaFieldToPromptFieldMultiSelectDynamic(
         name,
         genSchemaField,
-        valuesSoFar,
         genRunnerParams,
       );
     default:

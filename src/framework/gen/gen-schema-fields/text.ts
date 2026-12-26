@@ -1,13 +1,12 @@
+import { GenModel } from "../gen-model";
 import { GenSchemaFieldBase } from "../gen-schema-field-base";
 import { GenSchemaFieldTypes } from "../gen-schema-field-type";
-import { GenSchemaRoot } from "../gen-schema-root";
 
 export interface GenSchemaFieldText<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaRootField extends
-    TGenSchemaRoot[keyof TGenSchemaRoot] = TGenSchemaRoot[keyof TGenSchemaRoot],
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
 > extends GenSchemaFieldBase<
-    typeof GenSchemaFieldTypes.Text,
-    TGenSchemaRoot,
-    TGenSchemaRootField
+    TGenModel,
+    TGenModelField,
+    typeof GenSchemaFieldTypes.Text
   > {}

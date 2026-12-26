@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { GenSchemaFieldTypes } from "../../gen-schema-field-type";
+import * as genUtils from "../../gen-utils.server";
 import { GenSnippetTransformerContext } from "../gen-snippet-transformer-context";
 
 import { storybookPathGenSnippetTransformer } from "./storybook-path";
@@ -20,7 +21,7 @@ describe("storybook-path", () => {
     expect(result[0]).toEqual("storybookPath");
   });
 
-  test("transform", () => {
+  test("transform", async () => {
     // Arrange
     const templateBody = `
       \${storybookPath}
@@ -48,10 +49,11 @@ describe("storybook-path", () => {
       templateBodyTokenRoots,
       matchedToken,
       genContext,
+      genUtils,
     };
 
     // Act
-    const result = storybookPathGenSnippetTransformer.transform(params);
+    const result = await storybookPathGenSnippetTransformer.transform(params);
 
     // Assert
     expect(result.output).toEqual(

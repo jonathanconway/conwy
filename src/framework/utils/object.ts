@@ -1,4 +1,5 @@
-import { isUndefined } from "lodash";
+import { PropertyName, Truthy, has, isUndefined } from "lodash";
+import { uniqueSymbol } from "lodash/common/common";
 
 import { pascalCase } from "./strings";
 
@@ -47,4 +48,11 @@ export function capitaliseObjectKeys<T extends object>(object: T) {
   return Object.fromEntries(
     Object.entries(object).map(([key, value]) => [pascalCase(key), value]),
   );
+}
+
+export function hasTruthy<T extends object, K extends keyof T>(
+  obj: T,
+  key: K,
+): obj is T & Record<K, Truthy<T[K]>> {
+  return Boolean(obj[key]);
 }

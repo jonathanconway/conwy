@@ -50,7 +50,9 @@
       "}"
     ]
   },
-  "Component Props": { "body": ["export interface $0 {};"] },
+  "Component Props": {
+    "body": ["export interface $0 {};"]
+  },
   "Component Readme": {
     "body": [
       "# $0",
@@ -97,7 +99,9 @@
       "}"
     ]
   },
-  "Content Article Mdx": { "body": ["$0"] },
+  "Content Article Mdx": {
+    "body": ["$0"]
+  },
   "Content Article Index": {
     "body": [
       "import { Article, ContentTypes } from \"@/framework\";",
@@ -127,7 +131,9 @@
       "};"
     ]
   },
-  "Content Article Articles Index": { "body": ["export * from \"./$0\";"] },
+  "Content Article Articles Index": {
+    "body": ["export * from \"./$0\";"]
+  },
   "Content Book Index": {
     "body": [
       "import { Book, ContentTypes } from \"@/framework\";",
@@ -154,11 +160,15 @@
       "};"
     ]
   },
-  "Content Book Books Index": { "body": ["export * from \"./$0\";"] },
+  "Content Book Books Index": {
+    "body": ["export * from \"./$0\";"]
+  },
   "Content Community Communities Index": {
     "body": ["export * from \"./$0\";"]
   },
-  "Content Community Blurb Short Mdx": { "body": ["$0"] },
+  "Content Community Blurb Short Mdx": {
+    "body": ["$0"]
+  },
   "Content Community Index": {
     "body": [
       "import { Community, CommunityCategories, ContentTypes } from \"@/framework\";",
@@ -181,7 +191,9 @@
       "};"
     ]
   },
-  "Content Fragment Mdx": { "body": ["$0"] },
+  "Content Fragment Mdx": {
+    "body": ["$0"]
+  },
   "Content Fragment Index": {
     "body": [
       "import { Fragment } from \"@/framework\";",
@@ -193,9 +205,15 @@
       "};"
     ]
   },
-  "Content Fragment Fragments Index": { "body": ["export * from \"./$0\";"] },
-  "Content Idea Blurb Mdx": { "body": ["$0"] },
-  "Content Idea Mdx": { "body": ["$0"] },
+  "Content Fragment Fragments Index": {
+    "body": ["export * from \"./$0\";"]
+  },
+  "Content Idea Blurb Mdx": {
+    "body": ["$0"]
+  },
+  "Content Idea Mdx": {
+    "body": ["$0"]
+  },
   "Content Idea Index": {
     "body": [
       "import { ContentTypes, Idea } from \"@/framework\";",
@@ -222,8 +240,12 @@
       "};"
     ]
   },
-  "Content Idea Ideas Index": { "body": ["export * from \"./$0\";"] },
-  "Content Micro Mdx": { "body": ["$0"] },
+  "Content Idea Ideas Index": {
+    "body": ["export * from \"./$0\";"]
+  },
+  "Content Micro Mdx": {
+    "body": ["$0"]
+  },
   "Content Micro Index": {
     "body": [
       "import { ContentTypes, Micro } from \"@/framework\";",
@@ -253,8 +275,12 @@
       "};"
     ]
   },
-  "Content Micro Micros Index": { "body": ["export * from \"./$0\";"] },
-  "Content Project Mdx": { "body": ["$0"] },
+  "Content Micro Micros Index": {
+    "body": ["export * from \"./$0\";"]
+  },
+  "Content Project Mdx": {
+    "body": ["$0"]
+  },
   "Content Project Index": {
     "body": [
       "import { ContentTypes, Project } from \"@/framework\";",
@@ -295,8 +321,12 @@
       "};"
     ]
   },
-  "Content Project Projects Index": { "body": ["export * from \"./$0\";"] },
-  "Content Prompt Mdx": { "body": ["$0"] },
+  "Content Project Projects Index": {
+    "body": ["export * from \"./$0\";"]
+  },
+  "Content Prompt Mdx": {
+    "body": ["$0"]
+  },
   "Content Prompt Index": {
     "body": [
       "import { ContentTypes, Prompt } from \"@/framework\";",
@@ -321,9 +351,15 @@
       "};"
     ]
   },
-  "Content Prompt Prompts Index": { "body": ["export * from \"./$0\";"] },
-  "Content Redirect Redirects Index": { "body": ["\"$0\": \"$1\","] },
-  "Content Study Studies Index": { "body": ["export * from \"./$0\";"] },
+  "Content Prompt Prompts Index": {
+    "body": ["export * from \"./$0\";"]
+  },
+  "Content Redirect Redirects Index": {
+    "body": ["\"$0\": \"$1\","]
+  },
+  "Content Study Studies Index": {
+    "body": ["export * from \"./$0\";"]
+  },
   "Content Study Index": {
     "body": [
       "import {",
@@ -381,5 +417,430 @@
       "};"
     ]
   },
-  "Content Tool Tools Index": { "body": ["export * from \"./$0\";"] }
+  "Content Tool Tools Index": {
+    "body": ["export * from \"./$0\";"]
+  },
+  "Component Component Css Theme": {
+    "body": [
+      "export const ${componentNameCamel}ThemeBase = {};",
+      "",
+      "export const ${componentNameCamel}ThemeLight = {};",
+      "",
+      "export const ${componentNameCamel}ThemeDark = {};"
+    ]
+  },
+  "Component Component Css": {
+    "body": [
+      "import { style } from \"@vanilla-extract/css\";",
+      "",
+      "import * as mixins from \"./mixins\";",
+      "",
+      "export const ${componentNameCamel} = style(mixins.${componentNameCamel});"
+    ]
+  },
+  "Component Component Index": {
+    "body": ["export * from \"./${componentNameKebab}\";"]
+  },
+  "Component Component Mixins": {
+    "body": ["export const ${componentNameCamel} = {};"]
+  },
+  "Component Component Mocks": {
+    "body": [
+      "import { ${componentNamePascal}Props } from \"./${componentNameKebab}-props\";",
+      "",
+      "export function create${componentNamePascal}PropsMock(): ${componentNamePascal}Props {",
+      "  return {};",
+      "}"
+    ]
+  },
+  "Component Component Props": {
+    "body": ["export interface ${componentNamePascal}Props {};"]
+  },
+  "Component Component Readme": {
+    "body": [
+      "# ${componentName}",
+      "${description ? `\\n${description}\\n` : \"\"}",
+      "\\`\\`\\`jsx",
+      "import { ${componentName} } from \"@/components\";",
+      "",
+      "export default () => <${componentName} />;",
+      "\\`\\`\\`"
+    ]
+  },
+  "Component Component Stories": {
+    "body": [
+      "import type { Meta, StoryObj } from \"@storybook/nextjs-vite\";",
+      "",
+      "import { ${componentName} } from \"./${componentNameKebab}\";",
+      "import { create${componentNamePascal}PropsMock } from \"./${componentNameKebab}.mocks\";",
+      "",
+      "const meta = {",
+      "  title: \"${RELATIVE_FILEPATH/^src\\\\/components\\\\/|([^\\\\/]+)(\\\\/)(?=[^\\\\/]*\\\\/)|([^\\\\/]+)\\\\/[^\\\\/]*$|[^\\\\/]*$/${1:/pascalcase}$2${3:/pascalcase}/g}\",",
+      "  component: ${componentNamePascal},",
+      "  argTypes: {},",
+      "} satisfies Meta<typeof ${componentNamePascal}>;",
+      "",
+      "export default meta;",
+      "type Story = StoryObj<typeof meta>;",
+      "",
+      "export const Default: Story = {",
+      "  args: create${componentNamePascal}PropsMock(),",
+      "};"
+    ]
+  },
+  "Component Component Tsx": {
+    "body": [
+      "import * as styles from \"./${componentNameKebab}.css\";",
+      "import { ${componentNamePascal}Props } from \"./${componentNameKebab}-props\";",
+      "",
+      "/**",
+      " * ${description}",
+      " */",
+      "export function ${componentNamePascal}(props: ${componentNamePascal}Props) {",
+      "  const { className = styles.${componentNameCamel}, ...restProps } = props;",
+      "  return (<div className={className} {...restProps} />);",
+      "}"
+    ]
+  },
+  "Article Article Content Mdx": {
+    "body": ["${content}"]
+  },
+  "Article Article Index": {
+    "body": [
+      "import { Article, ContentTypes } from \"@/framework\";",
+      "",
+      "import Content from \"./content.mdx\";",
+      "import { meta } from \"./meta\";",
+      "",
+      "export const ${articleName}Article: Article = {",
+      "  type: ContentTypes.Article,",
+      "  meta,",
+      "  content: <Content />,",
+      "};"
+    ]
+  },
+  "Article Article Meta": {
+    "body": [
+      "import { ArticleMeta, PostTags } from \"@/framework\";",
+      "",
+      "export const meta: ArticleMeta = {",
+      "  title: \"${title}\",",
+      "  blurb: \"\",",
+      "  createdDate: \"${date}\",",
+      "  slug: \"${slug}\",",
+      "  tags: [${1|Ai,Business,Career,Design,Finance,Health,Learning,Life,SoftwareDevelopment,SoftwareEngineering|}],",
+      "  socialLinks: [],",
+      "  discussionLinks: []",
+      "};"
+    ]
+  },
+  "Article Articles Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Book Book Index": {
+    "body": [
+      "import { Book, ContentTypes } from \"@/framework\";",
+      "",
+      "import { meta } from \"./meta\";",
+      "",
+      "export const ${bookName}Book: Book = {",
+      "  type: ContentTypes.Book,",
+      "  meta,",
+      "};"
+    ]
+  },
+  "Book Book Meta": {
+    "body": [
+      "import { BookCategories, BookMeta, BookStatuses } from \"@/framework/content/book\";",
+      "",
+      "export const meta: BookMeta = {",
+      "  slug: \"${slug}\",",
+      "  authors: [${authorsValues}],",
+      "  status: BookStatuses.${1|Listed,Reading,Finished|},",
+      "  title: \"${title}\",",
+      "  url: ${urlItem},",
+      "  category: BookCategories.${2|Business,Culture,Design,Diet,Economics,Finance,Fitness,Geopolitics,Health,History,Mathematics,Music,Philosophy,Politics,Psychology,Science,SelfHelp,SoftwareDevelopment,SoftwareEngineering,Spirituality,Writing|},",
+      "};"
+    ]
+  },
+  "Book Books Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Book Communities Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Book Community Blurb Short Mdx": {
+    "body": ["${shortBlurb}"]
+  },
+  "Book Community Index": {
+    "body": [
+      "import { Community, CommunityCategories, ContentTypes } from \"@/framework\";",
+      "",
+      "import BlurbShort from \"./blurb-short.mdx\";",
+      "",
+      "export const ${nameRootObject}: Community = {",
+      "  type: ContentTypes.Community,",
+      "  meta: {",
+      "    slug: \"${slug}\",",
+      "    title: \"${title}\",",
+      "    url: \"${url}\",",
+      "    mainImage: {",
+      "      src: \"/images/communities/${slug}.png\",",
+      "    },",
+      "    category: CommunityCategories.${1|SoftwareDevelopment,Investing|},",
+      "    myPosts: [],",
+      "  },",
+      "  blurbShort: <BlurbShort />,",
+      "};"
+    ]
+  },
+  "Fragment Fragment Content Mdx": {
+    "body": ["${content}"]
+  },
+  "Fragment Fragment Index": {
+    "body": [
+      "import { Fragment } from \"@/framework\";",
+      "",
+      "import Content from \"./content.mdx\";",
+      "",
+      "export const ${nameRootObject}: Fragment = {",
+      "  content: <Content />,",
+      "};"
+    ]
+  },
+  "Fragment Fragments Index": {
+    "body": ["export * from \"./${name}\";"]
+  },
+  "Idea Idea Blurb Mdx": {
+    "body": ["${blurb}"]
+  },
+  "Idea Idea Content Mdx": {
+    "body": ["${content}"]
+  },
+  "Idea Idea Index": {
+    "body": [
+      "import { ContentTypes, Idea } from \"@/framework\";",
+      "",
+      "import Blurb from \"./blurb.mdx\";",
+      "import Content from \"./content.mdx\";",
+      "import { meta } from \"./meta\";",
+      "",
+      "export const ${nameRootObject}: Idea = {",
+      "  type: ContentTypes.Idea,",
+      "  meta,",
+      "  blurb: <Blurb />,",
+      "  content: <Content />,",
+      "};"
+    ]
+  },
+  "Idea Idea Meta": {
+    "body": [
+      "import { IdeaMeta } from \"@/framework\";",
+      "",
+      "export const meta: IdeaMeta = {",
+      "  slug: \"${slug}\",",
+      "  title: \"${title}\",",
+      "};"
+    ]
+  },
+  "Idea Ideas Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Micro Micro Content Mdx": {
+    "body": ["${content}"]
+  },
+  "Micro Micro Index": {
+    "body": [
+      "import { ContentTypes, Micro } from \"@/framework\";",
+      "",
+      "import { meta } from \"./meta\";",
+      "import Content from \"./content.mdx\"",
+      "",
+      "export const ${nameRootObject}: Micro = {",
+      "  type: ContentTypes.Micro,",
+      "  meta,",
+      "  content: <Content />,",
+      "};"
+    ]
+  },
+  "Micro Micro Meta": {
+    "body": [
+      "import { MicroMeta, PostTags, SocialLinkTypes } from \"@/framework\";",
+      "",
+      "export const meta: MicroMeta = {",
+      "  createdDate: \"${createdDate}\",",
+      "  slug: \"${slug}\",",
+      "  shortBlurb: \"${shortBlurb}\",",
+      "  tags: [${tagsItems}],",
+      "  socialLinks: [${socialLinksItems}],",
+      "  discussionLinks: [${discussionLinksItems}],",
+      "  isPinned: ${isPinned},",
+      "};"
+    ]
+  },
+  "Micro Micros Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Project Project Content Mdx": {
+    "body": ["${content}"]
+  },
+  "Project Project Index": {
+    "body": [
+      "import { ContentTypes, Project } from \"@/framework\";",
+      "",
+      "import Content from \"./content.mdx\";",
+      "import { meta } from \"./meta\";",
+      "",
+      "export const ${nameRootObject}: Project = {",
+      "  type: ContentTypes.Project,",
+      "  meta,",
+      "  content: <Content />,",
+      "};"
+    ]
+  },
+  "Project Project Meta": {
+    "body": [
+      "import {",
+      "  PostTags,",
+      "  ProjectMeta,",
+      "  ProjectSubTypes,",
+      "  SocialLinkTypes,",
+      "} from \"@/framework\";",
+      "",
+      "export const meta: ProjectMeta = {",
+      "  title: \"${title}\",",
+      "  blurb: \"${blurb}\",",
+      "  date: \"${date}\",",
+      "  slug: \"${slug}\",",
+      "  tags: [${tagsItems}],",
+      "  subType: ProjectSubTypes.${1|Library,Standard,Tool,Website|},",
+      "  mainImage: {",
+      "    src: \"${mainImageUrl}\",",
+      "  },",
+      "  socialLinks: [${socialLinksItems}],",
+      "  techs: [${techsCategoryItems}],",
+      "  platforms: [${platformsItems}],",
+      "  images: [${imageUrlsItems}]",
+      "};"
+    ]
+  },
+  "Project Projects Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Micro Prompt Content Mdx": {
+    "body": ["${content}"]
+  },
+  "Micro Prompt Index": {
+    "body": [
+      "import { ContentTypes, Prompt } from \"@/framework\";",
+      "",
+      "import { meta } from \"./meta\";",
+      "import Content from \"./content.mdx\"",
+      "",
+      "export const ${nameRootObject}: Prompt = {",
+      "  type: ContentTypes.Prompt,",
+      "  meta,",
+      "  content: <Content />,",
+      "};"
+    ]
+  },
+  "Micro Prompt Meta": {
+    "body": [
+      "import { PromptMeta } from \"@/framework\";",
+      "",
+      "export const meta: PromptMeta = {",
+      "  slug: \"${slug}\",",
+      "  title: \"${title}\",",
+      "};"
+    ]
+  },
+  "Micro Prompts Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Redirect Redirects Index": {
+    "body": ["\"${slug}\": \"${url}\","]
+  },
+  "Book Studies Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Book Study Index": {
+    "body": [
+      "import {",
+      "  ContentTypes,",
+      "  Study,",
+      "  StudyCategories,",
+      "  StudyStatuses,",
+      "} from \"@/framework\";",
+      "",
+      "export const ${nameRootObject}: Study = {",
+      "  type: ContentTypes.Study,",
+      "  meta: {",
+      "    title: \"${title}\",",
+      "    mainUrl: \"${mainUrl}\",",
+      "    date: \"${date}\",",
+      "    institution: \"${institution}\",",
+      "    slug: \"${slug}\",",
+      "    type: \"${type}\",",
+      "    status: StudyStatuses.${1|Completed,InProgress,Planned|},",
+      "    credential: ${credentialItem},",
+      "    mark: ${markItem},",
+      "    description: ${descriptionItem},",
+      "    category: StudyCategories.${2|ArtificialIntelligence,Cloud,ComputerScience,Design,Finance,Fitness,Mathematics,Philosophy,Psychology,SoftwareDevelopment|},",
+      "    links: [${linksItems}],",
+      "  },",
+      "};"
+    ]
+  },
+  "Tool Tool Index": {
+    "body": [
+      "import { ContentTypes, Tool } from \"@/framework\";",
+      "",
+      "import { meta } from \"./meta\";",
+      "",
+      "export const ${nameRootObject}: Tool = {",
+      "  type: ContentTypes.Tool,",
+      "  meta,",
+      "};"
+    ]
+  },
+  "Tool Tool Meta": {
+    "body": [
+      "import { ToolMeta, ToolSections } from \"@/framework\";",
+      "",
+      "export const meta: ToolMeta = {",
+      "  section: ToolSections.App,",
+      "  slug: \"${slug}\",",
+      "  title: \"${title}\",",
+      "  category: \"${category}\",",
+      "  createdDate: \"${createdDate}\",",
+      "  operatingSystems: [${operatingSystemsItems}],",
+      "  url: \"${url}\",",
+      "  description: \"${description}\",",
+      "  mainImage: ${mainImageCode},",
+      "};"
+    ]
+  },
+  "Tool Tools Index": {
+    "body": ["export * from \"./${slug}\";"]
+  },
+  "Illustration Composite Illustration Composite": {
+    "body": [
+      "import { createIllustrationComposite3Circle } from \"@/framework\";",
+      "import { ${2|appColorIllustrationStatic,appleFruitIllustrationStatic,bugIllustrationStatic,bulbDynamicColorIllustrationStatic,chartDynamicColorIllustrationStatic,chatBubbleDynamicGradientIllustrationStatic,circlesStackedDynamicGradientIllustrationStatic,cloudIllustrationStatic,codeBracesHtmlIllustrationStatic,codeBracesIllustrationStatic,codeHtmlColorIllustrationStatic,computerDynamicColorIllustrationStatic,crossLeggedIllustrationStatic,cubeDynamicClayIllustrationStatic,cubeDynamicColorIllustrationStatic,cubeDynamicPremiumIllustrationStatic,curveIllustrationStatic,cycleIllustrationStatic,documentIllustrationStatic,earIllustrationStatic,fileTextDynamicColorIllustrationStatic,fileTextIsoColorIllustrationStatic,flashDynamicColorIllustrationStatic,flightIllustrationStatic,folderDynamicColorIllustrationStatic,girlIsoColorIllustrationStatic,globeIllustrationStatic,gymDynamicPremiumIllustrationStatic,handIllustrationStatic,html5FrontColorIllustrationStatic,jsonFileIllustrationStatic,keyFrontGradientIllustrationStatic,keyboardIllustrationStatic,labDynamicColorIllustrationStatic,lambdaIllustrationStatic,magicHatWandIllustrationStatic,mapPinDynamicColorIllustrationStatic,mapIllustrationStatic,mdIllustrationStatic,memoryChipIllustrationStatic,moneyBagDynamicColorIllustrationStatic,mouseColorIllustrationStatic,packageIllustrationStatic,paintBrushIsoColorIllustrationStatic,pathIllustrationStatic,pencilFrontColorIllustrationStatic,percentageIllustrationStatic,pullRequestIllustrationStatic,reactColorIllustrationStatic,road2LaneIllustrationStatic,roadIllustrationStatic,robotColorIllustrationStatic,routeIllustrationStatic,serverIllustrationStatic,sheildDynamicColorIllustrationStatic,snowflakeDynamicColorIllustrationStatic,sphereDynamicColorIllustrationStatic,sunDynamicColorIllustrationStatic,tableIllustrationStatic,tailwindFrontColorIllustrationStatic,tapeMeterIllustrationStatic,targetDynamicColorIllustrationStatic,terminalIllustrationStatic,tickDynamicColorIllustrationStatic,treesIllustrationStatic,typescriptIllustrationStatic,webBrowserIllustrationStatic,zoomDynamicColorIllustrationStatic|}, ${3|appColorIllustrationStatic,appleFruitIllustrationStatic,bugIllustrationStatic,bulbDynamicColorIllustrationStatic,chartDynamicColorIllustrationStatic,chatBubbleDynamicGradientIllustrationStatic,circlesStackedDynamicGradientIllustrationStatic,cloudIllustrationStatic,codeBracesHtmlIllustrationStatic,codeBracesIllustrationStatic,codeHtmlColorIllustrationStatic,computerDynamicColorIllustrationStatic,crossLeggedIllustrationStatic,cubeDynamicClayIllustrationStatic,cubeDynamicColorIllustrationStatic,cubeDynamicPremiumIllustrationStatic,curveIllustrationStatic,cycleIllustrationStatic,documentIllustrationStatic,earIllustrationStatic,fileTextDynamicColorIllustrationStatic,fileTextIsoColorIllustrationStatic,flashDynamicColorIllustrationStatic,flightIllustrationStatic,folderDynamicColorIllustrationStatic,girlIsoColorIllustrationStatic,globeIllustrationStatic,gymDynamicPremiumIllustrationStatic,handIllustrationStatic,html5FrontColorIllustrationStatic,jsonFileIllustrationStatic,keyFrontGradientIllustrationStatic,keyboardIllustrationStatic,labDynamicColorIllustrationStatic,lambdaIllustrationStatic,magicHatWandIllustrationStatic,mapPinDynamicColorIllustrationStatic,mapIllustrationStatic,mdIllustrationStatic,memoryChipIllustrationStatic,moneyBagDynamicColorIllustrationStatic,mouseColorIllustrationStatic,packageIllustrationStatic,paintBrushIsoColorIllustrationStatic,pathIllustrationStatic,pencilFrontColorIllustrationStatic,percentageIllustrationStatic,pullRequestIllustrationStatic,reactColorIllustrationStatic,road2LaneIllustrationStatic,roadIllustrationStatic,robotColorIllustrationStatic,routeIllustrationStatic,serverIllustrationStatic,sheildDynamicColorIllustrationStatic,snowflakeDynamicColorIllustrationStatic,sphereDynamicColorIllustrationStatic,sunDynamicColorIllustrationStatic,tableIllustrationStatic,tailwindFrontColorIllustrationStatic,tapeMeterIllustrationStatic,targetDynamicColorIllustrationStatic,terminalIllustrationStatic,tickDynamicColorIllustrationStatic,treesIllustrationStatic,typescriptIllustrationStatic,webBrowserIllustrationStatic,zoomDynamicColorIllustrationStatic|}, ${4|appColorIllustrationStatic,appleFruitIllustrationStatic,bugIllustrationStatic,bulbDynamicColorIllustrationStatic,chartDynamicColorIllustrationStatic,chatBubbleDynamicGradientIllustrationStatic,circlesStackedDynamicGradientIllustrationStatic,cloudIllustrationStatic,codeBracesHtmlIllustrationStatic,codeBracesIllustrationStatic,codeHtmlColorIllustrationStatic,computerDynamicColorIllustrationStatic,crossLeggedIllustrationStatic,cubeDynamicClayIllustrationStatic,cubeDynamicColorIllustrationStatic,cubeDynamicPremiumIllustrationStatic,curveIllustrationStatic,cycleIllustrationStatic,documentIllustrationStatic,earIllustrationStatic,fileTextDynamicColorIllustrationStatic,fileTextIsoColorIllustrationStatic,flashDynamicColorIllustrationStatic,flightIllustrationStatic,folderDynamicColorIllustrationStatic,girlIsoColorIllustrationStatic,globeIllustrationStatic,gymDynamicPremiumIllustrationStatic,handIllustrationStatic,html5FrontColorIllustrationStatic,jsonFileIllustrationStatic,keyFrontGradientIllustrationStatic,keyboardIllustrationStatic,labDynamicColorIllustrationStatic,lambdaIllustrationStatic,magicHatWandIllustrationStatic,mapPinDynamicColorIllustrationStatic,mapIllustrationStatic,mdIllustrationStatic,memoryChipIllustrationStatic,moneyBagDynamicColorIllustrationStatic,mouseColorIllustrationStatic,packageIllustrationStatic,paintBrushIsoColorIllustrationStatic,pathIllustrationStatic,pencilFrontColorIllustrationStatic,percentageIllustrationStatic,pullRequestIllustrationStatic,reactColorIllustrationStatic,road2LaneIllustrationStatic,roadIllustrationStatic,robotColorIllustrationStatic,routeIllustrationStatic,serverIllustrationStatic,sheildDynamicColorIllustrationStatic,snowflakeDynamicColorIllustrationStatic,sphereDynamicColorIllustrationStatic,sunDynamicColorIllustrationStatic,tableIllustrationStatic,tailwindFrontColorIllustrationStatic,tapeMeterIllustrationStatic,targetDynamicColorIllustrationStatic,terminalIllustrationStatic,tickDynamicColorIllustrationStatic,treesIllustrationStatic,typescriptIllustrationStatic,webBrowserIllustrationStatic,zoomDynamicColorIllustrationStatic|} } from \"../static\";",
+      "",
+      "export const ${1/(.*)/${1:/camelcase}/}IllustrationComposite =",
+      "  createIllustrationComposite3Circle({",
+      "    slug: \"${1/(.*)/${1:/kebabcase}/}\",",
+      "    illustrations: [",
+      "      ${2|appColorIllustrationStatic,appleFruitIllustrationStatic,bugIllustrationStatic,bulbDynamicColorIllustrationStatic,chartDynamicColorIllustrationStatic,chatBubbleDynamicGradientIllustrationStatic,circlesStackedDynamicGradientIllustrationStatic,cloudIllustrationStatic,codeBracesHtmlIllustrationStatic,codeBracesIllustrationStatic,codeHtmlColorIllustrationStatic,computerDynamicColorIllustrationStatic,crossLeggedIllustrationStatic,cubeDynamicClayIllustrationStatic,cubeDynamicColorIllustrationStatic,cubeDynamicPremiumIllustrationStatic,curveIllustrationStatic,cycleIllustrationStatic,documentIllustrationStatic,earIllustrationStatic,fileTextDynamicColorIllustrationStatic,fileTextIsoColorIllustrationStatic,flashDynamicColorIllustrationStatic,flightIllustrationStatic,folderDynamicColorIllustrationStatic,girlIsoColorIllustrationStatic,globeIllustrationStatic,gymDynamicPremiumIllustrationStatic,handIllustrationStatic,html5FrontColorIllustrationStatic,jsonFileIllustrationStatic,keyFrontGradientIllustrationStatic,keyboardIllustrationStatic,labDynamicColorIllustrationStatic,lambdaIllustrationStatic,magicHatWandIllustrationStatic,mapPinDynamicColorIllustrationStatic,mapIllustrationStatic,mdIllustrationStatic,memoryChipIllustrationStatic,moneyBagDynamicColorIllustrationStatic,mouseColorIllustrationStatic,packageIllustrationStatic,paintBrushIsoColorIllustrationStatic,pathIllustrationStatic,pencilFrontColorIllustrationStatic,percentageIllustrationStatic,pullRequestIllustrationStatic,reactColorIllustrationStatic,road2LaneIllustrationStatic,roadIllustrationStatic,robotColorIllustrationStatic,routeIllustrationStatic,serverIllustrationStatic,sheildDynamicColorIllustrationStatic,snowflakeDynamicColorIllustrationStatic,sphereDynamicColorIllustrationStatic,sunDynamicColorIllustrationStatic,tableIllustrationStatic,tailwindFrontColorIllustrationStatic,tapeMeterIllustrationStatic,targetDynamicColorIllustrationStatic,terminalIllustrationStatic,tickDynamicColorIllustrationStatic,treesIllustrationStatic,typescriptIllustrationStatic,webBrowserIllustrationStatic,zoomDynamicColorIllustrationStatic|},",
+      "      ${3|appColorIllustrationStatic,appleFruitIllustrationStatic,bugIllustrationStatic,bulbDynamicColorIllustrationStatic,chartDynamicColorIllustrationStatic,chatBubbleDynamicGradientIllustrationStatic,circlesStackedDynamicGradientIllustrationStatic,cloudIllustrationStatic,codeBracesHtmlIllustrationStatic,codeBracesIllustrationStatic,codeHtmlColorIllustrationStatic,computerDynamicColorIllustrationStatic,crossLeggedIllustrationStatic,cubeDynamicClayIllustrationStatic,cubeDynamicColorIllustrationStatic,cubeDynamicPremiumIllustrationStatic,curveIllustrationStatic,cycleIllustrationStatic,documentIllustrationStatic,earIllustrationStatic,fileTextDynamicColorIllustrationStatic,fileTextIsoColorIllustrationStatic,flashDynamicColorIllustrationStatic,flightIllustrationStatic,folderDynamicColorIllustrationStatic,girlIsoColorIllustrationStatic,globeIllustrationStatic,gymDynamicPremiumIllustrationStatic,handIllustrationStatic,html5FrontColorIllustrationStatic,jsonFileIllustrationStatic,keyFrontGradientIllustrationStatic,keyboardIllustrationStatic,labDynamicColorIllustrationStatic,lambdaIllustrationStatic,magicHatWandIllustrationStatic,mapPinDynamicColorIllustrationStatic,mapIllustrationStatic,mdIllustrationStatic,memoryChipIllustrationStatic,moneyBagDynamicColorIllustrationStatic,mouseColorIllustrationStatic,packageIllustrationStatic,paintBrushIsoColorIllustrationStatic,pathIllustrationStatic,pencilFrontColorIllustrationStatic,percentageIllustrationStatic,pullRequestIllustrationStatic,reactColorIllustrationStatic,road2LaneIllustrationStatic,roadIllustrationStatic,robotColorIllustrationStatic,routeIllustrationStatic,serverIllustrationStatic,sheildDynamicColorIllustrationStatic,snowflakeDynamicColorIllustrationStatic,sphereDynamicColorIllustrationStatic,sunDynamicColorIllustrationStatic,tableIllustrationStatic,tailwindFrontColorIllustrationStatic,tapeMeterIllustrationStatic,targetDynamicColorIllustrationStatic,terminalIllustrationStatic,tickDynamicColorIllustrationStatic,treesIllustrationStatic,typescriptIllustrationStatic,webBrowserIllustrationStatic,zoomDynamicColorIllustrationStatic|},",
+      "      ${4|appColorIllustrationStatic,appleFruitIllustrationStatic,bugIllustrationStatic,bulbDynamicColorIllustrationStatic,chartDynamicColorIllustrationStatic,chatBubbleDynamicGradientIllustrationStatic,circlesStackedDynamicGradientIllustrationStatic,cloudIllustrationStatic,codeBracesHtmlIllustrationStatic,codeBracesIllustrationStatic,codeHtmlColorIllustrationStatic,computerDynamicColorIllustrationStatic,crossLeggedIllustrationStatic,cubeDynamicClayIllustrationStatic,cubeDynamicColorIllustrationStatic,cubeDynamicPremiumIllustrationStatic,curveIllustrationStatic,cycleIllustrationStatic,documentIllustrationStatic,earIllustrationStatic,fileTextDynamicColorIllustrationStatic,fileTextIsoColorIllustrationStatic,flashDynamicColorIllustrationStatic,flightIllustrationStatic,folderDynamicColorIllustrationStatic,girlIsoColorIllustrationStatic,globeIllustrationStatic,gymDynamicPremiumIllustrationStatic,handIllustrationStatic,html5FrontColorIllustrationStatic,jsonFileIllustrationStatic,keyFrontGradientIllustrationStatic,keyboardIllustrationStatic,labDynamicColorIllustrationStatic,lambdaIllustrationStatic,magicHatWandIllustrationStatic,mapPinDynamicColorIllustrationStatic,mapIllustrationStatic,mdIllustrationStatic,memoryChipIllustrationStatic,moneyBagDynamicColorIllustrationStatic,mouseColorIllustrationStatic,packageIllustrationStatic,paintBrushIsoColorIllustrationStatic,pathIllustrationStatic,pencilFrontColorIllustrationStatic,percentageIllustrationStatic,pullRequestIllustrationStatic,reactColorIllustrationStatic,road2LaneIllustrationStatic,roadIllustrationStatic,robotColorIllustrationStatic,routeIllustrationStatic,serverIllustrationStatic,sheildDynamicColorIllustrationStatic,snowflakeDynamicColorIllustrationStatic,sphereDynamicColorIllustrationStatic,sunDynamicColorIllustrationStatic,tableIllustrationStatic,tailwindFrontColorIllustrationStatic,tapeMeterIllustrationStatic,targetDynamicColorIllustrationStatic,terminalIllustrationStatic,tickDynamicColorIllustrationStatic,treesIllustrationStatic,typescriptIllustrationStatic,webBrowserIllustrationStatic,zoomDynamicColorIllustrationStatic|},",
+      "    ],",
+      "    primaryColor: ${primaryColorIllustrationRef}.meta.primaryColor,",
+      "  });"
+    ]
+  },
+  "Illustration Composite Illustrations Composite Index": {
+    "body": ["export * from \"./${slug}\";"]
+  }
 }

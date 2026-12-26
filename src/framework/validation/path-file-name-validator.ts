@@ -11,6 +11,8 @@ export class PathFileNameValidator<
   TModelField extends TModel[keyof TModel] & ModelFieldValidatorValueSingle,
 > implements ModelFieldValidator<TModel, TModelField>
 {
+  name = PathFileNameValidator.name;
+
   validate(value: TModelField): ModelFieldValidatorResults {
     return checkIsPathFileName(String(value ?? ""))
       ? []

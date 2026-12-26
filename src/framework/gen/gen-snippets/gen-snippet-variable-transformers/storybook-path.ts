@@ -7,7 +7,9 @@ import {
 
 const type = GenVariableTransformerTypes.StorybookPath;
 
-const tokenMatcher = new RegExp(/storybookPath/, "g");
+const tokenMatcherRegExp = new RegExp(/storybookPath$/g);
+const tokenMatcher = (input: string) =>
+  Boolean(input.match(tokenMatcherRegExp));
 
 function getTokenRoot(_token: string) {
   return "storybookPath";
@@ -28,9 +30,9 @@ function getTokenRoot(_token: string) {
  *   RELATIVE_FILEPATH variable. For example, if the current file path is:
  *   src/components/foo/bar/baz.tsx then the snippet should output: Foo/Bar.
  */
-function transform(
+async function transform(
   _params: GenVariableTransformerTransformParams,
-): GenVariableTransformerTransformResult {
+): Promise<GenVariableTransformerTransformResult> {
   const output = [
     "${",
     /* */ "RELATIVE_FILEPATH/^src\\/components\\/|([^\\/]+)(\\/)(?=[^\\/]*\\/)|([^\\/]+)\\/[^\\/]*$|[^\\/]*$/",

@@ -1,12 +1,12 @@
-import { ArticleGenTemplateParams } from "./article-gen-template-params";
+import { ArticleGenModel } from "./article-gen-model";
 
-export const articleGenMetaTemplate = ({
-  slug,
-  title,
-  date,
-  tagsEnumNames,
-}: ArticleGenTemplateParams) =>
-  `
+export function articleGenMetaTemplate(params: ArticleGenModel) {
+  const {
+    fields: { slug, title, date },
+    transforms: { tagsEnumNames },
+  } = params;
+
+  return `
 
 import { ArticleMeta, PostTags } from "@/framework";
 
@@ -21,3 +21,4 @@ export const meta: ArticleMeta = {
 };
 
 `.trim();
+}

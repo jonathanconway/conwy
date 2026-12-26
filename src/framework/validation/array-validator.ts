@@ -11,6 +11,8 @@ export class ArrayValidator<
   TModelFieldItem extends TModelField[number] & ModelFieldValidatorValueSingle,
 > implements ModelFieldValidator<TModel, TModelField>
 {
+  name = ArrayValidator.name;
+
   private readonly validator: ModelFieldValidator<TModelField, TModelFieldItem>;
 
   constructor(

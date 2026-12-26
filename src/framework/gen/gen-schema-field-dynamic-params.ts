@@ -1,9 +1,7 @@
-import { GenSchemaRoot } from "./gen-schema-root";
+import { GenModel } from "./gen-model";
 import { GenUtils } from "./gen-utils";
 
-export interface GenSchemaFieldDynamicParams<
-  TGenSchemaRoot extends GenSchemaRoot,
-> {
+export interface GenSchemaFieldDynamicParams<TGenModel extends GenModel> {
   readonly genUtils: GenUtils;
-  readonly valuesSoFar?: Partial<TGenSchemaRoot>;
+  readonly valuesSoFar?: Partial<TGenModel["fields"]>;
 }

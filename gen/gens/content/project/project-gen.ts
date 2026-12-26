@@ -4,7 +4,7 @@ import {
   GenRunnerParams,
   checkIsGenSchemaPromptsRunResultUserCancelled,
 } from "@/framework";
-import { getGenSchemaValues } from "@/framework";
+import { getGenFieldValues } from "@/framework";
 
 import { projectGenContentMdxTemplate } from "./project-gen-content-mdx.template";
 import { projectGenIndexTemplate } from "./project-gen-index.template";
@@ -30,7 +30,7 @@ async function run(genRunnerParams: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const projectGenParams = await getGenSchemaValues(genRunnerParams, schema);
+  const projectGenParams = await getGenFieldValues(genRunnerParams, schema);
   if (checkIsGenSchemaPromptsRunResultUserCancelled(projectGenParams)) {
     return;
   }

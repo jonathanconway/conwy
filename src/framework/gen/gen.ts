@@ -1,12 +1,9 @@
+import { GenModel } from "./gen-model";
 import { GenRunner } from "./gen-runner";
 import { GenSchema } from "./gen-schema";
-import { GenSchemaRoot } from "./gen-schema-root";
 
-export interface Gen<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchema extends GenSchema<TGenSchemaRoot> = GenSchema<TGenSchemaRoot>,
-> {
+export interface Gen<TGenModel extends GenModel> {
   readonly name: string;
-  readonly schema: TGenSchema;
-  readonly run: GenRunner;
+  readonly schema: GenSchema<TGenModel>;
+  readonly run: GenRunner<TGenModel>;
 }

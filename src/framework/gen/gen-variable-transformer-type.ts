@@ -1,9 +1,10 @@
 import { TypeOfConst } from "../utils";
 
 export const GenVariableTransformerTypes = {
-  StorybookPath: "storybook-path",
   Case: "case",
   EnumName: "enum-name",
+  Select: "select",
+  StorybookPath: "storybook-path",
 } as const;
 
 export type GenVariableTransformerType = TypeOfConst<

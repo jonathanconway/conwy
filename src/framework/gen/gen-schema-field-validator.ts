@@ -1,9 +1,9 @@
-import { ModelFieldValidator } from "../validation";
+import { ModelFieldValidator, ModelFieldValidatorValue } from "../validation";
 
-import { GenSchemaRoot } from "./gen-schema-root";
+import { GenModel } from "./gen-model";
 
 export type GenSchemaFieldValidator<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaRootField extends
-    TGenSchemaRoot[keyof TGenSchemaRoot] = TGenSchemaRoot[keyof TGenSchemaRoot],
-> = ModelFieldValidator<TGenSchemaRoot, TGenSchemaRootField>;
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel[keyof TGenModel["fields"]] &
+    ModelFieldValidatorValue,
+> = ModelFieldValidator<TGenModel["fields"], TGenModelField>;

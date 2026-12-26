@@ -1,12 +1,15 @@
 import { MDX_TEXT_HERE_TOKEN } from "../../../template-utils";
 
-import { ArticleGenTemplateParams } from "./article-gen-template-params";
+import { ArticleGenModel } from "./article-gen-model";
 
-export const articleGenContentMdxTemplate = ({
-  content = MDX_TEXT_HERE_TOKEN,
-}: ArticleGenTemplateParams) =>
-  `
+export function articleGenContentMdxTemplate(params: ArticleGenModel) {
+  const {
+    fields: { content = MDX_TEXT_HERE_TOKEN },
+  } = params;
+
+  return `
 
 ${content}
 
 `.trim();
+}

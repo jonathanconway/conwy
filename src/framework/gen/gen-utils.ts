@@ -119,6 +119,9 @@ export interface GenUtils {
     TMeta extends MetaBase,
     TContent extends ContentBase<TType, TMeta>,
   >(
-    type: ContentType,
+    contentType: ContentType,
   ) => Promise<readonly TContent[]>;
+  readonly getContentTypeContentReferences: (
+    contentType: ContentType,
+  ) => Promise<readonly string[]>;
 }

@@ -11,6 +11,8 @@ export class SlugValidator<
   TModelField extends TModel[keyof TModel] & ModelFieldValidatorValueSingle,
 > implements ModelFieldValidator<TModel, TModelField>
 {
+  name = SlugValidator.name;
+
   validate(value: TModelField): ModelFieldValidatorResults {
     return checkIsSlug(String(value ?? ""))
       ? []

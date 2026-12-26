@@ -7,3 +7,4 @@ export * from "./remove-double-spaces";
 export * from "./remove-ending";
 export * from "./replace-new-lines-with-space";
 export * from "./sentence-case";
+export * from "./string-matcher";

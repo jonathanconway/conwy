@@ -1,23 +1,19 @@
-import {
-  Gen,
-  GenRunnerParams,
-  checkIsGenSchemaPromptsRunResultUserCancelled,
-} from "@/framework";
-import { getGenSchemaValues } from "@/framework";
+import { Gen, GenRunnerParams, assert, getGenValues } from "@/framework";
 
-import { IllustrationCompositeGenParams } from "./illustration-composite-gen-params";
-import { schema } from "./illustration-composite-gen-schema";
-import { generateIllustrationCompositeGenTemplateParams } from "./illustration-composite-gen-template-params";
+import { IllustrationCompositeGenModel } from "./illustration-composite-gen-model";
+import { genSchema } from "./illustration-composite-gen-schema";
 import { illustrationCompositeGenTemplate } from "./illustration-composite-gen.template";
-import { illustrationCompositesGenIndexTemplate } from "./illustrations-composite-gen-index.template";
+import { illustrationCompositeGenIndexTemplate } from "./illustrations-composite-gen-index.template";
 
-export const illustrationCompositeGen: Gen<IllustrationCompositeGenParams> = {
+export const illustrationCompositeGen: Gen<IllustrationCompositeGenModel> = {
   name: "illustration-composite",
   run,
-  schema,
+  schema: genSchema,
 };
 
-async function run(genRunnerParams: GenRunnerParams) {
+async function run(
+  genRunnerParams: GenRunnerParams<IllustrationCompositeGenModel>,
+) {
   const { genUtils } = genRunnerParams;
   const {
     fileAppendAndSortLines,
@@ -26,42 +22,29 @@ async function run(genRunnerParams: GenRunnerParams) {
     runPrettier,
   } = genUtils;
 
-  const illustrationCompositeGenParams = await getGenSchemaValues(
-    genRunnerParams,
-    schema,
-  );
-  if (
-    checkIsGenSchemaPromptsRunResultUserCancelled(
-      illustrationCompositeGenParams,
-    )
-  ) {
-    return;
-  }
-  const illustrationCompositeGenTemplateParams =
-    generateIllustrationCompositeGenTemplateParams(
-      illustrationCompositeGenParams.value,
-    );
+  const genValues = await getGenValues(genRunnerParams, genSchema);
+  assert(genValues);
+
+  const {
+    transforms: { nameKebabCase },
+  } = genValues;
 
   const illustrationCompositesPath = `src/content/illustrations/composite`;
 
-  const illustrationCompositePath = `${illustrationCompositesPath}/${illustrationCompositeGenTemplateParams.slug}.ts`;
+  const illustrationCompositeFileName = `${nameKebabCase}.ts`;
+  const illustrationCompositePath = `${illustrationCompositesPath}/${illustrationCompositeFileName}`;
   fileWrite(
     illustrationCompositePath,
-    illustrationCompositeGenTemplate(illustrationCompositeGenTemplateParams),
+    illustrationCompositeGenTemplate(genValues),
   );
   await runPrettier(illustrationCompositePath);
 
   const illustrationCompositesIndexPath = `${illustrationCompositesPath}/index.ts`;
   fileAppendAndSortLines(
     illustrationCompositesIndexPath,
-    illustrationCompositesGenIndexTemplate(
-      illustrationCompositeGenTemplateParams,
-    ),
+    illustrationCompositeGenIndexTemplate(genValues),
   );
   await runPrettier(illustrationCompositesIndexPath);
 
-  logCommitMessageContentCreated(
-    "illustration-composite",
-    illustrationCompositeGenTemplateParams.slug,
-  );
+  logCommitMessageContentCreated("illustration-composite", nameKebabCase);
 }

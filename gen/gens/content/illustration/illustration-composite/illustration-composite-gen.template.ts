@@ -1,24 +1,32 @@
-import { IllustrationCompositeGenTemplateParams } from "./illustration-composite-gen-template-params";
+import { IllustrationCompositeGenModel } from "./illustration-composite-gen-model";
 
+// todo: move all these into templates sub folder
 export function illustrationCompositeGenTemplate(
-  params: IllustrationCompositeGenTemplateParams,
+  params: IllustrationCompositeGenModel,
 ) {
   const {
-    slug,
-    slugCamelCase,
-    illustrationNames,
-    primaryColorIllustrationRef,
+    fields: {
+      illustrationStatic1,
+      illustrationStatic2,
+      illustrationStatic3,
+      primaryColorIllustration,
+    },
+    transforms: { nameKebabCase, nameCamelCase },
   } = params;
 
   return `
 import { createIllustrationComposite3Circle } from "@/framework";
-import { ${illustrationNames} } from "../static";
+import { ${illustrationStatic1}, ${illustrationStatic2}, ${illustrationStatic3} } from "../static";
 
-export const ${slugCamelCase}IllustrationComposite =
+export const ${nameCamelCase}IllustrationComposite =
   createIllustrationComposite3Circle({
-    slug: "${slug}",
-    illustrations: [${illustrationNames}],
-    primaryColor: ${primaryColorIllustrationRef}.meta.primaryColor,
+    slug: "${nameKebabCase}",
+    illustrations: [
+      ${illustrationStatic1},
+      ${illustrationStatic2},
+      ${illustrationStatic3},
+    ],
+    primaryColor: ${primaryColorIllustration}.meta.primaryColor,
   });
 
 `.trim();

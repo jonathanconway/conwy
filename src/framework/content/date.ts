@@ -43,3 +43,7 @@ export function checkIsDateString(input: string): input is DateString {
 export function formatAsDateString(input: Date): DateString {
   return DateTime.fromJSDate(input).toFormat(DATE_STRING_FORMAT) as DateString;
 }
+
+export function nowAsDateString() {
+  return formatAsDateString(new Date(Date.now()));
+}

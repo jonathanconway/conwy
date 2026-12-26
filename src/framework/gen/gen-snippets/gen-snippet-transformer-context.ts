@@ -1,11 +1,14 @@
+import { GenModel } from "../gen-model";
 import { GenSchema } from "../gen-schema";
-import { GenSchemaRoot } from "../gen-schema-root";
 
 /**
  * Contextual information about a generator at the time it is being run.
  */
-export interface GenSnippetTransformerContext {
+export interface GenSnippetTransformerContext<
+  TGenModel extends GenModel,
+  TGenSchema extends GenSchema<TGenModel>,
+> {
   readonly templateFilePath: string;
   readonly templateFileName: string;
-  readonly genSchema: GenSchema<GenSchemaRoot>;
+  readonly genSchema: TGenSchema;
 }

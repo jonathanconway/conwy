@@ -3,8 +3,8 @@ import { kebabCase } from "lodash";
 import { throwUnexpectedSwitchCaseError } from "../utils";
 import { checkIsNotNil } from "../utils/typing";
 
-import { GenSchemaFields } from "./gen-schema";
-import { GenSchemaField } from "./gen-schema-field";
+import { GenModel } from "./gen-model";
+import { GenSchema } from "./gen-schema";
 import { generateSchemaFieldHint } from "./gen-schema-field-hint-generate";
 import { generateSchemaFieldLabel } from "./gen-schema-field-label-generate";
 import { GenSchemaFieldTypes } from "./gen-schema-field-type";
@@ -14,19 +14,24 @@ import {
   GenSchemaFieldSelect,
   GenSchemaFieldSelectDynamic,
   GenSchemaFieldText,
+  GenSchemaFieldTextList,
+  GenSchemaFieldTextMultiLine,
   GenSchemaFieldYesNo,
 } from "./gen-schema-fields";
-import { GenSchemaRoot } from "./gen-schema-root";
+import { GenSchemaFieldsMap } from "./gen-schema-fields-map";
 import { CommanderProgramCommand, GenUtils } from "./gen-utils";
 
 export async function convertGenSchemaToCommandOptionValues<
-  T extends GenSchemaRoot,
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaFieldsMap extends GenSchemaFieldsMap<TGenModel>,
 >(
   genUtils: GenUtils,
-  genSchema: GenSchemaFields<T>,
+  genSchema: TGenSchemaFieldsMap,
   commandName: string,
   args = process.argv.slice(1),
-): Promise<Partial<T>> {
+): Promise<Partial<TGenSchemaFieldsMap>> {
   const command = genUtils.commanderProgram.command(commandName);
   const commandWithOptions = await convertGenSchemaFieldsToCommandWithOptions(
     genUtils,
@@ -34,7 +39,7 @@ export async function convertGenSchemaToCommandOptionValues<
     command,
   );
 
-  let optionValues: Partial<T> = {};
+  let optionValues: Partial<TGenSchemaFieldsMap> = {};
   commandWithOptions.action(function (_, args) {
     optionValues = args._optionValues;
   });
@@ -45,10 +50,11 @@ export async function convertGenSchemaToCommandOptionValues<
 }
 
 export async function convertGenSchemaFieldsToCommandWithOptions<
-  T extends GenSchemaRoot,
+  TGenModel extends GenModel,
+  TGenSchemaFieldsMap extends GenSchemaFieldsMap<TGenModel>,
 >(
   genUtils: GenUtils,
-  genSchema: GenSchemaFields<T>,
+  genSchema: TGenSchemaFieldsMap,
   command: CommanderProgramCommand,
 ): Promise<CommanderProgramCommand> {
   const options = await Promise.all(
@@ -63,16 +69,24 @@ export async function convertGenSchemaFieldsToCommandWithOptions<
 }
 
 export function convertGenSchemaFieldToCommandOption<
-  TGenSchemaRoot extends GenSchemaRoot,
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]],
 >(genUtils: GenUtils) {
   return async ([name, genSchemaField]: GenSchemaFieldEntry<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
+    TGenModel,
+    TGenModelField,
+    TGenSchemaField
   >) => {
     switch (genSchemaField.type) {
       case GenSchemaFieldTypes.Text:
-      case GenSchemaFieldTypes.TextMultiLine:
         return convertGenSchemaFieldToCommandOptionText(genUtils, [
+          name,
+          genSchemaField,
+        ]);
+      case GenSchemaFieldTypes.TextMultiLine:
+        return convertGenSchemaFieldToCommandOptionTextMultiLine(genUtils, [
           name,
           genSchemaField,
         ]);
@@ -113,23 +127,21 @@ export function convertGenSchemaFieldToCommandOption<
 }
 
 type GenSchemaFieldEntry<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
-  >,
+  TGenModel extends GenModel,
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]],
 > = [string, TGenSchemaField];
 
 function convertGenSchemaFieldToCommandOptionBase<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaField<
-    TGenSchemaRoot,
-    TGenSchemaRoot[keyof TGenSchemaRoot]
+  TGenModel extends GenModel,
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]],
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
+    TGenSchemaField
   >,
->(
-  genUtils: GenUtils,
-  [name, genSchema]: GenSchemaFieldEntry<TGenSchemaRoot, TGenSchemaField>,
-) {
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
   const label = generateSchemaFieldLabel(name, genSchema);
   const hint = generateSchemaFieldHint(genSchema, false);
   const description = [label, hint].filter(checkIsNotNil).join("\n");
@@ -140,43 +152,78 @@ function convertGenSchemaFieldToCommandOptionBase<
 }
 
 export function convertGenSchemaFieldToCommandOptionText<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaFieldText<TGenSchemaRoot>,
->(
-  genUtils: GenUtils,
-  [name, genSchema]: GenSchemaFieldEntry<TGenSchemaRoot, TGenSchemaField>,
-) {
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof GenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]] &
+    GenSchemaFieldText<TGenModel, TGenModelField>,
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
+    TGenSchemaField
+  >,
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
+  return convertGenSchemaFieldToCommandOptionBase(genUtils, [name, genSchema]);
+}
+
+export function convertGenSchemaFieldToCommandOptionTextMultiLine<
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof GenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]] &
+    GenSchemaFieldTextMultiLine<TGenModel, TGenModelField>,
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
+    TGenSchemaField
+  >,
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
   return convertGenSchemaFieldToCommandOptionBase(genUtils, [name, genSchema]);
 }
 
 export function convertGenSchemaFieldToCommandOptionTextList<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaFieldText<TGenSchemaRoot>,
->(
-  genUtils: GenUtils,
-  [name, genSchema]: GenSchemaFieldEntry<TGenSchemaRoot, TGenSchemaField>,
-) {
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]] &
+    GenSchemaFieldTextList<TGenModel, TGenModelField>,
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
+    TGenSchemaField
+  >,
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
   // todo: make sure it works with multiple swithces or comma delimited
   return convertGenSchemaFieldToCommandOptionBase(genUtils, [name, genSchema]);
 }
 
 export function convertGenSchemaFieldToCommandOptionYesNo<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaFieldYesNo<TGenSchemaRoot>,
->(
-  genUtils: GenUtils,
-  [name, genSchema]: GenSchemaFieldEntry<TGenSchemaRoot, TGenSchemaField>,
-) {
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]] &
+    GenSchemaFieldYesNo<TGenModel, TGenModelField>,
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
+    TGenSchemaField
+  >,
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
   return convertGenSchemaFieldToCommandOptionBase(genUtils, [name, genSchema]);
 }
 
 export function convertGenSchemaFieldToCommandOptionSelect<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaFieldSelect<TGenSchemaRoot>,
->(
-  genUtils: GenUtils,
-  [name, genSchema]: GenSchemaFieldEntry<TGenSchemaRoot, TGenSchemaField>,
-) {
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]] &
+    GenSchemaFieldSelect<TGenModel, TGenModelField>,
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
+    TGenSchemaField
+  >,
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
   return convertGenSchemaFieldToCommandOptionBase(genUtils, [
     name,
     genSchema,
@@ -184,26 +231,36 @@ export function convertGenSchemaFieldToCommandOptionSelect<
 }
 
 export async function convertGenSchemaFieldToCommandOptionSelectDynamic<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaFieldSelectDynamic<TGenSchemaRoot>,
->(
-  genUtils: GenUtils,
-  [name, genSchema]: GenSchemaFieldEntry<TGenSchemaRoot, TGenSchemaField>,
-) {
-  const options = await genSchema.createOptions({ genUtils });
-  return convertGenSchemaFieldToCommandOptionBase<
-    TGenSchemaRoot,
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]] &
+    GenSchemaFieldSelectDynamic<TGenModel, TGenModelField>,
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
     TGenSchemaField
-  >(genUtils, [name, genSchema]).choices(options);
+  >,
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
+  const options = await genSchema.createOptions({ genUtils });
+  return convertGenSchemaFieldToCommandOptionBase(genUtils, [
+    name,
+    genSchema,
+  ]).choices(options);
 }
 
 export function convertGenSchemaFieldToCommandOptionMultiSelect<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaFieldMultiSelect<TGenSchemaRoot>,
->(
-  genUtils: GenUtils,
-  [name, genSchema]: GenSchemaFieldEntry<TGenSchemaRoot, TGenSchemaField>,
-) {
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]] &
+    GenSchemaFieldMultiSelect<TGenModel, TGenModelField>,
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
+    TGenSchemaField
+  >,
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
   return convertGenSchemaFieldToCommandOptionBase(genUtils, [
     name,
     genSchema,
@@ -211,15 +268,20 @@ export function convertGenSchemaFieldToCommandOptionMultiSelect<
 }
 
 export async function convertGenSchemaFieldToCommandOptionMultiSelectDynamic<
-  TGenSchemaRoot extends GenSchemaRoot,
-  TGenSchemaField extends GenSchemaFieldMultiSelectDynamic<TGenSchemaRoot>,
->(
-  genUtils: GenUtils,
-  [name, genSchema]: GenSchemaFieldEntry<TGenSchemaRoot, TGenSchemaField>,
-) {
-  const options = await genSchema.createOptions({ genUtils });
-  return convertGenSchemaFieldToCommandOptionBase<
-    TGenSchemaRoot,
+  TGenModel extends GenModel,
+  TGenModelField extends TGenModel["fields"][keyof TGenModel["fields"]],
+  TGenSchema extends GenSchema<TGenModel>,
+  TGenSchemaField extends TGenSchema["fields"][keyof TGenSchema["fields"]] &
+    GenSchemaFieldMultiSelectDynamic<TGenModel, TGenModelField>,
+  TGenSchemaFieldEntry extends GenSchemaFieldEntry<
+    TGenModel,
+    TGenSchema,
     TGenSchemaField
-  >(genUtils, [name, genSchema]).choices(options);
+  >,
+>(genUtils: GenUtils, [name, genSchema]: TGenSchemaFieldEntry) {
+  const options = await genSchema.createOptions({ genUtils });
+  return convertGenSchemaFieldToCommandOptionBase(genUtils, [
+    name,
+    genSchema,
+  ]).choices(options);
 }

@@ -1,10 +1,19 @@
 import { kebabCase } from "lodash";
 
-import { GenSchema, GenSchemaFieldTypes, PostTags } from "@/framework";
+import {
+  CaseTypes,
+  DateStringValidator,
+  GenSchema,
+  GenSchemaFieldTypes,
+  GenSchemaTransformerTypes,
+  PostTags,
+  SelectionsRangeValidator,
+  nowAsDateString,
+} from "@/framework";
 
-import { ArticleGenParams } from "./article-gen-params";
+import { ArticleGenModel } from "./article-gen-model";
 
-export const schema: GenSchema<ArticleGenParams> = {
+export const genSchema: GenSchema<ArticleGenModel> = {
   name: "article",
   fields: {
     title: {
@@ -14,12 +23,29 @@ export const schema: GenSchema<ArticleGenParams> = {
       type: GenSchemaFieldTypes.Text,
       default: ({ valuesSoFar }) => kebabCase(valuesSoFar.title ?? ""),
     },
+    date: {
+      type: GenSchemaFieldTypes.Text,
+      validators: [new DateStringValidator()],
+      default: nowAsDateString,
+    },
     content: {
       type: GenSchemaFieldTypes.TextMultiLine,
     },
     tags: {
       type: GenSchemaFieldTypes.MultiSelect,
-      options: Object.values(PostTags),
+      options: Object.keys(PostTags),
+      validators: [new SelectionsRangeValidator([1, 3])],
+    },
+  },
+  transforms: {
+    tagsEnumNames: {
+      type: GenSchemaTransformerTypes.EnumNames,
+      sourceFieldKey: "tags",
+    },
+    articleName: {
+      type: GenSchemaTransformerTypes.Case,
+      caseType: CaseTypes.Camel,
+      sourceFieldKey: "title",
     },
   },
 };

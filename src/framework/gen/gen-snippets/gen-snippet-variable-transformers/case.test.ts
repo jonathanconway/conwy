@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { CaseType, CaseTypes, caseTypeKeys } from "@/framework/utils";
-
+import { CaseType, CaseTypes, caseTypeKeys } from "../../../utils";
 import { GenSchemaFieldTypes } from "../../gen-schema-field-type";
+import * as genUtils from "../../gen-utils.server";
 import { GenSnippetTransformerContext } from "../gen-snippet-transformer-context";
 import { GenVariableTransformerTransformParams } from "../gen-snippet-variable-transformer";
 import { writeTestSnippet } from "../utils.server";
@@ -24,7 +24,7 @@ describe("case", () => {
     expect(result[0]).toEqual(`foo${caseTypeKey}Case`);
   });
 
-  test.each(caseTypeKeys)("transform", (caseTypeKey) => {
+  test.each(caseTypeKeys)("transform", async (caseTypeKey) => {
     // Arrange
     const templateBody = `
       \${foo${caseTypeKey}Case}
@@ -52,10 +52,11 @@ describe("case", () => {
       templateBodyTokenRoots,
       matchedToken: `foo${caseTypeKey}Case`,
       genContext,
+      genUtils,
     };
 
     // Act
-    const result = caseGenSnippetVariableTransformer.transform(params);
+    const result = await caseGenSnippetVariableTransformer.transform(params);
 
     // Assert
     const caseType: CaseType = (CaseTypes as any)[caseTypeKey];

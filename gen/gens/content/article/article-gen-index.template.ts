@@ -1,9 +1,11 @@
-import { ArticleGenTemplateParams } from "./article-gen-template-params";
+import { ArticleGenModel } from "./article-gen-model";
 
-export const articleGenIndexTemplate = ({
-  articleName,
-}: ArticleGenTemplateParams) =>
-  `
+export function articleGenIndexTemplate(params: ArticleGenModel) {
+  const {
+    transforms: { articleName },
+  } = params;
+
+  return `
 
 import { Article, ContentTypes } from "@/framework";
 
@@ -17,3 +19,4 @@ export const ${articleName}Article: Article = {
 };
 
 `.trim();
+}
