@@ -11,6 +11,7 @@ export * from "./atlas-of-the-heart";
 export * from "./atomic-habits";
 export * from "./bruckner-mahler-schoenberg";
 export * from "./change-your-thoughts-change-your-life";
+export * from "./christianity-the-first-three-thousand-years";
 export * from "./collapse";
 export * from "./correct-order-of-fundamental-harmonies";
 export * from "./cracking-coding-interview";
