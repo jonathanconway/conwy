@@ -98,5 +98,6 @@ export * from "./tidy-first";
 export * from "./upheaval";
 export * from "./why-nations-fail";
 export * from "./why-startups-fail";
+export * from "./visuddhimagga";
 export * from "./you-dont-know-js";
 export * from "./zen-and-the-art-of-motorcycle-maintenance";
