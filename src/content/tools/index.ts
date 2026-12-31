@@ -45,6 +45,7 @@ export * from "./keycastr";
 export * from "./kody-tools";
 export * from "./libation";
 export * from "./libre-office";
+export * from "./libri-vox";
 export * from "./liquid-espresso";
 export * from "./magic-keyboard";
 export * from "./magic-mouse";
